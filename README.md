@@ -15,6 +15,12 @@ Running the server yourself means creating your own app on every platform, getti
 
 Every account starts free, with no card. [Start free at pipelinica.com](https://pipelinica.com/mcp/?utm_source=github&utm_medium=readme).
 
+## Try it on Glama
+
+[![pipelinica-mcp MCP server](https://glama.ai/mcp/servers/pipelinica/pipelinica-mcp/badges/score.svg)](https://glama.ai/mcp/servers/pipelinica/pipelinica-mcp)
+
+Glama lists this server with every tool it offers. There you can check each tool and the server's quality score, and try the server online in [MCP Inspector](https://glama.ai/mcp/inspector) before you install anything.
+
 ## Platforms
 
 Your AI can read reports on every platform below. Changes stay off until you allow them, and your AI shows you a preview of each one before it makes it.
