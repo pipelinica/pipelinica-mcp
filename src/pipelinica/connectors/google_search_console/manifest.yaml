@@ -1,0 +1,36 @@
+id: google_search_console
+name: Google Search Console
+roles: [source]
+auth:
+  kind: oauth2
+  provider: google
+  # Reporting reads the site list, Search Analytics, sitemaps and URL inspection. Editing adds
+  # `webmasters`, the only scope of sites.add, sites.delete, sitemaps.submit and sitemaps.delete
+  # (the API's discovery document, 2026-12-01): there is none in between. Both are non-sensitive
+  # on the consent screen (Data access, 2026-12-01): no Google verification.
+  scopes:
+    - https://www.googleapis.com/auth/userinfo.email
+    - https://www.googleapis.com/auth/webmasters.readonly
+  edit_scopes:
+    - https://www.googleapis.com/auth/webmasters
+# The Search Console API v1 (service searchconsole.googleapis.com; Search Analytics, sites and
+# sitemaps keep their `webmasters/v3` paths). Google lists no end date (discovery revision
+# 20261130).
+api_version: v1
+# The API's discovery document lists every dimension, metric and search type (`api_watch()`).
+api_watch:
+  signal: public
+# Secret Manager: {"client_id": ..., "client_secret": ...} of the Google OAuth client.
+app_config_secret: google-oauth-client
+incremental:
+  date_column: date
+  # Runs ask Google's newest figures (`dataState: ALL`, as the Search Console report shows them),
+  # which Google calls partial until they are final, about 2 to 3 days later (the API's
+  # `dataState` documentation). 5 days covers them with a margin.
+  restatement_days: 5
+  # Google keeps 16 months: the earliest day with data was 2025-07-19 on two sites on 2026-12-01
+  # (500 days back); older days come back empty.
+  max_history_days: 500
+  # Search Console counts a week, month, year or range whole when asked without the date: one
+  # request per period, so Position is the period's own average.
+  periods: [week, month, year, range]

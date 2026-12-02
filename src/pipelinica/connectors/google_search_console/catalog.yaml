@@ -1,0 +1,70 @@
+# Every dimension and metric of Search Analytics (searchanalytics.query) in the Search Console API
+# v1: the discovery document's `dimensions` enum and `ApiDataRow` metrics (revision 20261130).
+# Levels are Google's search types, the report's `type`: the Search Console report's "Search
+# type" filter. Google checks which fields combine (`check()` asks the run's query for one day).
+# Seen 2026-12-01 (the owner's sites, and the probe on staging): Discover refuses Device, Discover
+# and Google News refuse Branded classification; Discover, Google News and Web multimodal refuse
+# Query ("Request for DISCOVER cannot be grouped by query"); Search appearance takes no other
+# dimension, the date included ("Cannot group by search appearance dimension together with
+# another dimension"), so its rows are asked a day (or a period) at a time.
+levels:
+  - {id: web, name: Web, api_name: WEB}
+  - {id: image, name: Image, api_name: IMAGE}
+  - {id: video, name: Video, api_name: VIDEO}
+  - {id: news, name: News, api_name: NEWS}
+  - {id: discover, name: Discover, api_name: DISCOVER}
+  - {id: google_news, name: Google News, api_name: GOOGLE_NEWS}
+fields:
+  - {name: date, type: date, api_name: DATE, description: "The day, in Pacific Time, as Search Console counts days", always: true}
+  - {name: query, type: string, label: "Query", api_name: QUERY, description: "The search people typed. Google leaves out rare queries to protect privacy, so query rows add up to less than the site's total.", popular: true, levels: [web, image, video, news]}
+  - {name: page, type: string, label: "Page", api_name: PAGE, description: "The page's URL. With pages, Search Console counts by page: an impression showing two of your pages counts for each.", popular: true}
+  - {name: country, type: string, label: "Country", api_name: COUNTRY, description: "The searcher's country, as a 3-letter ISO code (usa, deu).", popular: true}
+  - {name: device, type: string, label: "Device", api_name: DEVICE, description: "DESKTOP, MOBILE or TABLET.", popular: true, levels: [web, image, video, news, google_news]}
+  - {name: search_appearance, type: string, label: "Search appearance", api_name: SEARCH_APPEARANCE, description: "The search result feature (rich results, videos and more). Search Console gives it only alone: pick no other dimension with it.", category: "Search appearance"}
+  - {name: branded_classification, type: string, label: "Branded or non-branded query", api_name: BRANDED_CLASSIFICATION, description: "BRANDED or NON_BRANDED. Search Console classifies only some sites' queries: for others the rows are empty.", category: "Query", levels: [web, image, video, news]}
+  - {name: clicks, type: integer, label: "Clicks", api_name: clicks, description: "Clicks from Google Search results to the site.", popular: true}
+  - {name: impressions, type: integer, label: "Impressions", api_name: impressions, description: "How often a link to the site appeared in results.", popular: true}
+  # Google's average, weighted by impressions: rows can't be added up. Discover and Google News
+  # show no position in Search Console's own report (Google's help pages, not seen live).
+  - {name: position, type: number, label: "Average position (per row: don't add rows up)", api_name: position, description: "The average top position of the site in results, 1 being the first.", additive: false, popular: true, levels: [web, image, video, news]}
+# Search Console's click-through rate is clicks over impressions. The picker shows it with its
+# formula and never exports it; `pipelinica fields probe` checks it against Google's `ctr`.
+derived:
+  - {name: ctr, label: "CTR", formula: "clicks / impressions", api_name: ctr}
+# The wizard's presets: the Search Console report's tabs, per search type.
+presets:
+  - name: Queries
+    fields:
+      fields: [query, clicks, impressions, position]
+  - name: Pages
+    fields:
+      fields: [page, clicks, impressions, position]
+  - name: Queries and pages
+    fields:
+      fields: [query, page, clicks, impressions, position]
+  - name: Countries
+    fields:
+      fields: [country, clicks, impressions, position]
+  - name: Devices
+    fields:
+      fields: [device, clicks, impressions, position]
+  - name: Totals
+    fields:
+      fields: [clicks, impressions, position]
+  - name: Search appearance
+    fields:
+      fields: [search_appearance, clicks, impressions, position]
+  - {name: Image queries, level: image, fields: {fields: [query, clicks, impressions, position]}}
+  - {name: Image pages, level: image, fields: {fields: [page, clicks, impressions, position]}}
+  - {name: Video queries, level: video, fields: {fields: [query, clicks, impressions, position]}}
+  - {name: Video pages, level: video, fields: {fields: [page, clicks, impressions, position]}}
+  - {name: News queries, level: news, fields: {fields: [query, clicks, impressions, position]}}
+  - {name: News pages, level: news, fields: {fields: [page, clicks, impressions, position]}}
+  - {name: Discover pages, level: discover, fields: {fields: [page, clicks, impressions]}}
+  - {name: Discover countries, level: discover, fields: {fields: [country, clicks, impressions]}}
+  - {name: Google News pages, level: google_news, fields: {fields: [page, clicks, impressions]}}
+  - {name: Google News countries, level: google_news, fields: {fields: [country, clicks, impressions]}}
+# What the API offers that this catalog doesn't, so the weekly API check doesn't report it as new.
+excluded:
+  - {name: HOUR, why: "needs dataState HOURLY_ALL and covers only the last 10 days: no daily history to reload"}
+  - {name: WEB_MULTIMODAL, why: "a search type Google doesn't document yet (2026-12-01): which fields it takes is unknown"}

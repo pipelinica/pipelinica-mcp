@@ -1,0 +1,35 @@
+# Output columns of the Facebook Lead Ads source: the Lead fields legacy's one preset asked for
+# (Firestore data_schemas, 2026-11-15), and the form's answers. Legacy cast every field to text;
+# here ids and names are text, `created_time` a UTC time and `is_organic` a boolean. The Lead
+# object's other fields (facebook_business.adobjects.lead: custom_disclaimer_responses,
+# partner_name, retailer_item_id, ...) were never offered.
+fields:
+  - name: date
+    type: date
+    description: Day the lead was sent (UTC), from its created time
+    always: true
+  - {name: created_time, type: datetime, label: Created time, description: When the lead was sent (UTC)}
+  - {name: id, type: string, label: Lead ID}
+  - {name: ad_id, type: string, label: Ad ID}
+  - {name: ad_name, type: string, label: Ad name}
+  - {name: adset_id, type: string, label: Ad set ID}
+  - {name: adset_name, type: string, label: Ad set name}
+  - {name: campaign_id, type: string, label: Campaign ID}
+  - {name: campaign_name, type: string, label: Campaign name}
+  - {name: form_id, type: string, label: Form ID}
+  - {name: is_organic, type: boolean, label: Organic, description: Whether Meta counts the lead as organic (sent without an ad)}
+  - {name: platform, type: string, label: Platform, description: "Where the lead was sent (Facebook or Instagram), as Meta names it"}
+# One column per form question, named by the question's key (`full_name`, `email`, or the key
+# Meta made from a custom question). A key equal to a field above gets `_answer` appended.
+dynamic:
+  - pattern: '.+'
+    type: string
+    requested_as: field_data
+    label: Form answers (a column per question)
+    description: The person's answer to one form question; several answers are joined by ", "
+presets:
+  # Legacy's only preset, by name; without `form_name`, which is no Lead field: Meta never
+  # returned it (the legacy sheet has no such column).
+  - name: Leads Data
+    fields:
+      fields: [created_time, id, ad_id, ad_name, adset_id, adset_name, campaign_id, campaign_name, form_id, is_organic, platform, field_data]

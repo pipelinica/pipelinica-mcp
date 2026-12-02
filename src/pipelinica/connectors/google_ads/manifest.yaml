@@ -1,0 +1,32 @@
+id: google_ads
+name: Google Ads
+roles: [source]
+auth:
+  kind: oauth2
+  provider: google
+  # Legacy's set (pipeline_web/app/core/objects.py): the customer's own Google account reads.
+  scopes:
+    - https://www.googleapis.com/auth/userinfo.email
+    - https://www.googleapis.com/auth/adwords
+# Google Ads API v26 (2026-10-14; sunset November 2027). No developer token since 2026-09-09:
+# access is the OAuth client's Cloud project's level (ours: Basic).
+api_version: v26
+api_sunset: 2027-11-01
+api_sunset_tentative: true  # Google: "the sunset could happen any time in that month"
+# How `pipelinica fields watch` learns of API changes (docs/adding-a-connector.md): Google's field
+# service (googleAdsFields:search), which needs a login: read by `api_watch()` with a staging
+# connection.
+api_watch:
+  signal: live
+# Secret Manager: {"client_id": ..., "client_secret": ...} of the Google OAuth client.
+app_config_secret: google-oauth-client
+incremental:
+  date_column: date
+  # Conversions are credited to the click's day and arrive for up to 90 days after it (Google's
+  # longest conversion window); data-driven credit moves too. Owner, 2026-11-13.
+  restatement_days: 90
+  # Daily data goes back 37 months; older days come back empty.
+  max_history_days: 1095
+  # Rows per week, month or year: Google's own `segments.week`, `.month` and `.year`, counted for
+  # the whole period. Range: no date segment, so one row per object for the whole date filter.
+  periods: [week, month, year, range]

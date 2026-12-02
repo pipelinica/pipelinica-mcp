@@ -1,0 +1,1199 @@
+{
+ "source": "Hand-written from LinkedIn's Marketing API pages on learn.microsoft.com (version 202611; LinkedIn publishes no machine-readable description of it), not generated. Each path, finder, method and header was read on those pages 2026-11-27; none of them was run live (the stored token was expired); the loader and the tests check the shapes.",
+ "version": "202611",
+ "reviewed": "2026-11-27",
+ "operations": [
+  {
+   "name": "GetAdAccount",
+   "kind": "read",
+   "method": "GET",
+   "path": "/adAccounts/{account}",
+   "scope": "path",
+   "summary": "One ad account: name, currency, status, type, reference page",
+   "doc": "https://learn.microsoft.com/en-us/linkedin/marketing/integrations/ads/account-structure/create-and-manage-accounts",
+   "query": [
+    "fields"
+   ],
+   "arrays": [],
+   "body": [],
+   "set": [],
+   "projections": [
+    "fields"
+   ],
+   "inject": {}
+  },
+  {
+   "name": "ListAdAccountUsers",
+   "kind": "read",
+   "method": "GET",
+   "path": "/adAccountUsers",
+   "scope": "answer",
+   "summary": "Who has a role on this ad account (person ids are not shown)",
+   "doc": "https://learn.microsoft.com/en-us/linkedin/marketing/integrations/ads/account-structure/create-and-manage-account-users",
+   "query": [],
+   "arrays": [],
+   "body": [],
+   "set": [],
+   "projections": [],
+   "inject": {
+    "accounts": "urn"
+   },
+   "finder": "accounts",
+   "answer_account": true
+  },
+  {
+   "name": "ListCampaignGroups",
+   "kind": "read",
+   "method": "GET",
+   "path": "/adAccounts/{account}/adCampaignGroups",
+   "scope": "path",
+   "summary": "Campaign groups of the ad account, filtered by status, name or id",
+   "doc": "https://learn.microsoft.com/en-us/linkedin/marketing/integrations/ads/account-structure/create-and-manage-campaign-groups",
+   "query": [
+    "search",
+    "sortOrder",
+    "pageSize",
+    "pageToken"
+   ],
+   "arrays": [],
+   "body": [],
+   "set": [],
+   "projections": [],
+   "inject": {},
+   "finder": "search"
+  },
+  {
+   "name": "GetCampaignGroup",
+   "kind": "read",
+   "method": "GET",
+   "path": "/adAccounts/{account}/adCampaignGroups/{group}",
+   "scope": "path",
+   "summary": "One campaign group",
+   "doc": "https://learn.microsoft.com/en-us/linkedin/marketing/integrations/ads/account-structure/create-and-manage-campaign-groups",
+   "query": [],
+   "arrays": [],
+   "body": [],
+   "set": [],
+   "projections": [],
+   "inject": {}
+  },
+  {
+   "name": "ListCampaigns",
+   "kind": "read",
+   "method": "GET",
+   "path": "/adAccounts/{account}/adCampaigns",
+   "scope": "path",
+   "summary": "Campaigns of the ad account, filtered by status, type, group, name or id",
+   "doc": "https://learn.microsoft.com/en-us/linkedin/marketing/integrations/ads/account-structure/create-and-manage-campaigns",
+   "query": [
+    "search",
+    "sortOrder",
+    "pageSize",
+    "pageToken"
+   ],
+   "arrays": [],
+   "body": [],
+   "set": [],
+   "projections": [],
+   "inject": {},
+   "finder": "search"
+  },
+  {
+   "name": "GetCampaign",
+   "kind": "read",
+   "method": "GET",
+   "path": "/adAccounts/{account}/adCampaigns/{campaign}",
+   "scope": "path",
+   "summary": "One campaign: budget, bid, schedule, targeting, status",
+   "doc": "https://learn.microsoft.com/en-us/linkedin/marketing/integrations/ads/account-structure/create-and-manage-campaigns",
+   "query": [],
+   "arrays": [],
+   "body": [],
+   "set": [],
+   "projections": [],
+   "inject": {}
+  },
+  {
+   "name": "ListCreatives",
+   "kind": "read",
+   "method": "GET",
+   "path": "/adAccounts/{account}/creatives",
+   "scope": "path",
+   "summary": "Creatives of the ad account, by campaign, id or intended status",
+   "doc": "https://learn.microsoft.com/en-us/linkedin/marketing/integrations/ads/account-structure/create-and-manage-creatives",
+   "query": [
+    "campaigns",
+    "creatives",
+    "intendedStatuses",
+    "contentReferences",
+    "leadgenCreativeCallToActionDestinations",
+    "isTestAccount",
+    "sortOrder",
+    "pageSize",
+    "pageToken"
+   ],
+   "arrays": [
+    "campaigns",
+    "creatives",
+    "intendedStatuses",
+    "contentReferences",
+    "leadgenCreativeCallToActionDestinations"
+   ],
+   "body": [],
+   "set": [],
+   "projections": [],
+   "inject": {},
+   "finder": "criteria",
+   "restli": "FINDER"
+  },
+  {
+   "name": "GetCreative",
+   "kind": "read",
+   "method": "GET",
+   "path": "/adAccounts/{account}/creatives/{creative}",
+   "scope": "path",
+   "summary": "One creative (name `fields=id,intendedStatus,metadata` for its metadata)",
+   "doc": "https://learn.microsoft.com/en-us/linkedin/marketing/integrations/ads/account-structure/create-and-manage-creatives",
+   "query": [
+    "fields"
+   ],
+   "arrays": [],
+   "body": [],
+   "set": [],
+   "projections": [
+    "fields"
+   ],
+   "inject": {}
+  },
+  {
+   "name": "BatchGetCreatives",
+   "kind": "read",
+   "method": "GET",
+   "path": "/adAccounts/{account}/creatives",
+   "scope": "path",
+   "summary": "Several creatives of the ad account by id",
+   "doc": "https://learn.microsoft.com/en-us/linkedin/marketing/integrations/ads/account-structure/create-and-manage-creatives",
+   "query": [
+    "ids",
+    "fields"
+   ],
+   "arrays": [
+    "ids"
+   ],
+   "body": [],
+   "set": [],
+   "projections": [
+    "fields"
+   ],
+   "inject": {},
+   "restli": "BATCH_GET"
+  },
+  {
+   "name": "GetAdAnalytics",
+   "kind": "read",
+   "method": "GET",
+   "path": "/adAnalytics",
+   "scope": "query",
+   "summary": "Performance for one pivot (the analytics finder: one pivot, such as an audience pivot)",
+   "doc": "https://learn.microsoft.com/en-us/linkedin/marketing/integrations/ads-reporting/ads-reporting",
+   "query": [
+    "pivot",
+    "dateRange",
+    "timeGranularity",
+    "campaigns",
+    "campaignGroups",
+    "creatives",
+    "fields",
+    "sortBy"
+   ],
+   "arrays": [
+    "campaigns",
+    "campaignGroups",
+    "creatives",
+    "sortBy"
+   ],
+   "body": [],
+   "set": [],
+   "projections": [
+    "fields"
+   ],
+   "inject": {
+    "accounts": "list"
+   },
+   "finder": "analytics"
+  },
+  {
+   "name": "GetAdStatistics",
+   "kind": "read",
+   "method": "GET",
+   "path": "/adAnalytics",
+   "scope": "query",
+   "summary": "Performance with several pivots (the statistics finder)",
+   "doc": "https://learn.microsoft.com/en-us/linkedin/marketing/integrations/ads-reporting/ads-reporting",
+   "query": [
+    "pivots",
+    "dateRange",
+    "timeGranularity",
+    "campaigns",
+    "campaignGroups",
+    "creatives",
+    "fields",
+    "sortBy"
+   ],
+   "arrays": [
+    "pivots",
+    "campaigns",
+    "campaignGroups",
+    "creatives",
+    "sortBy"
+   ],
+   "body": [],
+   "set": [],
+   "projections": [
+    "fields"
+   ],
+   "inject": {
+    "accounts": "list"
+   },
+   "finder": "statistics"
+  },
+  {
+   "name": "ListConversionRules",
+   "kind": "read",
+   "method": "GET",
+   "path": "/conversions",
+   "scope": "query",
+   "summary": "Conversion rules of the ad account",
+   "doc": "https://learn.microsoft.com/en-us/linkedin/marketing/integrations/ads-reporting/conversion-tracking",
+   "query": [
+    "pageSize",
+    "pageToken"
+   ],
+   "arrays": [],
+   "body": [],
+   "set": [],
+   "projections": [],
+   "inject": {
+    "account": "urn"
+   },
+   "finder": "account"
+  },
+  {
+   "name": "GetConversionRule",
+   "kind": "read",
+   "method": "GET",
+   "path": "/conversions/{rule}",
+   "scope": "query",
+   "summary": "One conversion rule",
+   "doc": "https://learn.microsoft.com/en-us/linkedin/marketing/integrations/ads-reporting/conversion-tracking",
+   "query": [],
+   "arrays": [],
+   "body": [],
+   "set": [],
+   "projections": [],
+   "inject": {
+    "account": "urn"
+   },
+   "answer_account": true
+  },
+  {
+   "name": "ListInsightTags",
+   "kind": "read",
+   "method": "GET",
+   "path": "/insightTags",
+   "scope": "query",
+   "summary": "The Insight Tag of the ad account",
+   "doc": "https://learn.microsoft.com/en-us/linkedin/marketing/integrations/ads-reporting/conversion-tracking",
+   "query": [],
+   "arrays": [],
+   "body": [],
+   "set": [],
+   "projections": [],
+   "inject": {
+    "account": "urn"
+   },
+   "finder": "account"
+  },
+  {
+   "name": "ListInsightTagDomains",
+   "kind": "read",
+   "method": "GET",
+   "path": "/insightTagDomains",
+   "scope": "query",
+   "summary": "The domains the Insight Tag of the ad account tracks",
+   "doc": "https://learn.microsoft.com/en-us/linkedin/marketing/integrations/ads-reporting/conversion-tracking",
+   "query": [
+    "domainName"
+   ],
+   "arrays": [],
+   "body": [],
+   "set": [],
+   "projections": [],
+   "inject": {
+    "account": "urn"
+   },
+   "finder": "account"
+  },
+  {
+   "name": "ListTargetingFacets",
+   "kind": "read",
+   "method": "GET",
+   "path": "/adTargetingFacets",
+   "scope": "none",
+   "summary": "Every targeting facet (job titles, locations, industries, ...)",
+   "doc": "https://learn.microsoft.com/en-us/linkedin/marketing/integrations/ads/advertising-targeting/ads-targeting",
+   "query": [],
+   "arrays": [],
+   "body": [],
+   "set": [],
+   "projections": [],
+   "inject": {}
+  },
+  {
+   "name": "ListTargetingEntitiesByFacet",
+   "kind": "read",
+   "method": "GET",
+   "path": "/adTargetingEntities",
+   "scope": "none",
+   "summary": "Every value of one targeting facet",
+   "doc": "https://learn.microsoft.com/en-us/linkedin/marketing/integrations/ads/advertising-targeting/ads-targeting",
+   "query": [
+    "facet",
+    "totals",
+    "locale",
+    "queryVersion"
+   ],
+   "arrays": [],
+   "body": [],
+   "set": [],
+   "projections": [],
+   "inject": {},
+   "finder": "adTargetingFacet"
+  },
+  {
+   "name": "TypeaheadTargetingEntities",
+   "kind": "read",
+   "method": "GET",
+   "path": "/adTargetingEntities",
+   "scope": "none",
+   "summary": "Values of a targeting facet that match typed text",
+   "doc": "https://learn.microsoft.com/en-us/linkedin/marketing/integrations/ads/advertising-targeting/ads-targeting",
+   "query": [
+    "facet",
+    "query",
+    "entityType",
+    "useCase",
+    "locale",
+    "queryVersion"
+   ],
+   "arrays": [],
+   "body": [],
+   "set": [],
+   "projections": [],
+   "inject": {},
+   "finder": "typeahead"
+  },
+  {
+   "name": "SimilarTargetingEntities",
+   "kind": "read",
+   "method": "GET",
+   "path": "/adTargetingEntities",
+   "scope": "none",
+   "summary": "Values of a targeting facet similar to given ones",
+   "doc": "https://learn.microsoft.com/en-us/linkedin/marketing/integrations/ads/advertising-targeting/ads-targeting",
+   "query": [
+    "facet",
+    "entities",
+    "entityType",
+    "locale",
+    "queryVersion"
+   ],
+   "arrays": [
+    "entities"
+   ],
+   "body": [],
+   "set": [],
+   "projections": [],
+   "inject": {},
+   "finder": "similarEntities"
+  },
+  {
+   "name": "GetTargetingEntities",
+   "kind": "read",
+   "method": "GET",
+   "path": "/adTargetingEntities",
+   "scope": "none",
+   "summary": "Names of targeting values by URN",
+   "doc": "https://learn.microsoft.com/en-us/linkedin/marketing/integrations/ads/advertising-targeting/ads-targeting",
+   "query": [
+    "urns",
+    "fetchType",
+    "locale",
+    "queryVersion"
+   ],
+   "arrays": [
+    "urns"
+   ],
+   "body": [],
+   "set": [],
+   "projections": [],
+   "inject": {},
+   "finder": "urns"
+  },
+  {
+   "name": "GetAudienceCounts",
+   "kind": "read",
+   "method": "GET",
+   "path": "/audienceCounts",
+   "scope": "none",
+   "summary": "How many members a targeting criteria reaches",
+   "doc": "https://learn.microsoft.com/en-us/linkedin/marketing/integrations/ads/advertising-targeting/audience-counts",
+   "query": [
+    "targetingCriteria"
+   ],
+   "arrays": [],
+   "body": [],
+   "set": [],
+   "projections": [],
+   "inject": {},
+   "finder": "targetingCriteriaV2"
+  },
+  {
+   "name": "GetAdSupplyForecast",
+   "kind": "read",
+   "method": "GET",
+   "path": "/adSupplyForecasts",
+   "scope": "query",
+   "summary": "Forecast of reach and spend for a targeting criteria, budget and schedule",
+   "doc": "https://learn.microsoft.com/en-us/linkedin/marketing/integrations/ads/advertising-targeting/ad-supply-forecasts",
+   "query": [
+    "campaignType",
+    "timeRange",
+    "targetingCriteria",
+    "dailyBudget",
+    "totalBudget",
+    "bidType",
+    "unitCost",
+    "objectiveType",
+    "optimizationTargetType",
+    "matchType",
+    "creativeType",
+    "offsiteDeliveryEnabled",
+    "audienceExpansionEnabled",
+    "politicalIntent"
+   ],
+   "arrays": [],
+   "body": [],
+   "set": [],
+   "projections": [],
+   "inject": {
+    "account": "urn"
+   },
+   "finder": "criteriaV2"
+  },
+  {
+   "name": "GetAdBudgetPricing",
+   "kind": "read",
+   "method": "GET",
+   "path": "/adBudgetPricing",
+   "scope": "query",
+   "summary": "Suggested bid and budget range for a campaign setup",
+   "doc": "https://learn.microsoft.com/en-us/linkedin/marketing/integrations/ads-reporting/ad-budget-pricing",
+   "query": [
+    "bidType",
+    "optimizationTargetType",
+    "objectiveType",
+    "campaignType",
+    "matchType",
+    "currency"
+   ],
+   "arrays": [],
+   "body": [],
+   "set": [],
+   "projections": [],
+   "inject": {
+    "account": "urn"
+   },
+   "finder": "criteriaV2"
+  },
+  {
+   "name": "ListSavedAudienceTemplates",
+   "kind": "read",
+   "method": "GET",
+   "path": "/adTargetTemplates",
+   "scope": "query",
+   "summary": "Saved audience templates of the ad account",
+   "doc": "https://learn.microsoft.com/en-us/linkedin/marketing/integrations/ads/advertising-targeting/saved-audience-templates",
+   "query": [
+    "sortField",
+    "sortOrder"
+   ],
+   "arrays": [],
+   "body": [],
+   "set": [],
+   "projections": [],
+   "inject": {
+    "account": "urn"
+   },
+   "finder": "account"
+  },
+  {
+   "name": "GetSavedAudienceTemplate",
+   "kind": "read",
+   "method": "GET",
+   "path": "/adTargetTemplates/{template}",
+   "scope": "answer",
+   "summary": "One saved audience template",
+   "doc": "https://learn.microsoft.com/en-us/linkedin/marketing/integrations/ads/advertising-targeting/saved-audience-templates",
+   "query": [],
+   "arrays": [],
+   "body": [],
+   "set": [],
+   "projections": [],
+   "inject": {},
+   "answer_account": true
+  },
+  {
+   "name": "GetAdPreviews",
+   "kind": "read",
+   "method": "GET",
+   "path": "/adPreviews",
+   "scope": "query",
+   "summary": "Preview links of a creative (named by its URN)",
+   "doc": "https://learn.microsoft.com/en-us/linkedin/marketing/integrations/ads/account-structure/ad-preview",
+   "query": [
+    "creative"
+   ],
+   "arrays": [],
+   "body": [],
+   "set": [],
+   "projections": [],
+   "inject": {
+    "account": "urn"
+   },
+   "finder": "creative"
+  },
+  {
+   "name": "ListAdLiftTests",
+   "kind": "read",
+   "method": "GET",
+   "path": "/adLiftTests",
+   "scope": "query",
+   "summary": "Brand lift tests of the ad account",
+   "doc": "https://learn.microsoft.com/en-us/linkedin/marketing/integrations/experimentation/brand-lift-testing/ad-lift-tests",
+   "query": [
+    "executionState",
+    "pageSize",
+    "pageToken"
+   ],
+   "arrays": [],
+   "body": [],
+   "set": [],
+   "projections": [],
+   "inject": {
+    "account": "urn",
+    "adLiftTestEntity": "account_object"
+   },
+   "finder": "criteria"
+  },
+  {
+   "name": "GetAdLiftTest",
+   "kind": "read",
+   "method": "GET",
+   "path": "/adLiftTests/{test}",
+   "scope": "answer",
+   "summary": "One brand lift test",
+   "doc": "https://learn.microsoft.com/en-us/linkedin/marketing/integrations/experimentation/brand-lift-testing/ad-lift-tests",
+   "query": [],
+   "arrays": [],
+   "body": [],
+   "set": [],
+   "projections": [],
+   "inject": {},
+   "answer_account": true
+  },
+  {
+   "name": "GetAdLiftTestResults",
+   "kind": "read",
+   "method": "GET",
+   "path": "/adLiftTestResults",
+   "scope": "owned",
+   "summary": "Results of brand lift tests (named by their URN)",
+   "doc": "https://learn.microsoft.com/en-us/linkedin/marketing/integrations/experimentation/brand-lift-testing/ad-lift-test-results",
+   "query": [
+    "adLiftTests"
+   ],
+   "arrays": [
+    "adLiftTests"
+   ],
+   "body": [],
+   "set": [],
+   "projections": [],
+   "inject": {},
+   "finder": "adLiftTests"
+  },
+  {
+   "name": "ListAdExperiments",
+   "kind": "read",
+   "method": "GET",
+   "path": "/adExperiments",
+   "scope": "query",
+   "summary": "A/B tests of the ad account",
+   "doc": "https://learn.microsoft.com/en-us/linkedin/marketing/integrations/experimentation/ab-testing/ab-testing",
+   "query": [
+    "search",
+    "sort",
+    "pageSize",
+    "pageToken"
+   ],
+   "arrays": [],
+   "body": [],
+   "set": [],
+   "projections": [],
+   "inject": {
+    "search": "criteria"
+   },
+   "finder": "search"
+  },
+  {
+   "name": "GetAdExperiment",
+   "kind": "read",
+   "method": "GET",
+   "path": "/adExperiments/{experiment}",
+   "scope": "answer",
+   "summary": "One A/B test",
+   "doc": "https://learn.microsoft.com/en-us/linkedin/marketing/integrations/experimentation/ab-testing/ab-testing",
+   "query": [],
+   "arrays": [],
+   "body": [],
+   "set": [],
+   "projections": [],
+   "inject": {},
+   "answer_account": true
+  },
+  {
+   "name": "GetAdExperimentResults",
+   "kind": "read",
+   "method": "GET",
+   "path": "/adExperimentResults/{experiment}",
+   "scope": "owned",
+   "summary": "Results of one A/B test",
+   "doc": "https://learn.microsoft.com/en-us/linkedin/marketing/integrations/experimentation/ab-testing/ab-testing",
+   "query": [],
+   "arrays": [],
+   "body": [],
+   "set": [],
+   "projections": [],
+   "inject": {},
+   "proof": "experiment"
+  },
+  {
+   "name": "ListLeadForms",
+   "kind": "read",
+   "method": "GET",
+   "path": "/leadForms",
+   "scope": "query",
+   "summary": "Lead form definitions of the ad account (questions only, never answers)",
+   "doc": "https://learn.microsoft.com/en-us/linkedin/marketing/lead-sync/leadsync",
+   "query": [
+    "count",
+    "start"
+   ],
+   "arrays": [],
+   "body": [],
+   "set": [],
+   "projections": [],
+   "inject": {
+    "owner": "owner"
+   },
+   "finder": "owner"
+  },
+  {
+   "name": "GetLeadForm",
+   "kind": "read",
+   "method": "GET",
+   "path": "/leadForms/{form}",
+   "scope": "answer",
+   "summary": "One lead form definition",
+   "doc": "https://learn.microsoft.com/en-us/linkedin/marketing/lead-sync/leadsync",
+   "query": [],
+   "arrays": [],
+   "body": [],
+   "set": [],
+   "projections": [],
+   "inject": {},
+   "answer_account": true
+  },
+  {
+   "name": "CreateCampaignGroup",
+   "kind": "create",
+   "method": "POST",
+   "path": "/adAccounts/{account}/adCampaignGroups",
+   "scope": "path",
+   "summary": "Create a campaign group (made DRAFT unless the body says otherwise)",
+   "doc": "https://learn.microsoft.com/en-us/linkedin/marketing/integrations/ads/account-structure/create-and-manage-campaign-groups",
+   "query": [],
+   "arrays": [],
+   "body": [
+    "account",
+    "name",
+    "runSchedule",
+    "status",
+    "totalBudget",
+    "objectiveType",
+    "budgetOptimization",
+    "allowedCampaignTypes"
+   ],
+   "set": [],
+   "projections": [],
+   "inject": {},
+   "body_account": "account",
+   "status_key": "status",
+   "routine": true
+  },
+  {
+   "name": "UpdateCampaignGroup",
+   "kind": "update",
+   "method": "POST",
+   "path": "/adAccounts/{account}/adCampaignGroups/{group}",
+   "scope": "path",
+   "summary": "Change a campaign group (name, status, budget, schedule)",
+   "doc": "https://learn.microsoft.com/en-us/linkedin/marketing/integrations/ads/account-structure/create-and-manage-campaign-groups",
+   "query": [],
+   "arrays": [],
+   "body": [
+    "patch"
+   ],
+   "set": [
+    "name",
+    "status",
+    "totalBudget",
+    "runSchedule"
+   ],
+   "projections": [],
+   "inject": {},
+   "restli": "PARTIAL_UPDATE",
+   "current": "/adAccounts/{account}/adCampaignGroups/{group}",
+   "status_key": "status",
+   "routine": true
+  },
+  {
+   "name": "DeleteCampaignGroup",
+   "kind": "delete",
+   "method": "DELETE",
+   "path": "/adAccounts/{account}/adCampaignGroups/{group}",
+   "scope": "path",
+   "summary": "Delete a DRAFT campaign group (a later one is set to PENDING_DELETION with UpdateCampaignGroup)",
+   "doc": "https://learn.microsoft.com/en-us/linkedin/marketing/integrations/ads/account-structure/create-and-manage-campaign-groups",
+   "query": [],
+   "arrays": [],
+   "body": [],
+   "set": [],
+   "projections": [],
+   "inject": {},
+   "current": "/adAccounts/{account}/adCampaignGroups/{group}",
+   "status_key": "status",
+   "draft_only": true,
+   "routine": true
+  },
+  {
+   "name": "CreateCampaign",
+   "kind": "create",
+   "method": "POST",
+   "path": "/adAccounts/{account}/adCampaigns",
+   "scope": "path",
+   "summary": "Create a campaign (made DRAFT unless the body says otherwise)",
+   "doc": "https://learn.microsoft.com/en-us/linkedin/marketing/integrations/ads/account-structure/create-and-manage-campaigns",
+   "query": [],
+   "arrays": [],
+   "body": [
+    "account",
+    "name",
+    "status",
+    "dailyBudget",
+    "totalBudget",
+    "unitCost",
+    "costType",
+    "runSchedule",
+    "targetingCriteria",
+    "optimizationTargetType",
+    "optimizationPreference",
+    "pacingStrategy",
+    "offsiteDeliveryEnabled",
+    "offsitePreferences",
+    "audienceExpansionEnabled",
+    "creativeSelection",
+    "politicalIntent",
+    "associatedEntity",
+    "connectedTelevisionOnly",
+    "locale",
+    "format",
+    "campaignGroup",
+    "objectiveType",
+    "type"
+   ],
+   "set": [],
+   "projections": [],
+   "inject": {},
+   "body_account": "account",
+   "status_key": "status",
+   "routine": true
+  },
+  {
+   "name": "UpdateCampaign",
+   "kind": "update",
+   "method": "POST",
+   "path": "/adAccounts/{account}/adCampaigns/{campaign}",
+   "scope": "path",
+   "summary": "Change a campaign (name, status, budget, bid, schedule, targeting)",
+   "doc": "https://learn.microsoft.com/en-us/linkedin/marketing/integrations/ads/account-structure/create-and-manage-campaigns",
+   "query": [],
+   "arrays": [],
+   "body": [
+    "patch"
+   ],
+   "set": [
+    "name",
+    "status",
+    "dailyBudget",
+    "totalBudget",
+    "unitCost",
+    "costType",
+    "runSchedule",
+    "targetingCriteria",
+    "optimizationTargetType",
+    "optimizationPreference",
+    "pacingStrategy",
+    "offsiteDeliveryEnabled",
+    "offsitePreferences",
+    "audienceExpansionEnabled",
+    "creativeSelection",
+    "politicalIntent",
+    "campaignGroup",
+    "associatedEntity",
+    "connectedTelevisionOnly",
+    "locale",
+    "format"
+   ],
+   "projections": [],
+   "inject": {},
+   "restli": "PARTIAL_UPDATE",
+   "current": "/adAccounts/{account}/adCampaigns/{campaign}",
+   "status_key": "status",
+   "routine": true
+  },
+  {
+   "name": "DeleteCampaign",
+   "kind": "delete",
+   "method": "DELETE",
+   "path": "/adAccounts/{account}/adCampaigns/{campaign}",
+   "scope": "path",
+   "summary": "Delete a DRAFT campaign (a later one is set to PENDING_DELETION with UpdateCampaign)",
+   "doc": "https://learn.microsoft.com/en-us/linkedin/marketing/integrations/ads/account-structure/create-and-manage-campaigns",
+   "query": [],
+   "arrays": [],
+   "body": [],
+   "set": [],
+   "projections": [],
+   "inject": {},
+   "current": "/adAccounts/{account}/adCampaigns/{campaign}",
+   "status_key": "status",
+   "draft_only": true,
+   "routine": true
+  },
+  {
+   "name": "CreateCreative",
+   "kind": "create",
+   "method": "POST",
+   "path": "/adAccounts/{account}/creatives",
+   "scope": "path",
+   "summary": "Create a creative from content that exists (made DRAFT unless the body says otherwise)",
+   "doc": "https://learn.microsoft.com/en-us/linkedin/marketing/integrations/ads/account-structure/create-and-manage-creatives",
+   "query": [],
+   "arrays": [],
+   "body": [
+    "campaign",
+    "content",
+    "intendedStatus",
+    "leadgenCallToAction",
+    "name"
+   ],
+   "set": [],
+   "projections": [],
+   "inject": {},
+   "status_key": "intendedStatus",
+   "routine": true
+  },
+  {
+   "name": "CreateInlineCreative",
+   "kind": "create",
+   "method": "POST",
+   "path": "/adAccounts/{account}/creatives",
+   "scope": "path",
+   "summary": "Create a creative and the post it shows in one call: this publishes a post for the page",
+   "doc": "https://learn.microsoft.com/en-us/linkedin/marketing/integrations/ads/account-structure/create-and-manage-creatives",
+   "query": [],
+   "arrays": [],
+   "body": [
+    "creative"
+   ],
+   "set": [],
+   "projections": [],
+   "inject": {},
+   "action": "createInline",
+   "status_key": "intendedStatus",
+   "risk_reason": "it creates a post for a LinkedIn page (author) as well as the creative"
+  },
+  {
+   "name": "UpdateCreative",
+   "kind": "update",
+   "method": "POST",
+   "path": "/adAccounts/{account}/creatives/{creative}",
+   "scope": "path",
+   "summary": "Change a creative (name, intended status, call to action)",
+   "doc": "https://learn.microsoft.com/en-us/linkedin/marketing/integrations/ads/account-structure/create-and-manage-creatives",
+   "query": [],
+   "arrays": [],
+   "body": [
+    "patch"
+   ],
+   "set": [
+    "name",
+    "intendedStatus",
+    "leadgenCallToAction"
+   ],
+   "projections": [],
+   "inject": {},
+   "restli": "PARTIAL_UPDATE",
+   "current": "/adAccounts/{account}/creatives/{creative}",
+   "status_key": "intendedStatus",
+   "routine": true
+  },
+  {
+   "name": "DeleteCreative",
+   "kind": "delete",
+   "method": "DELETE",
+   "path": "/adAccounts/{account}/creatives/{creative}",
+   "scope": "path",
+   "summary": "Delete a DRAFT creative (a later one is set to PENDING_DELETION with UpdateCreative)",
+   "doc": "https://learn.microsoft.com/en-us/linkedin/marketing/integrations/ads/account-structure/create-and-manage-creatives",
+   "query": [],
+   "arrays": [],
+   "body": [],
+   "set": [],
+   "projections": [],
+   "inject": {},
+   "restli": "DELETE",
+   "current": "/adAccounts/{account}/creatives/{creative}",
+   "status_key": "intendedStatus",
+   "draft_only": true,
+   "routine": true
+  },
+  {
+   "name": "CreateConversionRule",
+   "kind": "create",
+   "method": "POST",
+   "path": "/conversions",
+   "scope": "body",
+   "summary": "Create a conversion rule: what counts as a conversion, which campaigns bid for it",
+   "doc": "https://learn.microsoft.com/en-us/linkedin/marketing/integrations/ads-reporting/conversion-tracking",
+   "query": [],
+   "arrays": [],
+   "body": [
+    "account",
+    "name",
+    "type",
+    "attributionType",
+    "postClickAttributionWindowSize",
+    "viewThroughAttributionWindowSize",
+    "urlMatchRuleExpression",
+    "conversionMethod",
+    "enabled",
+    "value",
+    "autoAssociationType",
+    "campaigns"
+   ],
+   "set": [],
+   "projections": [],
+   "inject": {},
+   "body_account": "account"
+  },
+  {
+   "name": "UpdateConversionRule",
+   "kind": "update",
+   "method": "POST",
+   "path": "/conversions/{rule}",
+   "scope": "query",
+   "summary": "Change a conversion rule",
+   "doc": "https://learn.microsoft.com/en-us/linkedin/marketing/integrations/ads-reporting/conversion-tracking",
+   "query": [],
+   "arrays": [],
+   "body": [
+    "patch"
+   ],
+   "set": [
+    "name",
+    "type",
+    "attributionType",
+    "postClickAttributionWindowSize",
+    "viewThroughAttributionWindowSize",
+    "urlMatchRuleExpression",
+    "conversionMethod",
+    "enabled",
+    "value",
+    "campaigns"
+   ],
+   "projections": [],
+   "inject": {
+    "account": "urn"
+   },
+   "restli": "PARTIAL_UPDATE",
+   "current": "/conversions/{rule}",
+   "answer_account": true
+  },
+  {
+   "name": "CreateSavedAudienceTemplate",
+   "kind": "create",
+   "method": "POST",
+   "path": "/adTargetTemplates",
+   "scope": "body",
+   "summary": "Save a targeting criteria as a template",
+   "doc": "https://learn.microsoft.com/en-us/linkedin/marketing/integrations/ads/advertising-targeting/saved-audience-templates",
+   "query": [],
+   "arrays": [],
+   "body": [
+    "account",
+    "name",
+    "targetingCriteria",
+    "audienceType"
+   ],
+   "set": [],
+   "projections": [],
+   "inject": {},
+   "body_account": "account"
+  },
+  {
+   "name": "UpdateSavedAudienceTemplate",
+   "kind": "update",
+   "method": "POST",
+   "path": "/adTargetTemplates/{template}",
+   "scope": "answer",
+   "summary": "Change a saved audience template",
+   "doc": "https://learn.microsoft.com/en-us/linkedin/marketing/integrations/ads/advertising-targeting/saved-audience-templates",
+   "query": [],
+   "arrays": [],
+   "body": [
+    "patch"
+   ],
+   "set": [
+    "name",
+    "targetingCriteria"
+   ],
+   "projections": [],
+   "inject": {},
+   "restli": "PARTIAL_UPDATE",
+   "current": "/adTargetTemplates/{template}",
+   "answer_account": true
+  },
+  {
+   "name": "DeleteSavedAudienceTemplate",
+   "kind": "delete",
+   "method": "DELETE",
+   "path": "/adTargetTemplates/{template}",
+   "scope": "answer",
+   "summary": "Delete a saved audience template",
+   "doc": "https://learn.microsoft.com/en-us/linkedin/marketing/integrations/ads/advertising-targeting/saved-audience-templates",
+   "query": [],
+   "arrays": [],
+   "body": [],
+   "set": [],
+   "projections": [],
+   "inject": {},
+   "current": "/adTargetTemplates/{template}",
+   "answer_account": true
+  },
+  {
+   "name": "CreateLeadForm",
+   "kind": "create",
+   "method": "POST",
+   "path": "/leadForms",
+   "scope": "body",
+   "summary": "Create a lead form definition (questions; answers are never read here)",
+   "doc": "https://learn.microsoft.com/en-us/linkedin/marketing/lead-sync/leadsync",
+   "query": [],
+   "arrays": [],
+   "body": [
+    "owner",
+    "name",
+    "hiddenFields",
+    "content",
+    "creationLocale",
+    "versionedLeadGenFormUrn"
+   ],
+   "set": [],
+   "projections": [],
+   "inject": {},
+   "body_account": "owner"
+  },
+  {
+   "name": "UpdateLeadForm",
+   "kind": "update",
+   "method": "POST",
+   "path": "/leadForms/{form}",
+   "scope": "answer",
+   "summary": "Change a lead form definition",
+   "doc": "https://learn.microsoft.com/en-us/linkedin/marketing/lead-sync/leadsync",
+   "query": [],
+   "arrays": [],
+   "body": [
+    "patch"
+   ],
+   "set": [
+    "name",
+    "content",
+    "hiddenFields"
+   ],
+   "projections": [],
+   "inject": {},
+   "restli": "PARTIAL_UPDATE",
+   "current": "/leadForms/{form}",
+   "answer_account": true
+  }
+ ],
+ "denied": {
+  "ListAdAccounts": "it lists every ad account the connected member can see, not only the granted one",
+  "CreateAdAccount": "creating an ad account is never offered",
+  "UpdateAdAccount": "an ad account's own settings (name, currency, billing contact, type) are never changed here",
+  "CloseAdAccount": "closing an ad account is never offered",
+  "CreateAdAccountUser": "who has access to an ad account is never changed here",
+  "UpdateAdAccountUser": "who has access to an ad account is never changed here",
+  "DeleteAdAccountUser": "who has access to an ad account is never changed here",
+  "FindAdAccountUsersByAuthenticatedUser": "it lists the member's roles on every ad account, not only the granted one",
+  "OrganizationAcls": "page and organization roles are access, never offered",
+  "OrganizationRoleAssignments": "page and organization roles are access, never offered",
+  "ListFundingSources": "billing and funding are never offered",
+  "UpdateFundingSource": "billing and funding are never offered",
+  "ListInvoices": "invoices are billing data, never offered",
+  "UpdateBilling": "billing is never offered",
+  "GenerateAccessToken": "OAuth tokens are never offered",
+  "IntrospectToken": "OAuth tokens are never offered",
+  "RefreshAccessToken": "OAuth tokens are never offered",
+  "AddDmpSegmentUsers": "it uploads people's data (hashed e-mail or ids)",
+  "RemoveDmpSegmentUsers": "it uploads people's data (hashed e-mail or ids)",
+  "AddDmpSegmentCompanies": "it uploads company lists",
+  "CreateDmpListUpload": "list uploads carry people's data",
+  "CreateDmpSegment": "matched audience segments are built from people's data",
+  "UpdateDmpSegment": "matched audience segments are built from people's data",
+  "DeleteDmpSegment": "matched audience segments are built from people's data",
+  "UploadConversionEvents": "the Conversions API takes events with hashed e-mail and member identifiers",
+  "GetLeadFormResponse": "lead form answers are people's contact data",
+  "ListLeadFormResponses": "lead form answers are people's contact data",
+  "BatchGetLeadFormResponses": "lead form answers are people's contact data",
+  "CreateLeadNotification": "lead notifications send lead data to a webhook",
+  "GetLeadNotification": "lead notifications are webhooks that carry lead data",
+  "ListLeadNotifications": "lead notifications are webhooks that carry lead data",
+  "DeleteLeadNotification": "lead notifications are webhooks that carry lead data",
+  "CreateAgencyLink": "linking an ad account to an agency or partner is access, never offered",
+  "CreatePartnerLink": "linking an ad account to an agency or partner is access, never offered"
+ }
+}

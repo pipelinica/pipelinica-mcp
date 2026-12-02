@@ -1,0 +1,29 @@
+id: ${id}
+name: ${name}
+roles: [${roles}]
+auth:
+  kind: oauth2  # oauth2, or credentials for a login and password or API key
+  provider: TODO  # oauth2: google, meta, tiktok, ... (the web app runs that provider's flow)
+  scopes: []  # oauth2: the scopes to request, as the provider writes them
+  # fields:  # credentials: the login form, stored as the access
+  #   - {key: login, label: Login}
+  #   - {key: password, label: Password, secret: true}
+  # access_id: login  # credentials: the field whose value names the connection (never a secret)
+api_version: TODO  # the platform API version the code calls
+# api_sunset: 2027-01-31  # when that version stops working, if the platform announced it
+# api_sunset_tentative: true  # when the platform gave only the month (day 1 above): any day of it
+# How `pipelinica fields watch` learns of the platform's API changes, weekly: public (a spec,
+# file or endpoint anyone can read lists the names), live (an endpoint that needs a connection
+# lists them) or probe_only (nothing lists them: the probe asks the live API). public and live
+# need the connector's api_watch() (docs/adding-a-connector.md).
+api_watch:
+  signal: probe_only
+  why: TODO  # probe_only: why no spec, file or endpoint lists the names
+# The Secret Manager secret with the platform app's settings (JSON), given to the connector as
+# ctx.app_config. Omit it when the platform has no app of its own (login and password).
+# app_config_secret: my-platform-app
+# Sources whose rows are reloaded by date (instead of fully replaced on every run):
+# incremental:
+#   date_column: date
+#   restatement_days: 30  # how far back the platform still changes data
+#   max_history_days: 370  # optional: the earliest day a run may fetch, counted back from today

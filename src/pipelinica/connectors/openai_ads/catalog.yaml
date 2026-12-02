@@ -1,0 +1,135 @@
+# Output columns of the ChatGPT Ads source: OpenAI's Insights report (`GET /v1/ad_account/insights`,
+# developers.openai.com/ads/api-reference/insights), one row per campaign, ad group, ad or the
+# whole account (the level) per day, split further by one breakdown when picked. Days are in the
+# ad account's time zone; money in its currency, in whole units (12.50, not micros).
+# Names are OpenAI's response keys, as its OpenAPI spec lists them (`InsightItemBody`,
+# developers.openai.com/ads/openapi.json); the weekly API check reads that spec. Campaign, ad
+# group and ad rows add up to the account's totals (seen 2026-11-20).
+# `levels`: the report's `aggregation_level`. The ids of a level are in every row of it.
+levels:
+  - {id: campaign, name: Campaigns}
+  - {id: ad_group, name: Ad groups}
+  - {id: ad, name: Ads}
+  - {id: account, name: Account, api_name: ad_account}
+fields:
+  - name: date
+    type: date
+    api_name: readable_time
+    description: Day the row belongs to, in the ad account's time zone
+    always: true
+  - {name: ad_account_id, type: string, label: Ad account ID, always: true, levels: [account]}
+  - {name: campaign_id, type: string, label: Campaign ID, always: true, levels: [campaign, ad_group, ad]}
+  - {name: ad_group_id, type: string, label: Ad group ID, always: true, levels: [ad_group, ad]}
+  - {name: ad_id, type: string, label: Ad ID, always: true, levels: [ad]}
+  # What the row's account, campaign, ad group or ad is called and how it is set up today: OpenAI
+  # gives today's values for every past day.
+  - {name: ad_account_name, type: string, label: Ad account name, group: dimensions, popular: true, description: "The account's name in the report (seen as its legal name)"}
+  - {name: ad_account_url, type: string, label: Ad account website, group: dimensions, category: Account}
+  - {name: campaign_name, type: string, label: Campaign name, group: dimensions, levels: [campaign, ad_group, ad], popular: true}
+  - {name: campaign_status, type: string, label: Campaign status, group: dimensions, levels: [campaign, ad_group, ad], category: Campaign, description: "active, paused or archived"}
+  - {name: campaign_description, type: string, label: Campaign description, group: dimensions, levels: [campaign, ad_group, ad], category: Campaign}
+  - {name: campaign_start_time, type: datetime, label: Campaign start, group: dimensions, levels: [campaign, ad_group, ad], category: Campaign, description: "UTC (OpenAI sends Unix seconds)"}
+  - {name: campaign_end_time, type: datetime, label: Campaign end, group: dimensions, levels: [campaign, ad_group, ad], category: Campaign, description: "UTC; empty when the campaign has no end"}
+  # Budget settings as they are today, in the account's currency (65.0 is 65 PLN, seen
+  # 2026-11-20): settings, not results.
+  - {name: campaign_budget_daily, type: number, kind: dimension, label: Campaign daily budget, group: dimensions, levels: [campaign, ad_group, ad], category: Campaign, description: "Today's setting, in the ad account's currency"}
+  - {name: campaign_budget_lifetime, type: number, kind: dimension, label: Campaign lifetime budget, group: dimensions, levels: [campaign, ad_group, ad], category: Campaign, description: "Today's setting, in the ad account's currency"}
+  - {name: ad_group_name, type: string, label: Ad group name, group: dimensions, levels: [ad_group, ad], popular: true}
+  - {name: ad_group_status, type: string, label: Ad group status, group: dimensions, levels: [ad_group, ad], category: Ad group, description: "active, paused or archived"}
+  - {name: ad_group_description, type: string, label: Ad group description, group: dimensions, levels: [ad_group, ad], category: Ad group}
+  - {name: ad_name, type: string, label: Ad name, group: dimensions, levels: [ad], popular: true}
+  - {name: ad_status, type: string, label: Ad status, group: dimensions, levels: [ad], category: Ad, description: "active, paused or archived"}
+  - {name: ad_review_status, type: string, label: Ad review status, group: dimensions, levels: [ad], category: Ad, description: "in_review, approved or rejected"}
+  - {name: ad_title, type: string, label: Ad title, group: dimensions, levels: [ad], category: Ad}
+  - {name: ad_copy, type: string, label: Ad text, group: dimensions, levels: [ad], category: Ad}
+  - {name: ad_link, type: string, label: Ad link, group: dimensions, levels: [ad], category: Ad}
+  - {name: order_created_attributed_sales_currency, type: string, label: Currency, group: dimensions, popular: true, description: "The ad account's currency (ISO 4217): spend and sales are in it. Not with a breakdown"}
+  # Breakdowns (OpenAI's `segments`): each splits every day's row; one at a time, never with the
+  # sales fields, and Platform never with Conversions (OpenAI refuses them, seen 2026-11-20).
+  # OpenAI computes the split rows apart: their sum differs from the unsplit day (up to 58 PLN of
+  # 70 a day, seen 2026-11-20), and a row's spend can be negative.
+  - {name: country_name, type: string, label: Country, group: breakdowns, category: Breakdowns, description: "ISO country code (PL). Split rows don't add up exactly to the unsplit day"}
+  - {name: device_type, type: string, label: Device, group: breakdowns, category: Breakdowns, description: "desktop, mobile, ... Split rows don't add up exactly to the unsplit day"}
+  - {name: platform, type: string, label: Platform, group: breakdowns, category: Breakdowns, description: "ChatGPT app or web: android_app, ios_app, desktop_web, ... Split rows don't add up exactly to the unsplit day"}
+  - {name: impressions, type: integer, label: Impressions, group: metrics, popular: true}
+  - {name: clicks, type: integer, label: Clicks, group: metrics, popular: true}
+  - {name: spend, type: number, label: Spend, group: metrics, popular: true, description: "In the ad account's currency"}
+  # Not additive (`pipelinica fields probe`, 2026-11-20): OpenAI's total for a period differs
+  # from the sum of its days (by about 1% over 30 days); the days equal its daily report.
+  - {name: conversions, type: integer, label: Conversions, group: metrics, popular: true, additive: false, description: "Goal conversions from clicks (30 days) and views (1 day), counted on the day of the ad click or view"}
+  - {name: order_created_attributed_sales, type: number, label: Attributed sales, group: metrics, popular: true, description: "Value of the purchases (order_created events) credited to the ads, in the ad account's currency; empty when OpenAI can't tell. Not with a breakdown"}
+  # OpenAI's own ratio for each row: conversions don't add up, so summed rows can't give a
+  # period's CPA (docs/field-selection.md, owner 2026-11-14).
+  - {name: cpa, type: number, label: Cost per conversion (CPA), group: metrics, category: Conversions, additive: false, description: "OpenAI's spend per conversion for the row; empty without conversions. Not with a breakdown"}
+# Ratios OpenAI reports, named as in its reference: shown with their formula, never exported.
+# `api_name` is OpenAI's own metric the formula must give, as `pipelinica fields probe` checks
+# (docs/field-selection.md). OpenAI's CTR is a ratio (0.04 is 4%).
+derived:
+  - {name: ctr, label: CTR, formula: "clicks / impressions", api_name: ctr, description: "A ratio, as OpenAI reports it: 0.04 is 4%"}
+  - {name: cpc, label: CPC, formula: "spend / clicks", api_name: cpc}
+  - {name: cpm, label: CPM, formula: "spend / impressions * 1000", api_name: cpm}
+  - {name: return_on_ad_spend, label: ROAS, formula: "order_created_attributed_sales / spend", api_name: order_created_roas}
+# What the report offers that this source doesn't, each with its reason.
+excluded:
+  - {name: "*_impressions", why: "a level's or a breakdown's copy of Impressions: exported as Impressions"}
+  - {name: "*_clicks", why: "a level's or a breakdown's copy of Clicks: exported as Clicks"}
+  - {name: "*_spend", why: "a level's or a breakdown's copy of Spend: exported as Spend"}
+  - {name: "*_ctr", why: "a level's or a breakdown's CTR: CTR is derived"}
+  - {name: "*_cpc", why: "a level's or a breakdown's CPC: CPC is derived"}
+  - {name: "*_cpm", why: "a level's or a breakdown's CPM: CPM is derived"}
+  - {name: "ad_account_budget_*", why: "the account's spend limits, not results: 1,000,000,000 where none is set (seen 2026-11-20)"}
+  - {name: post_click_cvr, why: "click-through conversions over clicks: the report has no click-through conversions, so no formula reproduces it"}
+  - {name: "attributed_sales_*", why: "deprecated by OpenAI: replaced by order_created_attributed_sales"}
+  - {name: roas, why: "deprecated by OpenAI: replaced by order_created_roas"}
+  - {name: "hotel_*", why: "hotel property reports (accounts enrolled in hotel ads): another report"}
+  - {name: "inventory_*", why: "hotel and product inventory rows: another report"}
+  - {name: schema_profile, why: "hotel and product inventory rows: another report"}
+  - {name: "product_*", why: "the Product breakdown (shopping feeds): about 30 days of history, for accounts with product feeds"}
+  - {name: "carousel_*", why: "the Product breakdown (shopping feeds): about 30 days of history, for accounts with product feeds"}
+  - {name: item_id, why: "the Product breakdown (shopping feeds): about 30 days of history, for accounts with product feeds"}
+  - {name: id, why: "the row's paging key"}
+  - {name: start_time, why: "the row's day as Unix seconds: date carries it"}
+  - {name: end_time, why: "the row's day as Unix seconds: date carries it"}
+  - {name: timezone, why: "the ad account's time zone, the same in every row (dates are in it)"}
+  - {name: data_status, why: "refused by the report (HTTP 400, 2026-11-20); undocumented"}
+# The wizard's presets. The first of a level is what the wizard starts from, and the probe adds
+# each field to it: it stays the broad performance report.
+presets:
+  - name: Campaign Performance
+    fields:
+      dimensions: [campaign_name]
+      metrics: [impressions, clicks, spend, conversions]
+  - name: Campaign Sales
+    fields:
+      dimensions: [campaign_name, order_created_attributed_sales_currency]
+      metrics: [spend, conversions, order_created_attributed_sales]
+  - name: Campaigns by Country
+    fields:
+      dimensions: [campaign_name]
+      breakdowns: [country_name]
+      metrics: [impressions, clicks, spend]
+  - name: Campaigns by Device
+    fields:
+      dimensions: [campaign_name]
+      breakdowns: [device_type]
+      metrics: [impressions, clicks, spend]
+  - name: Campaigns by Platform
+    fields:
+      dimensions: [campaign_name]
+      breakdowns: [platform]
+      metrics: [impressions, clicks, spend]
+  - name: Ad Group Performance
+    level: ad_group
+    fields:
+      dimensions: [campaign_name, ad_group_name]
+      metrics: [impressions, clicks, spend, conversions]
+  - name: Ad Performance
+    level: ad
+    fields:
+      dimensions: [campaign_name, ad_group_name, ad_name]
+      metrics: [impressions, clicks, spend, conversions]
+  - name: Account Totals
+    level: account
+    fields:
+      dimensions: [ad_account_name]
+      metrics: [impressions, clicks, spend, conversions]

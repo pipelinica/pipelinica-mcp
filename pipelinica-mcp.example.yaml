@@ -1,0 +1,19 @@
+# Copy to pipelinica-mcp.yaml (kept out of git) and fill in your own apps and logins.
+# HTTP only: the bearer token your AI client sends. Stdio needs none.
+token: replace-with-a-long-random-value
+# true lets AI clients make changes, each one previewed first. false: reports only.
+editing: false
+# Your platform apps, under the name each manifest's `app_config_secret` gives.
+apps:
+  google-oauth-client: {client_id: example-id, client_secret: example-secret}
+  facebook-app: {app_id: example-id, app_secret: example-secret}
+# Your logins, per platform and connection id.
+connections:
+  google_ads:
+    main:
+      label: My Google Ads
+      credentials: {refresh_token: example-refresh-token}
+  facebook_ads:
+    main:
+      label: My Meta ad accounts
+      credentials: {access_token: example-access-token}

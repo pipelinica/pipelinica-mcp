@@ -1,0 +1,38 @@
+id: linkedin_ads
+name: LinkedIn Ads
+roles: [source]
+auth:
+  kind: oauth2
+  provider: linkedin
+  # Read-only (legacy also asked rw_ads): r_ads lists the ad accounts, campaigns and creatives,
+  # r_ads_reporting reads adAnalytics, r_emailaddress gives the member's e-mail, which names the
+  # connection as legacy's did (users/{email}.accesses.linkedin_ads.{e-mail}). The app (its developer
+  # portal) refuses `openid` (checked 2026-11-22), so no OpenID Connect.
+  scopes: [r_ads, r_ads_reporting, r_emailaddress]
+  # AI clients' changes (docs/mcp.md, section 11): asked when the person chooses Editing, never
+  # by a plain connection. rw_ads is LinkedIn's read-write scope for ad accounts; the member's
+  # role on the ad account (Viewer reads only) and the app's tier still limit what it can do.
+  edit_scopes: [rw_ads]
+# Marketing API version (header LinkedIn-Version). LinkedIn supports each monthly version for at
+# least a year; the version page names the sunset when it is announced (202611: none yet,
+# checked 2026-11-22).
+api_version: "202611"
+# How `pipelinica fields watch` learns of API changes (docs/adding-a-connector.md): the metrics
+# and pivots tables of LinkedIn's Ads Reporting schema page on learn.microsoft.com, read by
+# `api_watch()`.
+api_watch:
+  signal: public
+# Secret Manager: {"client_id": ..., "client_secret": ...}: the LinkedIn app
+# legacy's connections were made with.
+app_config_secret: linkedin-app
+incremental:
+  date_column: date
+  # LinkedIn counts conversions up to 90 days after a click; its docs don't say which day it
+  # credits them to, so every run reloads 90 days (owner, 2026-11-22).
+  restatement_days: 90
+  # Performance data is kept 10 years (LinkedIn's Ads Reporting page, read 2026-11-22).
+  max_history_days: 3650
+  # Rows per calendar month, year or the whole range: one adAnalytics request per period with
+  # timeGranularity=ALL, which counts the period as a whole (reach included). LinkedIn has no
+  # weekly granularity.
+  periods: [month, year, range]

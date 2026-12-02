@@ -1,0 +1,1023 @@
+# Fields of the Google Ads API (v26, GAQL), named as in the Google Ads UI. Each `level` is a report
+# type: its `api_name` is the GAQL resource the report reads (`FROM keyword_view`); each field's
+# `api_name` is its GAQL name and its `levels` are where Google's field service says it can be
+# selected (googleAdsFields:search, 2026-11-13). Every row also carries `date` and `campaign_id`.
+levels:
+  - {id: campaign, name: Campaigns, api_name: campaign}  # the first pipelines' only level
+  - {id: ad_group, name: Ad groups, api_name: ad_group}
+  - {id: ad, name: Ads, api_name: ad_group_ad}
+  - {id: keyword, name: Keywords, api_name: keyword_view}
+  - {id: search_term, name: Search terms, api_name: search_term_view}
+fields:
+  - {name: date, type: date, description: "The day, in the account's time zone", always: true, api_name: segments.date}
+  - {name: campaign_id, type: string, label: Campaign ID, always: true, api_name: campaign.id}
+  - {name: account_id, type: string, label: Account ID, api_name: customer.id, popular: true}
+  - {name: account_name, type: string, label: Account name, api_name: customer.descriptive_name, popular: true}
+  - {name: currency, type: string, label: Currency, description: "The account's currency", api_name: customer.currency_code, popular: true}
+  - {name: campaign_name, type: string, label: Campaign, api_name: campaign.name, popular: true}
+  - {name: campaign_status, type: string, label: Campaign status, description: "ENABLED, PAUSED or REMOVED", api_name: campaign.status, popular: true}
+  - {name: channel_type, type: string, label: Campaign type, description: "Search, Display, Performance Max, ...", api_name: campaign.advertising_channel_type, popular: true}
+  - {name: ad_group_id, type: string, label: Ad group ID, api_name: ad_group.id, levels: [ad_group, ad, keyword, search_term], popular: true}
+  - {name: ad_group_name, type: string, label: Ad group, api_name: ad_group.name, levels: [ad_group, ad, keyword, search_term], popular: true}
+  - {name: ad_group_status, type: string, label: Ad group status, api_name: ad_group.status, levels: [ad_group, ad, keyword, search_term], popular: true}
+  - {name: ad_id, type: string, label: Ad ID, api_name: ad_group_ad.ad.id, levels: [ad], popular: true}
+  - {name: ad_name, type: string, label: Ad name, description: "Often empty for search ads", api_name: ad_group_ad.ad.name, levels: [ad], popular: true}
+  - {name: ad_type, type: string, label: Ad type, api_name: ad_group_ad.ad.type, levels: [ad], popular: true}
+  - {name: ad_status, type: string, label: Ad status, api_name: ad_group_ad.status, levels: [ad], popular: true}
+  - {name: keyword_id, type: string, label: Keyword ID, api_name: ad_group_criterion.criterion_id, levels: [keyword], popular: true}
+  - {name: keyword, type: string, label: Keyword, api_name: ad_group_criterion.keyword.text, levels: [keyword], popular: true}
+  - {name: match_type, type: string, label: Match type, description: "EXACT, PHRASE or BROAD", api_name: ad_group_criterion.keyword.match_type, levels: [keyword], popular: true}
+  - {name: keyword_status, type: string, label: Keyword status, api_name: ad_group_criterion.status, levels: [keyword], popular: true}
+  # The day's score (Google's historical Quality Score); the keyword's `quality_score` attribute
+  # is today's, and would land on every past day's row.
+  - name: quality_score
+    type: integer
+    label: Quality Score (hist.)
+    additive: false
+    description: "The day's Quality Score, 1 to 10; empty when Google has too little data. Google doesn't split it by device or network."
+    api_name: metrics.historical_quality_score
+    levels: [keyword]
+    popular: true
+  - {name: search_term, type: string, label: Search term, api_name: search_term_view.search_term, levels: [search_term], popular: true}
+  - {name: search_term_status, type: string, label: Added/Excluded, api_name: search_term_view.status, levels: [search_term], popular: true}
+  - {name: device, type: string, label: Device, description: "Splits each day by device", api_name: segments.device, popular: true}
+  - {name: network, type: string, label: Network, description: "Splits each day by network", api_name: segments.ad_network_type, popular: true}
+  # Not popular: they wait under "More dimensions and metrics". `hour` is a number that splits the
+  # day, so `kind: dimension`. Google takes the two conversion segments only beside the conversion
+  # metrics (Conversions, Conv. value, All conv., All conv. value, View-through conv.; v26, checked
+  # with validateOnly at every level, 2026-11-19), and the hour only at campaign and ad group level.
+  - {name: day_of_week, type: string, label: Day of week, description: "MONDAY to SUNDAY. Splits each day, so every row is one weekday of one day.", api_name: segments.day_of_week, category: Time}
+  - {name: hour, type: integer, kind: dimension, label: Hour of day, description: "0 to 23, in the account's time zone. Splits each day into up to 24 rows.", api_name: segments.hour, levels: [campaign, ad_group], category: Time}
+  - {name: conversion_action_name, type: string, label: Conversion action, description: "Splits each day by conversion action. Google takes only the conversion metrics beside it, not Clicks, Impressions or Cost.", api_name: segments.conversion_action_name, category: Conversions}
+  - {name: conversion_action_category, type: string, label: Conversion category, description: "Splits each day by conversion category (Purchase, Lead, ...). Google takes only the conversion metrics beside it, not Clicks, Impressions or Cost.", api_name: segments.conversion_action_category, category: Conversions}
+  - {name: impressions, type: integer, label: Impressions, api_name: metrics.impressions, popular: true}
+  - {name: clicks, type: integer, label: Clicks, api_name: metrics.clicks, popular: true}
+  - {name: cost, type: number, label: Cost, description: "In the account's currency", api_name: metrics.cost_micros, popular: true}
+  - {name: conversions, type: number, label: Conversions, description: "Credited to the day of the click", api_name: metrics.conversions, popular: true}
+  - {name: conversions_value, type: number, label: Conv. value, api_name: metrics.conversions_value, popular: true}
+  - {name: all_conversions, type: number, label: All conv., api_name: metrics.all_conversions, popular: true}
+  - {name: all_conversions_value, type: number, label: All conv. value, api_name: metrics.all_conversions_value, popular: true}
+  - {name: view_through_conversions, type: integer, label: View-through conv., api_name: metrics.view_through_conversions, popular: true}
+  - {name: interactions, type: integer, label: Interactions, api_name: metrics.interactions, popular: true}
+  - {name: engagements, type: integer, label: Engagements, api_name: metrics.engagements, popular: true}
+  - {name: video_views, type: integer, label: Video views, api_name: metrics.video_trueview_views, popular: true}
+  - {name: invalid_clicks, type: integer, label: Invalid clicks, api_name: metrics.invalid_clicks, levels: [campaign], popular: true}
+  - name: search_impression_share
+    type: number
+    label: Search impr. share
+    additive: false
+    description: "The share of the impressions you could have had, as a fraction (0.42 is 42%). Google gives 0.0999 for under 10%."
+    api_name: metrics.search_impression_share
+    levels: [campaign, ad_group, keyword]
+    popular: true
+  # Every other field Google's field service lists at a level (googleAdsFields:search, 2026-11-21),
+  # in sections by category. Not popular: they wait under "More dimensions and metrics".
+  - {name: account_auto_tagging_enabled, type: boolean, label: Account auto-tagging, api_name: customer.auto_tagging_enabled, category: Account}
+  - {name: account_contains_eu_political_advertising, type: string, label: Account EU political advertising declaration, api_name: customer.contains_eu_political_advertising, category: Account}
+  - {name: account_customer_agreement_setting_accepted_lead_form_terms, type: boolean, label: Account accepted lead form terms, api_name: customer.customer_agreement_setting.accepted_lead_form_terms, category: Account}
+  - {name: account_final_url_suffix, type: string, label: Account final URL suffix, api_name: customer.final_url_suffix, category: Account}
+  - {name: account_has_partners_badge, type: boolean, label: Account has Partners badge, api_name: customer.has_partners_badge, category: Account}
+  - {name: account_image_asset_auto_migration_done, type: boolean, label: Account image asset migration done, api_name: customer.image_asset_auto_migration_done, category: Account}
+  - {name: account_image_asset_auto_migration_done_date_time, type: string, label: Account image asset migration date, api_name: customer.image_asset_auto_migration_done_date_time, category: Account, description: "In the account's time zone"}
+  - {name: account_local_services_settings_redemption_provider_info_external_merchant_id_alphanumeric_id, type: string, label: Account local services merchant alphanumeric ID, api_name: customer.local_services_settings.redemption_provider_info.external_merchant_id.alphanumeric_id, category: Account}
+  - {name: account_local_services_settings_redemption_provider_info_external_merchant_id_numeric_id, type: string, label: Account local services merchant numeric ID, api_name: customer.local_services_settings.redemption_provider_info.external_merchant_id.numeric_id, category: Account}
+  - {name: account_location_asset_auto_migration_done, type: boolean, label: Account location asset migration done, api_name: customer.location_asset_auto_migration_done, category: Account}
+  - {name: account_location_asset_auto_migration_done_date_time, type: string, label: Account location asset migration date, api_name: customer.location_asset_auto_migration_done_date_time, category: Account, description: "In the account's time zone"}
+  - {name: account_manager, type: boolean, label: Account is a manager account, api_name: customer.manager, category: Account}
+  - {name: account_optimization_score, type: number, label: Account optimization score, api_name: customer.optimization_score, kind: dimension, category: Account, description: "As a fraction: 0.42 is 42%. Empty for manager accounts and unscored accounts"}
+  - {name: account_optimization_score_weight, type: number, label: Account optimization score weight, api_name: customer.optimization_score_weight, kind: dimension, category: Account, description: Weights the optimization score when scores of several accounts are combined}
+  - {name: account_pay_per_conversion_eligibility_failure_reasons, type: string, label: Account pay per conversion ineligibility reasons, api_name: customer.pay_per_conversion_eligibility_failure_reasons, category: Account}
+  - {name: account_remarketing_setting_google_global_site_tag, type: string, label: Account global site tag, api_name: customer.remarketing_setting.google_global_site_tag, category: Account}
+  - {name: account_status, type: string, label: Account status, api_name: customer.status, category: Account}
+  - {name: account_test_account, type: boolean, label: Account is a test account, api_name: customer.test_account, category: Account}
+  - {name: account_time_zone, type: string, label: Account time zone, api_name: customer.time_zone, category: Account}
+  - {name: account_tracking_url_template, type: string, label: Account tracking template, api_name: customer.tracking_url_template, category: Account}
+  - {name: account_video_brand_safety_suitability, type: string, label: Account video brand safety suitability, api_name: customer.video_brand_safety_suitability, category: Account}
+  - {name: campaign_advertising_channel_sub_type, type: string, label: Campaign subtype, api_name: campaign.advertising_channel_sub_type, category: Campaign}
+  - {name: campaign_end_date_time, type: string, label: Campaign end date, api_name: campaign.end_date_time, category: Campaign, description: "In the account's time zone. Empty when the campaign runs without an end"}
+  - {name: campaign_optimization_score, type: number, label: Optimization score, api_name: campaign.optimization_score, kind: dimension, category: Campaign, description: "As a fraction: 0.42 is 42%. Empty for unscored campaigns"}
+  - {name: campaign_primary_status, type: string, label: Campaign primary status, api_name: campaign.primary_status, category: Campaign}
+  - {name: campaign_primary_status_reasons, type: string, label: Campaign primary status reasons, api_name: campaign.primary_status_reasons, category: Campaign}
+  - {name: campaign_serving_status, type: string, label: Campaign serving status, api_name: campaign.serving_status, category: Campaign}
+  - {name: campaign_start_date_time, type: string, label: Campaign start date, api_name: campaign.start_date_time, category: Campaign, description: "In the account's time zone"}
+  - {name: campaign_aca_migration_date_time, type: string, label: Campaign AI Max migration date (from ACA), api_name: campaign.aca_migration_date_time, category: Campaign settings, description: "In the account's time zone"}
+  - {name: campaign_ad_serving_optimization_status, type: string, label: Campaign ad rotation, api_name: campaign.ad_serving_optimization_status, category: Campaign settings}
+  - {name: campaign_ai_max_setting_bundling_required, type: string, label: Campaign AI Max bundling required, api_name: campaign.ai_max_setting.bundling_required, category: Campaign settings}
+  - {name: campaign_ai_max_setting_enable_ai_max, type: boolean, label: Campaign AI Max enabled, api_name: campaign.ai_max_setting.enable_ai_max, category: Campaign settings}
+  - {name: campaign_audience_setting_use_audience_grouped, type: boolean, label: Campaign uses audience groups, api_name: campaign.audience_setting.use_audience_grouped, category: Campaign settings}
+  - {name: campaign_brand_guidelines_accent_color, type: string, label: Campaign brand accent color, api_name: campaign.brand_guidelines.accent_color, category: Campaign settings, description: "As a hex color code, such as #FFFFFF"}
+  - {name: campaign_brand_guidelines_main_color, type: string, label: Campaign brand main color, api_name: campaign.brand_guidelines.main_color, category: Campaign settings, description: "As a hex color code, such as #FFFFFF"}
+  - {name: campaign_brand_guidelines_predefined_font_family, type: string, label: Campaign brand font family, api_name: campaign.brand_guidelines.predefined_font_family, category: Campaign settings}
+  - {name: campaign_brand_guidelines_enabled, type: boolean, label: Campaign brand guidelines enabled, api_name: campaign.brand_guidelines_enabled, category: Campaign settings}
+  - {name: campaign_broad_match_migration_date_time, type: string, label: Campaign AI Max migration date (from broad match), api_name: campaign.broad_match_migration_date_time, category: Campaign settings, description: "In the account's time zone"}
+  - {name: campaign_contains_eu_political_advertising, type: string, label: Campaign EU political advertising declaration, api_name: campaign.contains_eu_political_advertising, category: Campaign settings}
+  - {name: campaign_demand_gen_campaign_settings_upgraded_targeting, type: boolean, label: Campaign Demand Gen upgraded targeting, api_name: campaign.demand_gen_campaign_settings.upgraded_targeting, category: Campaign settings}
+  - {name: campaign_dynamic_search_ads_setting_domain_name, type: string, label: Campaign dynamic search domain, api_name: campaign.dynamic_search_ads_setting.domain_name, category: Campaign settings}
+  - {name: campaign_dynamic_search_ads_setting_language_code, type: string, label: Campaign dynamic search language, api_name: campaign.dynamic_search_ads_setting.language_code, category: Campaign settings}
+  - {name: campaign_dynamic_search_ads_setting_use_supplied_urls_only, type: boolean, label: Campaign dynamic search supplied URLs only, api_name: campaign.dynamic_search_ads_setting.use_supplied_urls_only, category: Campaign settings}
+  - {name: campaign_excluded_parent_asset_field_types, type: string, label: Campaign excluded asset field types, api_name: campaign.excluded_parent_asset_field_types, category: Campaign settings}
+  - {name: campaign_excluded_parent_asset_set_types, type: string, label: Campaign excluded asset set types, api_name: campaign.excluded_parent_asset_set_types, category: Campaign settings}
+  - {name: campaign_experiment_type, type: string, label: Campaign experiment type, api_name: campaign.experiment_type, category: Campaign settings}
+  - {name: campaign_feed_types, type: string, label: Campaign feed types, api_name: campaign.feed_types, category: Campaign settings}
+  - {name: campaign_final_url_suffix, type: string, label: Campaign final URL suffix, api_name: campaign.final_url_suffix, category: Campaign settings}
+  - {name: campaign_geo_target_type_setting_negative_geo_target_type, type: string, label: Campaign excluded location targeting method, api_name: campaign.geo_target_type_setting.negative_geo_target_type, category: Campaign settings}
+  - {name: campaign_geo_target_type_setting_positive_geo_target_type, type: string, label: Campaign targeted location targeting method, api_name: campaign.geo_target_type_setting.positive_geo_target_type, category: Campaign settings}
+  - {name: campaign_keyword_match_type, type: string, label: Campaign keyword match type, api_name: campaign.keyword_match_type, category: Campaign settings}
+  - {name: campaign_listing_type, type: string, label: Campaign listing type, api_name: campaign.listing_type, category: Campaign settings}
+  - {name: campaign_local_campaign_setting_location_source_type, type: string, label: Campaign local location source, api_name: campaign.local_campaign_setting.location_source_type, category: Campaign settings}
+  - {name: campaign_missing_eu_political_advertising_declaration, type: boolean, label: Campaign missing EU political advertising declaration, api_name: campaign.missing_eu_political_advertising_declaration, category: Campaign settings}
+  - {name: campaign_network_settings_target_content_network, type: boolean, label: Campaign targets Display Network, api_name: campaign.network_settings.target_content_network, category: Campaign settings}
+  - {name: campaign_network_settings_target_google_search, type: boolean, label: Campaign targets Google Search, api_name: campaign.network_settings.target_google_search, category: Campaign settings}
+  - {name: campaign_network_settings_target_google_tv_network, type: boolean, label: Campaign targets Google TV, api_name: campaign.network_settings.target_google_tv_network, category: Campaign settings}
+  - {name: campaign_network_settings_target_partner_search_network, type: boolean, label: Campaign targets partner search network, api_name: campaign.network_settings.target_partner_search_network, category: Campaign settings}
+  - {name: campaign_network_settings_target_search_network, type: boolean, label: Campaign targets search partners, api_name: campaign.network_settings.target_search_network, category: Campaign settings}
+  - {name: campaign_network_settings_target_youtube, type: boolean, label: Campaign targets YouTube, api_name: campaign.network_settings.target_youtube, category: Campaign settings}
+  - {name: campaign_optimization_goal_setting_optimization_goal_types, type: string, label: Campaign optimization goals, api_name: campaign.optimization_goal_setting.optimization_goal_types, category: Campaign settings}
+  - {name: campaign_payment_mode, type: string, label: Campaign payment mode, api_name: campaign.payment_mode, category: Campaign settings}
+  - {name: campaign_performance_max_upgrade_status, type: string, label: Campaign Performance Max upgrade status, api_name: campaign.performance_max_upgrade.status, category: Campaign settings}
+  - {name: campaign_pmax_campaign_settings_local_services_enabled, type: boolean, label: Campaign Performance Max local services enabled, api_name: campaign.pmax_campaign_settings.local_services_enabled, category: Campaign settings}
+  - {name: campaign_pmax_campaign_settings_local_services_pmax_campaign_settings_country_code, type: string, label: Campaign Performance Max local services country, api_name: campaign.pmax_campaign_settings.local_services_pmax_campaign_settings.country_code, category: Campaign settings}
+  - {name: campaign_pmax_campaign_settings_local_services_pmax_campaign_settings_founding_year, type: integer, label: Campaign Performance Max local services founding year, api_name: campaign.pmax_campaign_settings.local_services_pmax_campaign_settings.founding_year, kind: dimension, category: Campaign settings}
+  - {name: campaign_pmax_campaign_settings_local_services_pmax_campaign_settings_listing_id, type: string, label: Campaign Performance Max local services listing ID, api_name: campaign.pmax_campaign_settings.local_services_pmax_campaign_settings.listing_id, category: Campaign settings}
+  - {name: campaign_pmax_campaign_settings_local_services_pmax_campaign_settings_navigational_query_leads_enabled, type: boolean, label: Campaign Performance Max local services navigational query leads enabled, api_name: campaign.pmax_campaign_settings.local_services_pmax_campaign_settings.navigational_query_leads_enabled, category: Campaign settings}
+  - {name: campaign_real_time_bidding_setting_opt_in, type: boolean, label: Campaign real-time bidding opt-in, api_name: campaign.real_time_bidding_setting.opt_in, category: Campaign settings}
+  - {name: campaign_text_guidelines_term_exclusions, type: string, label: Campaign text guidelines excluded terms, api_name: campaign.text_guidelines.term_exclusions, category: Campaign settings}
+  - {name: campaign_tracking_setting_tracking_url, type: string, label: Campaign tracking URL, api_name: campaign.tracking_setting.tracking_url, category: Campaign settings}
+  - {name: campaign_tracking_url_template, type: string, label: Campaign tracking template, api_name: campaign.tracking_url_template, category: Campaign settings}
+  - {name: campaign_vanity_pharma_vanity_pharma_display_url_mode, type: string, label: Campaign vanity pharma display URL mode, api_name: campaign.vanity_pharma.vanity_pharma_display_url_mode, category: Campaign settings}
+  - {name: campaign_vanity_pharma_vanity_pharma_text, type: string, label: Campaign vanity pharma text, api_name: campaign.vanity_pharma.vanity_pharma_text, category: Campaign settings}
+  - {name: campaign_view_through_conversion_optimization_enabled, type: boolean, label: Campaign view-through conversion optimization, api_name: campaign.view_through_conversion_optimization_enabled, category: Campaign settings}
+  - {name: budget_aligned_bidding_strategy_id, type: string, label: Budget aligned bid strategy ID, api_name: campaign_budget.aligned_bidding_strategy_id, levels: [campaign], category: Budget}
+  - {name: budget_amount, type: number, label: Budget amount, api_name: campaign_budget.amount_micros, kind: dimension, levels: [campaign], category: Budget, description: "Daily amount, in the account's currency"}
+  - {name: budget_budget_network_eligibility_eligible, type: boolean, label: Budget eligible for network, api_name: campaign_budget.budget_network_eligibility.eligible, levels: [campaign], category: Budget}
+  - {name: budget_budget_network_eligibility_ineligible_reasons, type: string, label: Budget network ineligibility reasons, api_name: campaign_budget.budget_network_eligibility.ineligible_reasons, levels: [campaign], category: Budget}
+  - {name: budget_delivery_method, type: string, label: Budget delivery method, api_name: campaign_budget.delivery_method, levels: [campaign], category: Budget}
+  - {name: budget_explicitly_shared, type: boolean, label: Budget is shared, api_name: campaign_budget.explicitly_shared, levels: [campaign], category: Budget}
+  - {name: budget_has_recommended_budget, type: boolean, label: Budget has a recommendation, api_name: campaign_budget.has_recommended_budget, levels: [campaign], category: Budget}
+  - {name: budget_id, type: string, label: Budget ID, api_name: campaign_budget.id, levels: [campaign], category: Budget}
+  - {name: budget_name, type: string, label: Budget name, api_name: campaign_budget.name, levels: [campaign], category: Budget}
+  - {name: budget_period, type: string, label: Budget period, api_name: campaign_budget.period, levels: [campaign], category: Budget}
+  - {name: budget_recommended_budget_amount, type: number, label: Budget recommended amount, api_name: campaign_budget.recommended_budget_amount_micros, kind: dimension, levels: [campaign], category: Budget, description: "In the account's currency"}
+  - {name: budget_recommended_budget_estimated_change_weekly_clicks, type: integer, label: Budget recommended change in weekly clicks, api_name: campaign_budget.recommended_budget_estimated_change_weekly_clicks, kind: dimension, levels: [campaign], category: Budget, description: Estimated change if the recommended amount is applied}
+  - {name: budget_recommended_budget_estimated_change_weekly_cost, type: number, label: Budget recommended change in weekly cost, api_name: campaign_budget.recommended_budget_estimated_change_weekly_cost_micros, kind: dimension, levels: [campaign], category: Budget, description: "Estimated change in the account's currency"}
+  - {name: budget_recommended_budget_estimated_change_weekly_interactions, type: integer, label: Budget recommended change in weekly interactions, api_name: campaign_budget.recommended_budget_estimated_change_weekly_interactions, kind: dimension, levels: [campaign], category: Budget, description: Estimated change if the recommended amount is applied}
+  - {name: budget_recommended_budget_estimated_change_weekly_views, type: integer, label: Budget recommended change in weekly views, api_name: campaign_budget.recommended_budget_estimated_change_weekly_views, kind: dimension, levels: [campaign], category: Budget, description: Estimated change if the recommended amount is applied}
+  - {name: budget_reference_count, type: integer, label: Budget campaigns, api_name: campaign_budget.reference_count, kind: dimension, levels: [campaign], category: Budget}
+  - {name: budget_status, type: string, label: Budget status, api_name: campaign_budget.status, levels: [campaign], category: Budget}
+  - {name: budget_total_amount, type: number, label: Budget total amount, api_name: campaign_budget.total_amount_micros, kind: dimension, levels: [campaign], category: Budget, description: "For a custom period budget, in the account's currency"}
+  - {name: budget_type, type: string, label: Budget type, api_name: campaign_budget.type, levels: [campaign], category: Budget}
+  - {name: accessible_bidding_strategy_id, type: string, label: Accessible bid strategy ID, api_name: accessible_bidding_strategy.id, levels: [campaign, ad_group, keyword], category: Bidding}
+  - {name: accessible_bidding_strategy_maximize_conversion_value_target_roas, type: number, label: Accessible bid strategy maximize conversion value target ROAS, api_name: accessible_bidding_strategy.maximize_conversion_value.target_roas, kind: dimension, levels: [campaign, ad_group, keyword], category: Bidding}
+  - {name: accessible_bidding_strategy_maximize_conversions_target_cpa, type: number, label: Accessible bid strategy maximize conversions target CPA, api_name: accessible_bidding_strategy.maximize_conversions.target_cpa_micros, kind: dimension, levels: [campaign, ad_group, keyword], category: Bidding, description: "In the account's currency"}
+  - {name: accessible_bidding_strategy_name, type: string, label: Accessible bid strategy name, api_name: accessible_bidding_strategy.name, levels: [campaign, ad_group, keyword], category: Bidding}
+  - {name: accessible_bidding_strategy_owner_customer_id, type: string, label: Accessible bid strategy owner account ID, api_name: accessible_bidding_strategy.owner_customer_id, levels: [campaign, ad_group, keyword], category: Bidding}
+  - {name: accessible_bidding_strategy_owner_descriptive_name, type: string, label: Accessible bid strategy owner account name, api_name: accessible_bidding_strategy.owner_descriptive_name, levels: [campaign, ad_group, keyword], category: Bidding}
+  - {name: accessible_bidding_strategy_target_cpa_target_cpa, type: number, label: Accessible bid strategy target CPA, api_name: accessible_bidding_strategy.target_cpa.target_cpa_micros, kind: dimension, levels: [campaign, ad_group, keyword], category: Bidding, description: "In the account's currency"}
+  - {name: accessible_bidding_strategy_target_impression_share_cpc_bid_ceiling, type: number, label: Accessible bid strategy target impression share CPC bid ceiling, api_name: accessible_bidding_strategy.target_impression_share.cpc_bid_ceiling_micros, kind: dimension, levels: [campaign, ad_group, keyword], category: Bidding, description: "In the account's currency"}
+  - {name: accessible_bidding_strategy_target_impression_share_location, type: string, label: Accessible bid strategy impression share location, api_name: accessible_bidding_strategy.target_impression_share.location, levels: [campaign, ad_group, keyword], category: Bidding}
+  - {name: accessible_bidding_strategy_target_impression_share_location_fraction, type: number, label: Accessible bid strategy target impression share, api_name: accessible_bidding_strategy.target_impression_share.location_fraction_micros, kind: dimension, levels: [campaign, ad_group, keyword], category: Bidding, description: "As a fraction: 0.42 is 42%"}
+  - {name: accessible_bidding_strategy_target_roas_target_roas, type: number, label: Accessible bid strategy target ROAS, api_name: accessible_bidding_strategy.target_roas.target_roas, kind: dimension, levels: [campaign, ad_group, keyword], category: Bidding}
+  - {name: accessible_bidding_strategy_target_spend_cpc_bid_ceiling, type: number, label: Accessible bid strategy maximize clicks CPC bid ceiling, api_name: accessible_bidding_strategy.target_spend.cpc_bid_ceiling_micros, kind: dimension, levels: [campaign, ad_group, keyword], category: Bidding, description: "In the account's currency"}
+  - {name: accessible_bidding_strategy_type, type: string, label: Accessible bid strategy type, api_name: accessible_bidding_strategy.type, levels: [campaign, ad_group, keyword], category: Bidding}
+  - {name: ad_group_cpc_bid, type: number, label: Ad group CPC bid, api_name: ad_group.cpc_bid_micros, kind: dimension, levels: [ad_group, ad, keyword, search_term], category: Bidding, description: "In the account's currency"}
+  - {name: ad_group_cpm_bid, type: number, label: Ad group CPM bid, api_name: ad_group.cpm_bid_micros, kind: dimension, levels: [ad_group, ad, keyword, search_term], category: Bidding, description: "In the account's currency"}
+  - {name: ad_group_cpv_bid, type: number, label: Ad group CPV bid, api_name: ad_group.cpv_bid_micros, kind: dimension, levels: [ad_group, ad, keyword, search_term], category: Bidding, description: "In the account's currency"}
+  - {name: ad_group_effective_cpc_bid, type: number, label: Ad group effective CPC bid, api_name: ad_group.effective_cpc_bid_micros, kind: dimension, levels: [ad_group, ad, keyword, search_term], category: Bidding, description: "In the account's currency"}
+  - {name: ad_group_effective_target_cpa, type: number, label: Ad group effective target CPA, api_name: ad_group.effective_target_cpa_micros, kind: dimension, levels: [ad_group, ad, keyword, search_term], category: Bidding, description: "In the account's currency"}
+  - {name: ad_group_effective_target_cpa_source, type: string, label: Ad group effective target CPA source, api_name: ad_group.effective_target_cpa_source, levels: [ad_group, ad, keyword, search_term], category: Bidding}
+  - {name: ad_group_effective_target_cpc, type: integer, label: Ad group effective target CPC, api_name: ad_group.effective_target_cpc, kind: dimension, levels: [ad_group, ad, keyword, search_term], category: Bidding}
+  - {name: ad_group_effective_target_cpc_source, type: string, label: Ad group effective target CPC source, api_name: ad_group.effective_target_cpc_source, levels: [ad_group, ad, keyword, search_term], category: Bidding}
+  - {name: ad_group_effective_target_roas, type: number, label: Ad group effective target ROAS, api_name: ad_group.effective_target_roas, kind: dimension, levels: [ad_group, ad, keyword, search_term], category: Bidding}
+  - {name: ad_group_effective_target_roas_source, type: string, label: Ad group effective target ROAS source, api_name: ad_group.effective_target_roas_source, levels: [ad_group, ad, keyword, search_term], category: Bidding}
+  - {name: ad_group_fixed_cpm, type: number, label: Ad group fixed CPM bid, api_name: ad_group.fixed_cpm_micros, kind: dimension, levels: [ad_group, ad, keyword, search_term], category: Bidding, description: "In the account's currency"}
+  - {name: ad_group_percent_cpc_bid, type: number, label: Ad group percent CPC bid, api_name: ad_group.percent_cpc_bid_micros, kind: dimension, levels: [ad_group, ad, keyword, search_term], category: Bidding, description: "As a fraction of the advertised price: 0.1 is 10%"}
+  - {name: ad_group_target_cpa, type: number, label: Ad group target CPA, api_name: ad_group.target_cpa_micros, kind: dimension, levels: [ad_group, ad, keyword, search_term], category: Bidding, description: "In the account's currency"}
+  - {name: ad_group_target_cpc, type: number, label: Ad group target CPC, api_name: ad_group.target_cpc_micros, kind: dimension, levels: [ad_group, ad, keyword, search_term], category: Bidding, description: "In the account's currency"}
+  - {name: ad_group_target_cpm, type: number, label: Ad group target CPM, api_name: ad_group.target_cpm_micros, kind: dimension, levels: [ad_group, ad, keyword, search_term], category: Bidding, description: "In the account's currency"}
+  - {name: ad_group_target_cpv, type: number, label: Ad group target CPV, api_name: ad_group.target_cpv_micros, kind: dimension, levels: [ad_group, ad, keyword, search_term], category: Bidding, description: "In the account's currency"}
+  - {name: ad_group_target_roas, type: number, label: Ad group target ROAS, api_name: ad_group.target_roas, kind: dimension, levels: [ad_group, ad, keyword, search_term], category: Bidding}
+  - {name: criterion_bid_modifier, type: number, label: Keyword bid modifier, api_name: ad_group_criterion.bid_modifier, kind: dimension, levels: [keyword], category: Bidding, description: "A multiplier: 1.2 raises the bid by 20%"}
+  - {name: criterion_cpc_bid, type: number, label: Keyword CPC bid, api_name: ad_group_criterion.cpc_bid_micros, kind: dimension, levels: [keyword], category: Bidding, description: "In the account's currency"}
+  - {name: criterion_cpm_bid, type: number, label: Keyword CPM bid, api_name: ad_group_criterion.cpm_bid_micros, kind: dimension, levels: [keyword], category: Bidding, description: "In the account's currency"}
+  - {name: criterion_cpv_bid, type: number, label: Keyword CPV bid, api_name: ad_group_criterion.cpv_bid_micros, kind: dimension, levels: [keyword], category: Bidding, description: "In the account's currency"}
+  - {name: criterion_effective_cpc_bid, type: number, label: Keyword effective CPC bid, api_name: ad_group_criterion.effective_cpc_bid_micros, kind: dimension, levels: [keyword], category: Bidding, description: "In the account's currency"}
+  - {name: criterion_effective_cpc_bid_source, type: string, label: Keyword effective CPC bid source, api_name: ad_group_criterion.effective_cpc_bid_source, levels: [keyword], category: Bidding}
+  - {name: criterion_effective_cpm_bid, type: number, label: Keyword effective CPM bid, api_name: ad_group_criterion.effective_cpm_bid_micros, kind: dimension, levels: [keyword], category: Bidding, description: "In the account's currency"}
+  - {name: criterion_effective_cpm_bid_source, type: string, label: Keyword effective CPM bid source, api_name: ad_group_criterion.effective_cpm_bid_source, levels: [keyword], category: Bidding}
+  - {name: criterion_effective_cpv_bid, type: number, label: Keyword effective CPV bid, api_name: ad_group_criterion.effective_cpv_bid_micros, kind: dimension, levels: [keyword], category: Bidding, description: "In the account's currency"}
+  - {name: criterion_effective_cpv_bid_source, type: string, label: Keyword effective CPV bid source, api_name: ad_group_criterion.effective_cpv_bid_source, levels: [keyword], category: Bidding}
+  - {name: criterion_effective_percent_cpc_bid, type: number, label: Keyword effective percent CPC bid, api_name: ad_group_criterion.effective_percent_cpc_bid_micros, kind: dimension, levels: [keyword], category: Bidding, description: "As a fraction of the advertised price: 0.1 is 10%"}
+  - {name: criterion_effective_percent_cpc_bid_source, type: string, label: Keyword effective percent CPC bid source, api_name: ad_group_criterion.effective_percent_cpc_bid_source, levels: [keyword], category: Bidding}
+  - {name: criterion_percent_cpc_bid, type: number, label: Keyword percent CPC bid, api_name: ad_group_criterion.percent_cpc_bid_micros, kind: dimension, levels: [keyword], category: Bidding, description: "As a fraction of the advertised price: 0.1 is 10%"}
+  - {name: criterion_position_estimates_first_page_cpc, type: number, label: Keyword first page bid estimate, api_name: ad_group_criterion.position_estimates.first_page_cpc_micros, kind: dimension, levels: [keyword], category: Bidding, description: "In the account's currency"}
+  - {name: criterion_position_estimates_first_position_cpc, type: number, label: Keyword first position bid estimate, api_name: ad_group_criterion.position_estimates.first_position_cpc_micros, kind: dimension, levels: [keyword], category: Bidding, description: "In the account's currency"}
+  - {name: criterion_position_estimates_top_of_page_cpc, type: number, label: Keyword top of page bid estimate, api_name: ad_group_criterion.position_estimates.top_of_page_cpc_micros, kind: dimension, levels: [keyword], category: Bidding, description: "In the account's currency"}
+  - {name: bidding_strategy_aligned_campaign_budget_id, type: string, label: Portfolio bid strategy aligned budget ID, api_name: bidding_strategy.aligned_campaign_budget_id, levels: [campaign, ad_group, keyword], category: Bidding}
+  - {name: bidding_strategy_campaign_count, type: integer, label: Portfolio bid strategy campaigns, api_name: bidding_strategy.campaign_count, kind: dimension, levels: [campaign, ad_group, keyword], category: Bidding}
+  - {name: bidding_strategy_currency_code, type: string, label: Portfolio bid strategy currency, api_name: bidding_strategy.currency_code, levels: [campaign, ad_group, keyword], category: Bidding}
+  - {name: bidding_strategy_effective_currency_code, type: string, label: Portfolio bid strategy effective currency, api_name: bidding_strategy.effective_currency_code, levels: [campaign, ad_group, keyword], category: Bidding}
+  - {name: bidding_strategy_id, type: string, label: Portfolio bid strategy ID, api_name: bidding_strategy.id, levels: [campaign, ad_group, keyword], category: Bidding}
+  - {name: bidding_strategy_maximize_conversion_value_cpc_bid_ceiling, type: number, label: Portfolio bid strategy maximize conversion value CPC bid ceiling, api_name: bidding_strategy.maximize_conversion_value.cpc_bid_ceiling_micros, kind: dimension, levels: [campaign, ad_group, keyword], category: Bidding, description: "In the account's currency"}
+  - {name: bidding_strategy_maximize_conversion_value_cpc_bid_floor, type: number, label: Portfolio bid strategy maximize conversion value CPC bid floor, api_name: bidding_strategy.maximize_conversion_value.cpc_bid_floor_micros, kind: dimension, levels: [campaign, ad_group, keyword], category: Bidding, description: "In the account's currency"}
+  - {name: bidding_strategy_maximize_conversion_value_target_roas, type: number, label: Portfolio bid strategy maximize conversion value target ROAS, api_name: bidding_strategy.maximize_conversion_value.target_roas, kind: dimension, levels: [campaign, ad_group, keyword], category: Bidding}
+  - {name: bidding_strategy_maximize_conversion_value_target_roas_tolerance_percent_millis, type: integer, label: Portfolio bid strategy maximize conversion value ROAS tolerance, api_name: bidding_strategy.maximize_conversion_value.target_roas_tolerance_percent_millis, kind: dimension, levels: [campaign, ad_group, keyword], category: Bidding, description: "In thousandths of a percent: 10,000 is 10%"}
+  - {name: bidding_strategy_maximize_conversions_cpc_bid_ceiling, type: number, label: Portfolio bid strategy maximize conversions CPC bid ceiling, api_name: bidding_strategy.maximize_conversions.cpc_bid_ceiling_micros, kind: dimension, levels: [campaign, ad_group, keyword], category: Bidding, description: "In the account's currency"}
+  - {name: bidding_strategy_maximize_conversions_cpc_bid_floor, type: number, label: Portfolio bid strategy maximize conversions CPC bid floor, api_name: bidding_strategy.maximize_conversions.cpc_bid_floor_micros, kind: dimension, levels: [campaign, ad_group, keyword], category: Bidding, description: "In the account's currency"}
+  - {name: bidding_strategy_maximize_conversions_target_cpa, type: number, label: Portfolio bid strategy maximize conversions target CPA, api_name: bidding_strategy.maximize_conversions.target_cpa_micros, kind: dimension, levels: [campaign, ad_group, keyword], category: Bidding, description: "In the account's currency"}
+  - {name: bidding_strategy_name, type: string, label: Portfolio bid strategy name, api_name: bidding_strategy.name, levels: [campaign, ad_group, keyword], category: Bidding}
+  - {name: bidding_strategy_non_removed_campaign_count, type: integer, label: Portfolio bid strategy active and paused campaigns, api_name: bidding_strategy.non_removed_campaign_count, kind: dimension, levels: [campaign, ad_group, keyword], category: Bidding}
+  - {name: bidding_strategy_status, type: string, label: Portfolio bid strategy status, api_name: bidding_strategy.status, levels: [campaign, ad_group, keyword], category: Bidding}
+  - {name: bidding_strategy_target_cpa_cpc_bid_ceiling, type: number, label: Portfolio bid strategy target CPA CPC bid ceiling, api_name: bidding_strategy.target_cpa.cpc_bid_ceiling_micros, kind: dimension, levels: [campaign, ad_group, keyword], category: Bidding, description: "In the account's currency"}
+  - {name: bidding_strategy_target_cpa_cpc_bid_floor, type: number, label: Portfolio bid strategy target CPA CPC bid floor, api_name: bidding_strategy.target_cpa.cpc_bid_floor_micros, kind: dimension, levels: [campaign, ad_group, keyword], category: Bidding, description: "In the account's currency"}
+  - {name: bidding_strategy_target_cpa_target_cpa, type: number, label: Portfolio bid strategy target CPA, api_name: bidding_strategy.target_cpa.target_cpa_micros, kind: dimension, levels: [campaign, ad_group, keyword], category: Bidding, description: "In the account's currency"}
+  - {name: bidding_strategy_target_impression_share_cpc_bid_ceiling, type: number, label: Portfolio bid strategy target impression share CPC bid ceiling, api_name: bidding_strategy.target_impression_share.cpc_bid_ceiling_micros, kind: dimension, levels: [campaign, ad_group, keyword], category: Bidding, description: "In the account's currency"}
+  - {name: bidding_strategy_target_impression_share_location, type: string, label: Portfolio bid strategy impression share location, api_name: bidding_strategy.target_impression_share.location, levels: [campaign, ad_group, keyword], category: Bidding}
+  - {name: bidding_strategy_target_impression_share_location_fraction, type: number, label: Portfolio bid strategy target impression share, api_name: bidding_strategy.target_impression_share.location_fraction_micros, kind: dimension, levels: [campaign, ad_group, keyword], category: Bidding, description: "As a fraction: 0.42 is 42%"}
+  - {name: bidding_strategy_target_roas_cpc_bid_ceiling, type: number, label: Portfolio bid strategy target ROAS CPC bid ceiling, api_name: bidding_strategy.target_roas.cpc_bid_ceiling_micros, kind: dimension, levels: [campaign, ad_group, keyword], category: Bidding, description: "In the account's currency"}
+  - {name: bidding_strategy_target_roas_cpc_bid_floor, type: number, label: Portfolio bid strategy target ROAS CPC bid floor, api_name: bidding_strategy.target_roas.cpc_bid_floor_micros, kind: dimension, levels: [campaign, ad_group, keyword], category: Bidding, description: "In the account's currency"}
+  - {name: bidding_strategy_target_roas_target_roas, type: number, label: Portfolio bid strategy target ROAS, api_name: bidding_strategy.target_roas.target_roas, kind: dimension, levels: [campaign, ad_group, keyword], category: Bidding}
+  - {name: bidding_strategy_target_roas_target_roas_tolerance_percent_millis, type: integer, label: Portfolio bid strategy target ROAS tolerance, api_name: bidding_strategy.target_roas.target_roas_tolerance_percent_millis, kind: dimension, levels: [campaign, ad_group, keyword], category: Bidding, description: "In thousandths of a percent: 10,000 is 10%"}
+  - {name: bidding_strategy_target_spend_cpc_bid_ceiling, type: number, label: Portfolio bid strategy maximize clicks CPC bid ceiling, api_name: bidding_strategy.target_spend.cpc_bid_ceiling_micros, kind: dimension, levels: [campaign, ad_group, keyword], category: Bidding, description: "In the account's currency"}
+  - {name: bidding_strategy_type, type: string, label: Portfolio bid strategy type, api_name: bidding_strategy.type, levels: [campaign, ad_group, keyword], category: Bidding}
+  - {name: campaign_bidding_strategy_system_status, type: string, label: Bid strategy status, api_name: campaign.bidding_strategy_system_status, category: Bidding}
+  - {name: campaign_bidding_strategy_type, type: string, label: Bid strategy type, api_name: campaign.bidding_strategy_type, category: Bidding}
+  - {name: campaign_commission_commission_rate, type: number, label: Campaign commission rate, api_name: campaign.commission.commission_rate_micros, kind: dimension, category: Bidding, description: "As a fraction: 0.106 is 10.6%"}
+  - {name: campaign_fixed_cpm_goal, type: string, label: Campaign fixed CPM goal, api_name: campaign.fixed_cpm.goal, category: Bidding}
+  - {name: campaign_fixed_cpm_target_frequency_info_target_count, type: integer, label: Campaign fixed CPM target frequency, api_name: campaign.fixed_cpm.target_frequency_info.target_count, kind: dimension, category: Bidding}
+  - {name: campaign_fixed_cpm_target_frequency_info_time_unit, type: string, label: Campaign fixed CPM target frequency period, api_name: campaign.fixed_cpm.target_frequency_info.time_unit, category: Bidding}
+  - {name: campaign_manual_cpc_enhanced_cpc_enabled, type: boolean, label: Campaign manual CPC enhanced CPC enabled, api_name: campaign.manual_cpc.enhanced_cpc_enabled, category: Bidding}
+  - {name: campaign_maximize_conversion_value_target_roas, type: number, label: Campaign maximize conversion value target ROAS, api_name: campaign.maximize_conversion_value.target_roas, kind: dimension, category: Bidding}
+  - {name: campaign_maximize_conversion_value_target_roas_tolerance_percent_millis, type: integer, label: Campaign maximize conversion value ROAS tolerance, api_name: campaign.maximize_conversion_value.target_roas_tolerance_percent_millis, kind: dimension, category: Bidding, description: "In thousandths of a percent: 10,000 is 10%"}
+  - {name: campaign_maximize_conversions_target_cpa, type: number, label: Campaign maximize conversions target CPA, api_name: campaign.maximize_conversions.target_cpa_micros, kind: dimension, category: Bidding, description: "In the account's currency"}
+  - {name: campaign_percent_cpc_cpc_bid_ceiling, type: number, label: Campaign percent CPC bid ceiling, api_name: campaign.percent_cpc.cpc_bid_ceiling_micros, kind: dimension, category: Bidding, description: "In the account's currency"}
+  - {name: campaign_percent_cpc_enhanced_cpc_enabled, type: boolean, label: Campaign percent CPC enhanced CPC enabled, api_name: campaign.percent_cpc.enhanced_cpc_enabled, category: Bidding}
+  - {name: campaign_target_cpa_cpc_bid_ceiling, type: number, label: Campaign target CPA CPC bid ceiling, api_name: campaign.target_cpa.cpc_bid_ceiling_micros, kind: dimension, category: Bidding, description: "In the account's currency"}
+  - {name: campaign_target_cpa_cpc_bid_floor, type: number, label: Campaign target CPA CPC bid floor, api_name: campaign.target_cpa.cpc_bid_floor_micros, kind: dimension, category: Bidding, description: "In the account's currency"}
+  - {name: campaign_target_cpa_target_cpa, type: number, label: Campaign target CPA, api_name: campaign.target_cpa.target_cpa_micros, kind: dimension, category: Bidding, description: "In the account's currency"}
+  - {name: campaign_target_cpc_target_cpc, type: number, label: Campaign target CPC, api_name: campaign.target_cpc.target_cpc_micros, kind: dimension, category: Bidding, description: "In the account's currency"}
+  - {name: campaign_target_cpm_target_frequency_goal_target_count, type: integer, label: Campaign target CPM target frequency, api_name: campaign.target_cpm.target_frequency_goal.target_count, kind: dimension, category: Bidding}
+  - {name: campaign_target_cpm_target_frequency_goal_time_unit, type: string, label: Campaign target CPM target frequency period, api_name: campaign.target_cpm.target_frequency_goal.time_unit, category: Bidding}
+  - {name: campaign_target_impression_share_cpc_bid_ceiling, type: number, label: Campaign target impression share CPC bid ceiling, api_name: campaign.target_impression_share.cpc_bid_ceiling_micros, kind: dimension, category: Bidding, description: "In the account's currency"}
+  - {name: campaign_target_impression_share_location, type: string, label: Campaign impression share location, api_name: campaign.target_impression_share.location, category: Bidding}
+  - {name: campaign_target_impression_share_location_fraction, type: number, label: Campaign target impression share, api_name: campaign.target_impression_share.location_fraction_micros, kind: dimension, category: Bidding, description: "As a fraction: 0.42 is 42%"}
+  - {name: campaign_target_roas_cpc_bid_ceiling, type: number, label: Campaign target ROAS CPC bid ceiling, api_name: campaign.target_roas.cpc_bid_ceiling_micros, kind: dimension, category: Bidding, description: "In the account's currency"}
+  - {name: campaign_target_roas_cpc_bid_floor, type: number, label: Campaign target ROAS CPC bid floor, api_name: campaign.target_roas.cpc_bid_floor_micros, kind: dimension, category: Bidding, description: "In the account's currency"}
+  - {name: campaign_target_roas_target_roas, type: number, label: Campaign target ROAS, api_name: campaign.target_roas.target_roas, kind: dimension, category: Bidding}
+  - {name: campaign_target_roas_target_roas_tolerance_percent_millis, type: integer, label: Campaign target ROAS tolerance, api_name: campaign.target_roas.target_roas_tolerance_percent_millis, kind: dimension, category: Bidding, description: "In thousandths of a percent: 10,000 is 10%"}
+  - {name: campaign_target_spend_cpc_bid_ceiling, type: number, label: Campaign maximize clicks CPC bid ceiling, api_name: campaign.target_spend.cpc_bid_ceiling_micros, kind: dimension, category: Bidding, description: "In the account's currency"}
+  - {name: average_target_cpa, type: number, label: Avg. target CPA, api_name: metrics.average_target_cpa_micros, additive: false, levels: [campaign], category: Bidding, description: "In the account's currency. Empty for portfolio and non-tCPA traffic"}
+  - {name: average_target_roas, type: number, label: Avg. target ROAS, api_name: metrics.average_target_roas, additive: false, levels: [campaign], category: Bidding, description: Empty for portfolio and non-tROAS traffic}
+  - {name: ad_group_ad_rotation_mode, type: string, label: Ad group ad rotation, api_name: ad_group.ad_rotation_mode, levels: [ad_group, ad, keyword, search_term], category: Ad group}
+  - {name: ad_group_ai_max_ad_group_setting_disable_search_term_matching, type: boolean, label: Ad group AI Max search term matching disabled, api_name: ad_group.ai_max_ad_group_setting.disable_search_term_matching, levels: [ad_group, ad, keyword, search_term], category: Ad group}
+  - {name: ad_group_audience_setting_use_audience_grouped, type: boolean, label: Ad group uses audience groups, api_name: ad_group.audience_setting.use_audience_grouped, levels: [ad_group, ad, keyword, search_term], category: Ad group}
+  - {name: ad_group_demand_gen_ad_group_settings_channel_controls_channel_config, type: string, label: Ad group Demand Gen channel config, api_name: ad_group.demand_gen_ad_group_settings.channel_controls.channel_config, levels: [ad_group, ad, keyword, search_term], category: Ad group}
+  - {name: ad_group_demand_gen_ad_group_settings_channel_controls_channel_strategy, type: string, label: Ad group Demand Gen channel strategy, api_name: ad_group.demand_gen_ad_group_settings.channel_controls.channel_strategy, levels: [ad_group, ad, keyword, search_term], category: Ad group}
+  - {name: ad_group_demand_gen_ad_group_settings_channel_controls_selected_channels_discover, type: boolean, label: Ad group Demand Gen channel Discover, api_name: ad_group.demand_gen_ad_group_settings.channel_controls.selected_channels.discover, levels: [ad_group, ad, keyword, search_term], category: Ad group}
+  - {name: ad_group_demand_gen_ad_group_settings_channel_controls_selected_channels_display, type: boolean, label: Ad group Demand Gen channel Display, api_name: ad_group.demand_gen_ad_group_settings.channel_controls.selected_channels.display, levels: [ad_group, ad, keyword, search_term], category: Ad group}
+  - {name: ad_group_demand_gen_ad_group_settings_channel_controls_selected_channels_gmail, type: boolean, label: Ad group Demand Gen channel Gmail, api_name: ad_group.demand_gen_ad_group_settings.channel_controls.selected_channels.gmail, levels: [ad_group, ad, keyword, search_term], category: Ad group}
+  - {name: ad_group_demand_gen_ad_group_settings_channel_controls_selected_channels_maps, type: boolean, label: Ad group Demand Gen channel Maps, api_name: ad_group.demand_gen_ad_group_settings.channel_controls.selected_channels.maps, levels: [ad_group, ad, keyword, search_term], category: Ad group}
+  - {name: ad_group_demand_gen_ad_group_settings_channel_controls_selected_channels_youtube_in_feed, type: boolean, label: Ad group Demand Gen channel YouTube in-feed, api_name: ad_group.demand_gen_ad_group_settings.channel_controls.selected_channels.youtube_in_feed, levels: [ad_group, ad, keyword, search_term], category: Ad group}
+  - {name: ad_group_demand_gen_ad_group_settings_channel_controls_selected_channels_youtube_in_stream, type: boolean, label: Ad group Demand Gen channel YouTube in-stream, api_name: ad_group.demand_gen_ad_group_settings.channel_controls.selected_channels.youtube_in_stream, levels: [ad_group, ad, keyword, search_term], category: Ad group}
+  - {name: ad_group_demand_gen_ad_group_settings_channel_controls_selected_channels_youtube_shorts, type: boolean, label: Ad group Demand Gen channel YouTube Shorts, api_name: ad_group.demand_gen_ad_group_settings.channel_controls.selected_channels.youtube_shorts, levels: [ad_group, ad, keyword, search_term], category: Ad group}
+  - {name: ad_group_display_custom_bid_dimension, type: string, label: Ad group custom bid dimension, api_name: ad_group.display_custom_bid_dimension, levels: [ad_group, ad, keyword, search_term], category: Ad group}
+  - {name: ad_group_exclude_demographic_expansion, type: boolean, label: Ad group excludes demographic expansion, api_name: ad_group.exclude_demographic_expansion, levels: [ad_group, ad, keyword, search_term], category: Ad group}
+  - {name: ad_group_excluded_parent_asset_field_types, type: string, label: Ad group excluded asset field types, api_name: ad_group.excluded_parent_asset_field_types, levels: [ad_group, ad, keyword, search_term], category: Ad group}
+  - {name: ad_group_excluded_parent_asset_set_types, type: string, label: Ad group excluded asset set types, api_name: ad_group.excluded_parent_asset_set_types, levels: [ad_group, ad, keyword, search_term], category: Ad group}
+  - {name: ad_group_final_url_suffix, type: string, label: Ad group final URL suffix, api_name: ad_group.final_url_suffix, levels: [ad_group, ad, keyword, search_term], category: Ad group}
+  - {name: ad_group_optimized_targeting_enabled, type: boolean, label: Ad group optimized targeting, api_name: ad_group.optimized_targeting_enabled, levels: [ad_group, ad, keyword, search_term], category: Ad group}
+  - {name: ad_group_primary_status, type: string, label: Ad group primary status, api_name: ad_group.primary_status, levels: [ad_group, ad, keyword, search_term], category: Ad group}
+  - {name: ad_group_primary_status_reasons, type: string, label: Ad group primary status reasons, api_name: ad_group.primary_status_reasons, levels: [ad_group, ad, keyword, search_term], category: Ad group}
+  - {name: ad_group_tracking_url_template, type: string, label: Ad group tracking template, api_name: ad_group.tracking_url_template, levels: [ad_group, ad, keyword, search_term], category: Ad group}
+  - {name: ad_group_type, type: string, label: Ad group type, api_name: ad_group.type, levels: [ad_group, ad, keyword, search_term], category: Ad group}
+  - {name: ad_group_vertical_ads_format_setting_disable_text_ads, type: boolean, label: Ad group vertical ads text ads disabled, api_name: ad_group.vertical_ads_format_setting.disable_text_ads, levels: [ad_group, ad, keyword, search_term], category: Ad group}
+  - {name: ad_group_vertical_ads_format_setting_enable_booking_links, type: boolean, label: Ad group vertical ads booking links, api_name: ad_group.vertical_ads_format_setting.enable_booking_links, levels: [ad_group, ad, keyword, search_term], category: Ad group}
+  - {name: ad_group_vertical_ads_format_setting_enable_vertical_promotion_ads, type: boolean, label: Ad group vertical promotion ads, api_name: ad_group.vertical_ads_format_setting.enable_vertical_promotion_ads, levels: [ad_group, ad, keyword, search_term], category: Ad group}
+  - {name: ad_action_items, type: string, label: Ad strength suggestions, api_name: ad_group_ad.action_items, levels: [ad], category: Ad}
+  - {name: ad_added_by_google_ads, type: boolean, label: Ad added by Google Ads, api_name: ad_group_ad.ad.added_by_google_ads, levels: [ad], category: Ad}
+  - {name: ad_demand_gen_carousel_ad_business_name, type: string, label: Ad Demand Gen carousel business name, api_name: ad_group_ad.ad.demand_gen_carousel_ad.business_name, levels: [ad], category: Ad}
+  - {name: ad_demand_gen_carousel_ad_call_to_action_text, type: string, label: Ad Demand Gen carousel call to action, api_name: ad_group_ad.ad.demand_gen_carousel_ad.call_to_action_text, levels: [ad], category: Ad}
+  - {name: ad_demand_gen_multi_asset_ad_business_name, type: string, label: Ad Demand Gen multi-asset business name, api_name: ad_group_ad.ad.demand_gen_multi_asset_ad.business_name, levels: [ad], category: Ad}
+  - {name: ad_demand_gen_multi_asset_ad_call_to_action_text, type: string, label: Ad Demand Gen multi-asset call to action, api_name: ad_group_ad.ad.demand_gen_multi_asset_ad.call_to_action_text, levels: [ad], category: Ad}
+  - {name: ad_demand_gen_product_ad_breadcrumb1, type: string, label: Ad Demand Gen product breadcrumb 1, api_name: ad_group_ad.ad.demand_gen_product_ad.breadcrumb1, levels: [ad], category: Ad}
+  - {name: ad_demand_gen_product_ad_breadcrumb2, type: string, label: Ad Demand Gen product breadcrumb 2, api_name: ad_group_ad.ad.demand_gen_product_ad.breadcrumb2, levels: [ad], category: Ad}
+  - {name: ad_demand_gen_video_responsive_ad_breadcrumb1, type: string, label: Ad Demand Gen video breadcrumb 1, api_name: ad_group_ad.ad.demand_gen_video_responsive_ad.breadcrumb1, levels: [ad], category: Ad}
+  - {name: ad_demand_gen_video_responsive_ad_breadcrumb2, type: string, label: Ad Demand Gen video breadcrumb 2, api_name: ad_group_ad.ad.demand_gen_video_responsive_ad.breadcrumb2, levels: [ad], category: Ad}
+  - {name: ad_device_preference, type: string, label: Ad device preference, api_name: ad_group_ad.ad.device_preference, levels: [ad], category: Ad}
+  - {name: ad_display_upload_ad_display_upload_product_type, type: string, label: Ad display upload product type, api_name: ad_group_ad.ad.display_upload_ad.display_upload_product_type, levels: [ad], category: Ad}
+  - {name: ad_display_url, type: string, label: Ad display URL, api_name: ad_group_ad.ad.display_url, levels: [ad], category: Ad}
+  - {name: ad_expanded_dynamic_search_ad_description, type: string, label: Ad dynamic search description, api_name: ad_group_ad.ad.expanded_dynamic_search_ad.description, levels: [ad], category: Ad}
+  - {name: ad_expanded_dynamic_search_ad_description2, type: string, label: Ad dynamic search description 2, api_name: ad_group_ad.ad.expanded_dynamic_search_ad.description2, levels: [ad], category: Ad}
+  - {name: ad_final_mobile_urls, type: string, label: Ad final mobile URLs, api_name: ad_group_ad.ad.final_mobile_urls, levels: [ad], category: Ad}
+  - {name: ad_final_url_suffix, type: string, label: Ad final URL suffix, api_name: ad_group_ad.ad.final_url_suffix, levels: [ad], category: Ad}
+  - {name: ad_final_urls, type: string, label: Ad final URLs, api_name: ad_group_ad.ad.final_urls, levels: [ad], category: Ad}
+  - {name: ad_image_ad_image_url, type: string, label: Ad image URL, api_name: ad_group_ad.ad.image_ad.image_url, levels: [ad], category: Ad}
+  - {name: ad_image_ad_mime_type, type: string, label: Ad image type, api_name: ad_group_ad.ad.image_ad.mime_type, levels: [ad], category: Ad}
+  - {name: ad_image_ad_name, type: string, label: Ad image name, api_name: ad_group_ad.ad.image_ad.name, levels: [ad], category: Ad}
+  - {name: ad_image_ad_pixel_height, type: integer, label: Ad image height, api_name: ad_group_ad.ad.image_ad.pixel_height, kind: dimension, levels: [ad], category: Ad, description: In pixels}
+  - {name: ad_image_ad_pixel_width, type: integer, label: Ad image width, api_name: ad_group_ad.ad.image_ad.pixel_width, kind: dimension, levels: [ad], category: Ad, description: In pixels}
+  - {name: ad_image_ad_preview_image_url, type: string, label: Ad image preview URL, api_name: ad_group_ad.ad.image_ad.preview_image_url, levels: [ad], category: Ad}
+  - {name: ad_image_ad_preview_pixel_height, type: integer, label: Ad image preview height, api_name: ad_group_ad.ad.image_ad.preview_pixel_height, kind: dimension, levels: [ad], category: Ad, description: In pixels}
+  - {name: ad_image_ad_preview_pixel_width, type: integer, label: Ad image preview width, api_name: ad_group_ad.ad.image_ad.preview_pixel_width, kind: dimension, levels: [ad], category: Ad, description: In pixels}
+  - {name: ad_legacy_responsive_display_ad_accent_color, type: string, label: Ad legacy responsive display accent color, api_name: ad_group_ad.ad.legacy_responsive_display_ad.accent_color, levels: [ad], category: Ad, description: "As a hex color code, such as #FFFFFF"}
+  - {name: ad_legacy_responsive_display_ad_allow_flexible_color, type: boolean, label: Ad legacy responsive display flexible color allowed, api_name: ad_group_ad.ad.legacy_responsive_display_ad.allow_flexible_color, levels: [ad], category: Ad}
+  - {name: ad_legacy_responsive_display_ad_business_name, type: string, label: Ad legacy responsive display business name, api_name: ad_group_ad.ad.legacy_responsive_display_ad.business_name, levels: [ad], category: Ad}
+  - {name: ad_legacy_responsive_display_ad_call_to_action_text, type: string, label: Ad legacy responsive display call to action, api_name: ad_group_ad.ad.legacy_responsive_display_ad.call_to_action_text, levels: [ad], category: Ad}
+  - {name: ad_legacy_responsive_display_ad_description, type: string, label: Ad legacy responsive display description, api_name: ad_group_ad.ad.legacy_responsive_display_ad.description, levels: [ad], category: Ad}
+  - {name: ad_legacy_responsive_display_ad_format_setting, type: string, label: Ad legacy responsive display format setting, api_name: ad_group_ad.ad.legacy_responsive_display_ad.format_setting, levels: [ad], category: Ad}
+  - {name: ad_legacy_responsive_display_ad_long_headline, type: string, label: Ad legacy responsive display long headline, api_name: ad_group_ad.ad.legacy_responsive_display_ad.long_headline, levels: [ad], category: Ad}
+  - {name: ad_legacy_responsive_display_ad_main_color, type: string, label: Ad legacy responsive display main color, api_name: ad_group_ad.ad.legacy_responsive_display_ad.main_color, levels: [ad], category: Ad, description: "As a hex color code, such as #FFFFFF"}
+  - {name: ad_legacy_responsive_display_ad_price_prefix, type: string, label: Ad legacy responsive display price prefix, api_name: ad_group_ad.ad.legacy_responsive_display_ad.price_prefix, levels: [ad], category: Ad}
+  - {name: ad_legacy_responsive_display_ad_promo_text, type: string, label: Ad legacy responsive display promo text, api_name: ad_group_ad.ad.legacy_responsive_display_ad.promo_text, levels: [ad], category: Ad}
+  - {name: ad_legacy_responsive_display_ad_short_headline, type: string, label: Ad legacy responsive display short headline, api_name: ad_group_ad.ad.legacy_responsive_display_ad.short_headline, levels: [ad], category: Ad}
+  - {name: ad_local_ad_path1, type: string, label: Ad local display path 1, api_name: ad_group_ad.ad.local_ad.path1, levels: [ad], category: Ad}
+  - {name: ad_local_ad_path2, type: string, label: Ad local display path 2, api_name: ad_group_ad.ad.local_ad.path2, levels: [ad], category: Ad}
+  - {name: ad_responsive_display_ad_accent_color, type: string, label: Ad responsive display accent color, api_name: ad_group_ad.ad.responsive_display_ad.accent_color, levels: [ad], category: Ad, description: "As a hex color code, such as #FFFFFF"}
+  - {name: ad_responsive_display_ad_allow_flexible_color, type: boolean, label: Ad responsive display flexible color allowed, api_name: ad_group_ad.ad.responsive_display_ad.allow_flexible_color, levels: [ad], category: Ad}
+  - {name: ad_responsive_display_ad_business_name, type: string, label: Ad responsive display business name, api_name: ad_group_ad.ad.responsive_display_ad.business_name, levels: [ad], category: Ad}
+  - {name: ad_responsive_display_ad_call_to_action_text, type: string, label: Ad responsive display call to action, api_name: ad_group_ad.ad.responsive_display_ad.call_to_action_text, levels: [ad], category: Ad}
+  - {name: ad_responsive_display_ad_control_spec_enable_asset_enhancements, type: boolean, label: Ad responsive display asset enhancements enabled, api_name: ad_group_ad.ad.responsive_display_ad.control_spec.enable_asset_enhancements, levels: [ad], category: Ad}
+  - {name: ad_responsive_display_ad_control_spec_enable_autogen_video, type: boolean, label: Ad responsive display auto-generated video enabled, api_name: ad_group_ad.ad.responsive_display_ad.control_spec.enable_autogen_video, levels: [ad], category: Ad}
+  - {name: ad_responsive_display_ad_format_setting, type: string, label: Ad responsive display format setting, api_name: ad_group_ad.ad.responsive_display_ad.format_setting, levels: [ad], category: Ad}
+  - {name: ad_responsive_display_ad_main_color, type: string, label: Ad responsive display main color, api_name: ad_group_ad.ad.responsive_display_ad.main_color, levels: [ad], category: Ad, description: "As a hex color code, such as #FFFFFF"}
+  - {name: ad_responsive_display_ad_price_prefix, type: string, label: Ad responsive display price prefix, api_name: ad_group_ad.ad.responsive_display_ad.price_prefix, levels: [ad], category: Ad}
+  - {name: ad_responsive_display_ad_promo_text, type: string, label: Ad responsive display promo text, api_name: ad_group_ad.ad.responsive_display_ad.promo_text, levels: [ad], category: Ad}
+  - {name: ad_responsive_search_ad_path1, type: string, label: Ad responsive search display path 1, api_name: ad_group_ad.ad.responsive_search_ad.path1, levels: [ad], category: Ad}
+  - {name: ad_responsive_search_ad_path2, type: string, label: Ad responsive search display path 2, api_name: ad_group_ad.ad.responsive_search_ad.path2, levels: [ad], category: Ad}
+  - {name: ad_shopping_comparison_listing_ad_headline, type: string, label: Ad shopping comparison listing headline, api_name: ad_group_ad.ad.shopping_comparison_listing_ad.headline, levels: [ad], category: Ad}
+  - {name: ad_synthetic_content_info_advertiser_attestation_source, type: string, label: Ad synthetic content advertiser attestation source, api_name: ad_group_ad.ad.synthetic_content_info.advertiser_attestation.source, levels: [ad], category: Ad}
+  - {name: ad_synthetic_content_info_advertiser_attestation_status, type: string, label: Ad synthetic content advertiser attestation status, api_name: ad_group_ad.ad.synthetic_content_info.advertiser_attestation.status, levels: [ad], category: Ad}
+  - {name: ad_synthetic_content_info_system_attestation_source, type: string, label: Ad synthetic content system attestation source, api_name: ad_group_ad.ad.synthetic_content_info.system_attestation.source, levels: [ad], category: Ad}
+  - {name: ad_synthetic_content_info_system_attestation_status, type: string, label: Ad synthetic content system attestation status, api_name: ad_group_ad.ad.synthetic_content_info.system_attestation.status, levels: [ad], category: Ad}
+  - {name: ad_system_managed_resource_source, type: string, label: Ad system-managed source, api_name: ad_group_ad.ad.system_managed_resource_source, levels: [ad], category: Ad}
+  - {name: ad_text_ad_description1, type: string, label: Ad text ad description 1, api_name: ad_group_ad.ad.text_ad.description1, levels: [ad], category: Ad}
+  - {name: ad_text_ad_description2, type: string, label: Ad text ad description 2, api_name: ad_group_ad.ad.text_ad.description2, levels: [ad], category: Ad}
+  - {name: ad_text_ad_headline, type: string, label: Ad text ad headline, api_name: ad_group_ad.ad.text_ad.headline, levels: [ad], category: Ad}
+  - {name: ad_tracking_url_template, type: string, label: Ad tracking template, api_name: ad_group_ad.ad.tracking_url_template, levels: [ad], category: Ad}
+  - {name: ad_video_ad_bumper_action_button_label, type: string, label: Ad video bumper button label, api_name: ad_group_ad.ad.video_ad.bumper.action_button_label, levels: [ad], category: Ad}
+  - {name: ad_video_ad_bumper_action_headline, type: string, label: Ad video bumper action headline, api_name: ad_group_ad.ad.video_ad.bumper.action_headline, levels: [ad], category: Ad}
+  - {name: ad_video_ad_in_feed_description1, type: string, label: Ad video in-feed description 1, api_name: ad_group_ad.ad.video_ad.in_feed.description1, levels: [ad], category: Ad}
+  - {name: ad_video_ad_in_feed_description2, type: string, label: Ad video in-feed description 2, api_name: ad_group_ad.ad.video_ad.in_feed.description2, levels: [ad], category: Ad}
+  - {name: ad_video_ad_in_feed_headline, type: string, label: Ad video in-feed headline, api_name: ad_group_ad.ad.video_ad.in_feed.headline, levels: [ad], category: Ad}
+  - {name: ad_video_ad_in_feed_thumbnail, type: string, label: Ad video in-feed thumbnail, api_name: ad_group_ad.ad.video_ad.in_feed.thumbnail, levels: [ad], category: Ad}
+  - {name: ad_video_ad_in_stream_action_button_label, type: string, label: Ad video in-stream button label, api_name: ad_group_ad.ad.video_ad.in_stream.action_button_label, levels: [ad], category: Ad}
+  - {name: ad_video_ad_in_stream_action_headline, type: string, label: Ad video in-stream action headline, api_name: ad_group_ad.ad.video_ad.in_stream.action_headline, levels: [ad], category: Ad}
+  - {name: ad_video_ad_non_skippable_action_button_label, type: string, label: Ad video non-skippable button label, api_name: ad_group_ad.ad.video_ad.non_skippable.action_button_label, levels: [ad], category: Ad}
+  - {name: ad_video_ad_non_skippable_action_headline, type: string, label: Ad video non-skippable action headline, api_name: ad_group_ad.ad.video_ad.non_skippable.action_headline, levels: [ad], category: Ad}
+  - {name: ad_video_ad_out_stream_description, type: string, label: Ad video out-stream description, api_name: ad_group_ad.ad.video_ad.out_stream.description, levels: [ad], category: Ad}
+  - {name: ad_video_ad_out_stream_headline, type: string, label: Ad video out-stream headline, api_name: ad_group_ad.ad.video_ad.out_stream.headline, levels: [ad], category: Ad}
+  - {name: ad_video_responsive_ad_breadcrumb1, type: string, label: Ad video responsive breadcrumb 1, api_name: ad_group_ad.ad.video_responsive_ad.breadcrumb1, levels: [ad], category: Ad}
+  - {name: ad_video_responsive_ad_breadcrumb2, type: string, label: Ad video responsive breadcrumb 2, api_name: ad_group_ad.ad.video_responsive_ad.breadcrumb2, levels: [ad], category: Ad}
+  - {name: ad_ad_strength, type: string, label: Ad strength, api_name: ad_group_ad.ad_strength, levels: [ad], category: Ad}
+  - {name: ad_end_date_time, type: string, label: Ad end date, api_name: ad_group_ad.end_date_time, levels: [ad], category: Ad, description: "In the account's time zone. Empty for most ads"}
+  - {name: ad_policy_summary_approval_status, type: string, label: Ad approval status, api_name: ad_group_ad.policy_summary.approval_status, levels: [ad], category: Ad}
+  - {name: ad_policy_summary_review_status, type: string, label: Ad review status, api_name: ad_group_ad.policy_summary.review_status, levels: [ad], category: Ad}
+  - {name: ad_primary_status, type: string, label: Ad primary status, api_name: ad_group_ad.primary_status, levels: [ad], category: Ad}
+  - {name: ad_primary_status_reasons, type: string, label: Ad primary status reasons, api_name: ad_group_ad.primary_status_reasons, levels: [ad], category: Ad}
+  - {name: ad_start_date_time, type: string, label: Ad start date, api_name: ad_group_ad.start_date_time, levels: [ad], category: Ad, description: "In the account's time zone. Empty for most ads"}
+  - {name: ad_destination_type, type: string, label: Ad destination type, api_name: segments.ad_destination_type, levels: [campaign, ad_group, ad], category: Ad}
+  - {name: criterion_age_range_type, type: string, label: Criterion age range, api_name: ad_group_criterion.age_range.type, levels: [keyword], category: Keyword}
+  - {name: criterion_app_payment_model_type, type: string, label: Criterion app payment model, api_name: ad_group_criterion.app_payment_model.type, levels: [keyword], category: Keyword}
+  - {name: criterion_approval_status, type: string, label: Keyword approval status, api_name: ad_group_criterion.approval_status, levels: [keyword], category: Keyword}
+  - {name: criterion_disapproval_reasons, type: string, label: Keyword disapproval reasons, api_name: ad_group_criterion.disapproval_reasons, levels: [keyword], category: Keyword}
+  - {name: criterion_display_name, type: string, label: Keyword display name, api_name: ad_group_criterion.display_name, levels: [keyword], category: Keyword}
+  - {name: criterion_entity_bid_item_code, type: string, label: Criterion entity bid item code, api_name: ad_group_criterion.entity_bid.item_code, levels: [keyword], category: Keyword}
+  - {name: criterion_extended_demographic_extended_demographic_id, type: string, label: Criterion extended demographic ID, api_name: ad_group_criterion.extended_demographic.extended_demographic_id, levels: [keyword], category: Keyword}
+  - {name: criterion_final_mobile_urls, type: string, label: Keyword final mobile URLs, api_name: ad_group_criterion.final_mobile_urls, levels: [keyword], category: Keyword}
+  - {name: criterion_final_url_suffix, type: string, label: Keyword final URL suffix, api_name: ad_group_criterion.final_url_suffix, levels: [keyword], category: Keyword}
+  - {name: criterion_final_urls, type: string, label: Keyword final URLs, api_name: ad_group_criterion.final_urls, levels: [keyword], category: Keyword}
+  - {name: criterion_gender_type, type: string, label: Criterion gender, api_name: ad_group_criterion.gender.type, levels: [keyword], category: Keyword}
+  - {name: criterion_income_range_type, type: string, label: Criterion income range, api_name: ad_group_criterion.income_range.type, levels: [keyword], category: Keyword}
+  - {name: criterion_life_event_life_event_id, type: string, label: Criterion life event ID, api_name: ad_group_criterion.life_event.life_event_id, levels: [keyword], category: Keyword}
+  - {name: criterion_mobile_application_app_id, type: string, label: Criterion mobile app ID, api_name: ad_group_criterion.mobile_application.app_id, levels: [keyword], category: Keyword}
+  - {name: criterion_mobile_application_name, type: string, label: Criterion mobile app name, api_name: ad_group_criterion.mobile_application.name, levels: [keyword], category: Keyword}
+  - {name: criterion_negative, type: boolean, label: Keyword is negative, api_name: ad_group_criterion.negative, levels: [keyword], category: Keyword, description: TRUE for a negative keyword}
+  - {name: criterion_parental_status_type, type: string, label: Criterion parental status, api_name: ad_group_criterion.parental_status.type, levels: [keyword], category: Keyword}
+  - {name: criterion_placement_url, type: string, label: Criterion placement URL, api_name: ad_group_criterion.placement.url, levels: [keyword], category: Keyword}
+  - {name: criterion_position_estimates_estimated_add_clicks_at_first_position_cpc, type: integer, label: Keyword estimated added weekly clicks at first position bid, api_name: ad_group_criterion.position_estimates.estimated_add_clicks_at_first_position_cpc, kind: dimension, levels: [keyword], category: Keyword, description: Estimated change per week}
+  - {name: criterion_position_estimates_estimated_add_cost_at_first_position_cpc, type: integer, label: Keyword estimated added weekly cost at first position bid, api_name: ad_group_criterion.position_estimates.estimated_add_cost_at_first_position_cpc, kind: dimension, levels: [keyword], category: Keyword, description: Estimated change per week}
+  - {name: criterion_primary_status, type: string, label: Keyword primary status, api_name: ad_group_criterion.primary_status, levels: [keyword], category: Keyword}
+  - {name: criterion_primary_status_reasons, type: string, label: Keyword primary status reasons, api_name: ad_group_criterion.primary_status_reasons, levels: [keyword], category: Keyword}
+  - {name: criterion_quality_info_creative_quality_score, type: string, label: Ad relevance (current), api_name: ad_group_criterion.quality_info.creative_quality_score, levels: [keyword], category: Keyword, description: "Today's rating, ABOVE_AVERAGE to BELOW_AVERAGE. It lands on every past day's row"}
+  - {name: criterion_quality_info_post_click_quality_score, type: string, label: Landing page exp. (current), api_name: ad_group_criterion.quality_info.post_click_quality_score, levels: [keyword], category: Keyword, description: "Today's rating, ABOVE_AVERAGE to BELOW_AVERAGE. It lands on every past day's row"}
+  - {name: criterion_quality_info_quality_score, type: integer, label: Quality Score (current), api_name: ad_group_criterion.quality_info.quality_score, kind: dimension, levels: [keyword], category: Keyword, description: "Today's score, 1 to 10. It lands on every past day's row"}
+  - {name: criterion_quality_info_search_predicted_ctr, type: string, label: Exp. CTR (current), api_name: ad_group_criterion.quality_info.search_predicted_ctr, levels: [keyword], category: Keyword, description: "Today's rating, ABOVE_AVERAGE to BELOW_AVERAGE. It lands on every past day's row"}
+  - {name: criterion_require_eu_political_advertising_declaration, type: boolean, label: Keyword requires EU political advertising declaration, api_name: ad_group_criterion.require_eu_political_advertising_declaration, levels: [keyword], category: Keyword}
+  - {name: criterion_system_serving_status, type: string, label: Keyword system serving status, api_name: ad_group_criterion.system_serving_status, levels: [keyword], category: Keyword}
+  - {name: criterion_topic_path, type: string, label: Criterion topic path, api_name: ad_group_criterion.topic.path, levels: [keyword], category: Keyword}
+  - {name: criterion_tracking_url_template, type: string, label: Keyword tracking template, api_name: ad_group_criterion.tracking_url_template, levels: [keyword], category: Keyword}
+  - {name: criterion_type, type: string, label: Criterion type, api_name: ad_group_criterion.type, levels: [keyword], category: Keyword}
+  - {name: criterion_video_lineup_video_lineup_id, type: string, label: Criterion video lineup ID, api_name: ad_group_criterion.video_lineup.video_lineup_id, levels: [keyword], category: Keyword}
+  - {name: criterion_webpage_coverage_percentage, type: number, label: Criterion webpage coverage, api_name: ad_group_criterion.webpage.coverage_percentage, kind: dimension, levels: [keyword], category: Keyword, description: "As a fraction: 0.42 is 42%"}
+  - {name: criterion_webpage_criterion_name, type: string, label: Criterion webpage name, api_name: ad_group_criterion.webpage.criterion_name, levels: [keyword], category: Keyword}
+  - {name: criterion_webpage_sample_sample_urls, type: string, label: Criterion webpage sample URLs, api_name: ad_group_criterion.webpage.sample.sample_urls, levels: [keyword], category: Keyword}
+  - {name: criterion_youtube_channel_channel_id, type: string, label: Criterion YouTube channel ID, api_name: ad_group_criterion.youtube_channel.channel_id, levels: [keyword], category: Keyword}
+  - {name: criterion_youtube_video_video_id, type: string, label: Criterion YouTube video ID, api_name: ad_group_criterion.youtube_video.video_id, levels: [keyword], category: Keyword}
+  - {name: historical_creative_quality_score, type: string, label: Creative quality score (hist.), api_name: metrics.historical_creative_quality_score, additive: false, levels: [keyword], category: Keyword, description: "ABOVE_AVERAGE, AVERAGE or BELOW_AVERAGE"}
+  - {name: historical_landing_page_quality_score, type: string, label: Landing page experience (hist.), api_name: metrics.historical_landing_page_quality_score, additive: false, levels: [keyword], category: Keyword, description: "ABOVE_AVERAGE, AVERAGE or BELOW_AVERAGE"}
+  - {name: historical_search_predicted_ctr, type: string, label: Expected CTR (hist.), api_name: metrics.historical_search_predicted_ctr, additive: false, levels: [keyword], category: Keyword, description: "ABOVE_AVERAGE, AVERAGE or BELOW_AVERAGE"}
+  - {name: keyword_info_match_type, type: string, label: Keyword match type, api_name: segments.keyword.info.match_type, levels: [ad, search_term], category: Keyword, description: Match type of the keyword that triggered the ad}
+  - {name: keyword_info_text, type: string, label: Keyword text, api_name: segments.keyword.info.text, levels: [ad, search_term], category: Keyword, description: The keyword that triggered the ad}
+  - {name: clicks_unique_query_clusters, type: integer, label: Clicks (unique query clusters), api_name: metrics.clicks_unique_query_clusters, additive: false, levels: [campaign], category: Search term, description: "Unique query intent clusters, so don't add the rows up"}
+  - {name: conversions_unique_query_clusters, type: integer, label: Conversions (unique query clusters), api_name: metrics.conversions_unique_query_clusters, additive: false, levels: [campaign], category: Search term, description: "Unique query intent clusters, so don't add the rows up"}
+  - {name: impressions_unique_query_clusters, type: integer, label: Impressions (unique query clusters), api_name: metrics.impressions_unique_query_clusters, additive: false, levels: [campaign], category: Search term, description: "Unique query intent clusters, so don't add the rows up"}
+  - {name: search_term_match_source, type: string, label: Search term match source, api_name: segments.search_term_match_source, levels: [search_term], category: Search term, description: "How the search term was matched: AI Max, Dynamic Search Ads or keywords"}
+  - {name: search_term_match_type, type: string, label: Search term match type, api_name: segments.search_term_match_type, levels: [search_term], category: Search term}
+  - {name: campaign_group_id, type: string, label: Campaign group ID, api_name: campaign_group.id, levels: [campaign], category: Campaign group}
+  - {name: campaign_group_name, type: string, label: Campaign group name, api_name: campaign_group.name, levels: [campaign], category: Campaign group}
+  - {name: campaign_group_status, type: string, label: Campaign group status, api_name: campaign_group.status, levels: [campaign], category: Campaign group}
+  - {name: month, type: date, label: Month, api_name: segments.month, category: Time, description: First day of the month}
+  - {name: month_of_year, type: string, label: Month of year, api_name: segments.month_of_year, category: Time}
+  - {name: quarter, type: date, label: Quarter, api_name: segments.quarter, category: Time, description: First day of the quarter}
+  - {name: week, type: date, label: Week, api_name: segments.week, category: Time, description: Date of the week's Monday}
+  - {name: year, type: integer, label: Year, api_name: segments.year, kind: dimension, category: Time}
+  - {name: all_conversions_from_directions, type: number, label: All conv. from directions, api_name: metrics.all_conversions_from_directions, levels: [campaign], category: Location, description: Feed items only}
+  - {name: all_conversions_from_location_asset_directions, type: number, label: All conv. from location asset directions, api_name: metrics.all_conversions_from_location_asset_directions, levels: [campaign], category: Location}
+  - {name: all_conversions_from_location_asset_menu, type: number, label: All conv. from location asset menu, api_name: metrics.all_conversions_from_location_asset_menu, levels: [campaign], category: Location}
+  - {name: all_conversions_from_location_asset_order, type: number, label: All conv. from location asset order, api_name: metrics.all_conversions_from_location_asset_order, levels: [campaign], category: Location}
+  - {name: all_conversions_from_location_asset_other_engagement, type: number, label: All conv. from location asset other engagement, api_name: metrics.all_conversions_from_location_asset_other_engagement, levels: [campaign], category: Location}
+  - {name: all_conversions_from_location_asset_website, type: number, label: All conv. from location asset website, api_name: metrics.all_conversions_from_location_asset_website, levels: [campaign], category: Location}
+  - {name: all_conversions_from_menu, type: number, label: All conv. from menu, api_name: metrics.all_conversions_from_menu, levels: [campaign], category: Location, description: Feed items only}
+  - {name: all_conversions_from_order, type: number, label: All conv. from order, api_name: metrics.all_conversions_from_order, levels: [campaign], category: Location, description: Feed items only}
+  - {name: all_conversions_from_other_engagement, type: number, label: All conv. from other engagement, api_name: metrics.all_conversions_from_other_engagement, levels: [campaign], category: Location, description: Feed items only}
+  - {name: eligible_impressions_from_location_asset_store_reach, type: integer, label: Location asset store reach impr., api_name: metrics.eligible_impressions_from_location_asset_store_reach, levels: [campaign], category: Location}
+  - {name: view_through_conversions_from_location_asset_directions, type: number, label: View-through conv. from location asset directions, api_name: metrics.view_through_conversions_from_location_asset_directions, levels: [campaign], category: Location}
+  - {name: view_through_conversions_from_location_asset_menu, type: number, label: View-through conv. from location asset menu, api_name: metrics.view_through_conversions_from_location_asset_menu, levels: [campaign], category: Location}
+  - {name: view_through_conversions_from_location_asset_order, type: number, label: View-through conv. from location asset order, api_name: metrics.view_through_conversions_from_location_asset_order, levels: [campaign], category: Location}
+  - {name: view_through_conversions_from_location_asset_other_engagement, type: number, label: View-through conv. from location asset other engagement, api_name: metrics.view_through_conversions_from_location_asset_other_engagement, levels: [campaign], category: Location}
+  - {name: view_through_conversions_from_location_asset_website, type: number, label: View-through conv. from location asset website, api_name: metrics.view_through_conversions_from_location_asset_website, levels: [campaign], category: Location}
+  - {name: ad_sub_network_type, type: string, label: Network sub-type, api_name: segments.ad_sub_network_type, category: Device and network}
+  - {name: mobile_device_platform, type: string, label: Mobile device platform, api_name: segments.mobile_device_platform, levels: [campaign], category: Device and network}
+  - {name: slot, type: string, label: Top vs. other, api_name: segments.slot, levels: [campaign, ad_group, ad, keyword], category: Device and network, description: Whether the ad showed at the top of the page or elsewhere}
+  - {name: average_impression_frequency_per_user, type: number, label: Avg. impr. frequency per user, api_name: metrics.average_impression_frequency_per_user, additive: false, levels: [campaign], max_range_days: 92, category: Performance, description: "Only for Display, Video, Discovery and App campaigns; 92 days at most"}
+  - {name: average_page_views, type: number, label: Avg. page views, api_name: metrics.average_page_views, additive: false, levels: [campaign, ad_group, ad, keyword], category: Performance, description: "Pages per session, imported from Google Analytics"}
+  - {name: average_time_on_site, type: number, label: Avg. time on site, api_name: metrics.average_time_on_site, additive: false, levels: [campaign, ad_group, ad, keyword], category: Performance, description: "In seconds, imported from Google Analytics"}
+  - {name: bounce_rate, type: number, label: Bounce rate, api_name: metrics.bounce_rate, additive: false, levels: [campaign, ad_group, ad, keyword], category: Performance, description: "As a fraction: 0.42 is 42%, imported from Google Analytics"}
+  - {name: percent_new_visitors, type: number, label: New visitors rate, api_name: metrics.percent_new_visitors, additive: false, levels: [campaign, ad_group, ad, keyword], category: Performance, description: "As a fraction: 0.42 is 42%, imported from Google Analytics"}
+  - {name: unique_users, type: integer, label: Unique users, api_name: metrics.unique_users, additive: false, levels: [campaign], max_range_days: 92, category: Performance, description: "Only for Display, Video, Discovery and App campaigns; 92 days at most. Counts users, so don't add the rows up"}
+  - {name: general_invalid_clicks, type: integer, label: General invalid clicks, api_name: metrics.general_invalid_clicks, levels: [campaign], category: Interactions}
+  - {name: gmail_forwards, type: integer, label: Gmail forwards, api_name: metrics.gmail_forwards, levels: [campaign, ad_group, ad, keyword], category: Interactions}
+  - {name: gmail_saves, type: integer, label: Gmail saves, api_name: metrics.gmail_saves, levels: [campaign, ad_group, ad, keyword], category: Interactions}
+  - {name: gmail_secondary_clicks, type: integer, label: Gmail secondary clicks, api_name: metrics.gmail_secondary_clicks, levels: [campaign, ad_group, ad, keyword], category: Interactions, description: Clicks to the landing page from the expanded ad}
+  - {name: interaction_event_types, type: string, label: Interaction types, api_name: metrics.interaction_event_types, additive: false, category: Interactions, description: "Payable and free interaction types, joined by \", \""}
+  - {name: publisher_organic_clicks, type: integer, label: Publisher organic clicks, api_name: metrics.publisher_organic_clicks, levels: [campaign], category: Interactions}
+  - {name: publisher_purchased_clicks, type: integer, label: Publisher purchased clicks, api_name: metrics.publisher_purchased_clicks, levels: [campaign], category: Interactions}
+  - {name: publisher_unknown_clicks, type: integer, label: Publisher unknown clicks, api_name: metrics.publisher_unknown_clicks, levels: [campaign], category: Interactions}
+  - {name: click_type, type: string, label: Click type, api_name: segments.click_type, levels: [campaign, ad_group, ad, keyword], category: Interactions}
+  - {name: account_conversion_tracking_setting_accepted_customer_data_terms, type: boolean, label: Account accepted customer data terms, api_name: customer.conversion_tracking_setting.accepted_customer_data_terms, category: Conversions}
+  - {name: account_conversion_tracking_setting_conversion_tracking_id, type: string, label: Account conversion tracking ID, api_name: customer.conversion_tracking_setting.conversion_tracking_id, category: Conversions}
+  - {name: account_conversion_tracking_setting_conversion_tracking_status, type: string, label: Account conversion tracking status, api_name: customer.conversion_tracking_setting.conversion_tracking_status, category: Conversions}
+  - {name: account_conversion_tracking_setting_cross_account_conversion_tracking_id, type: string, label: Account cross-account conversion tracking ID, api_name: customer.conversion_tracking_setting.cross_account_conversion_tracking_id, category: Conversions}
+  - {name: account_conversion_tracking_setting_effective_enablement_setting, type: string, label: Account effective conversion tracking enablement, api_name: customer.conversion_tracking_setting.effective_enablement_setting, category: Conversions}
+  - {name: account_conversion_tracking_setting_enablement_setting, type: string, label: Account conversion tracking enablement, api_name: customer.conversion_tracking_setting.enablement_setting, category: Conversions}
+  - {name: account_conversion_tracking_setting_google_ads_conversion_customer, type: string, label: Account conversion tracking manager account, api_name: customer.conversion_tracking_setting.google_ads_conversion_customer, category: Conversions}
+  - {name: all_conversions_by_conversion_date, type: number, label: All conv. (by conv. time), api_name: metrics.all_conversions_by_conversion_date, levels: [campaign, ad_group, ad, keyword], category: Conversions, description: "Credited to the day of the conversion, not of the click"}
+  - {name: all_conversions_from_interactions_rate, type: number, label: All conv. rate, api_name: metrics.all_conversions_from_interactions_rate, additive: false, category: Conversions, description: "As a fraction: 0.42 is 42%"}
+  - {name: all_conversions_from_interactions_value_per_interaction, type: number, label: All conv. value / interaction, api_name: metrics.all_conversions_from_interactions_value_per_interaction, additive: false, levels: [keyword, search_term], category: Conversions}
+  - {name: all_conversions_value_by_conversion_date, type: number, label: All conv. value (by conv. time), api_name: metrics.all_conversions_value_by_conversion_date, levels: [campaign, ad_group, ad, keyword], category: Conversions, description: "Credited to the day of the conversion, not of the click"}
+  - {name: all_new_customer_lifetime_value, type: number, label: All new customer lifetime value, api_name: metrics.all_new_customer_lifetime_value, levels: [campaign, ad_group, ad], category: Conversions}
+  - {name: conversions_by_conversion_date, type: number, label: Conversions (by conv. time), api_name: metrics.conversions_by_conversion_date, levels: [campaign, ad_group, ad, keyword], category: Conversions, description: "Credited to the day of the conversion, not of the click"}
+  - {name: conversions_from_interactions_rate, type: number, label: Conv. rate, api_name: metrics.conversions_from_interactions_rate, additive: false, category: Conversions, description: "As a fraction: 0.42 is 42%"}
+  - {name: conversions_from_interactions_value_per_interaction, type: number, label: Conv. value / interaction, api_name: metrics.conversions_from_interactions_value_per_interaction, additive: false, levels: [search_term], category: Conversions}
+  - {name: conversions_value_by_conversion_date, type: number, label: Conv. value (by conv. time), api_name: metrics.conversions_value_by_conversion_date, levels: [campaign, ad_group, ad, keyword], category: Conversions, description: "Credited to the day of the conversion, not of the click"}
+  - {name: cost_converted_currency_per_platform_comparable_conversion, type: number, label: Cost / platform-comparable conv. (converted currency), api_name: metrics.cost_converted_currency_per_platform_comparable_conversion, additive: false, levels: [campaign, ad_group, ad], category: Conversions, description: In the converted currency}
+  - {name: cross_device_conversions, type: number, label: Cross-device conv., api_name: metrics.cross_device_conversions, category: Conversions}
+  - {name: cross_device_conversions_by_conversion_date, type: number, label: Cross-device conv. (by conv. time), api_name: metrics.cross_device_conversions_by_conversion_date, levels: [campaign, ad_group], category: Conversions, description: "Credited to the day of the conversion, not of the click"}
+  - {name: cross_device_conversions_value_by_conversion_date, type: number, label: Cross-device conv. value (by conv. time), api_name: metrics.cross_device_conversions_value_by_conversion_date, levels: [campaign, ad_group], category: Conversions, description: "Credited to the day of the conversion, not of the click"}
+  - {name: cross_device_conversions_value, type: number, label: Cross-device conv. value, api_name: metrics.cross_device_conversions_value_micros, levels: [campaign, ad_group, ad, keyword], category: Conversions, description: "In the account's currency"}
+  - {name: current_model_attributed_conversions, type: number, label: Current model conv., api_name: metrics.current_model_attributed_conversions, levels: [campaign, ad_group, ad, keyword], category: Conversions}
+  - {name: current_model_attributed_conversions_from_interactions_rate, type: number, label: Current model conv. rate, api_name: metrics.current_model_attributed_conversions_from_interactions_rate, additive: false, levels: [campaign], category: Conversions, description: "As a fraction: 0.42 is 42%"}
+  - {name: current_model_attributed_conversions_from_interactions_value_per_interaction, type: number, label: Current model conv. value / interaction, api_name: metrics.current_model_attributed_conversions_from_interactions_value_per_interaction, additive: false, levels: [campaign], category: Conversions}
+  - {name: current_model_attributed_conversions_value, type: number, label: Current model conv. value, api_name: metrics.current_model_attributed_conversions_value, levels: [campaign, ad_group, ad, keyword], category: Conversions}
+  - {name: new_customer_lifetime_value, type: number, label: New customer lifetime value, api_name: metrics.new_customer_lifetime_value, levels: [campaign, ad_group, ad], category: Conversions}
+  - {name: original_conversion_value, type: number, label: Original conv. value, api_name: metrics.original_conversion_value, levels: [campaign, ad_group, ad], category: Conversions, description: Before conversion value rules}
+  - {name: platform_comparable_conversions, type: number, label: Platform-comparable conv., api_name: metrics.platform_comparable_conversions, levels: [campaign, ad_group, ad], category: Conversions}
+  - {name: platform_comparable_conversions_by_conversion_date, type: number, label: Platform-comparable conv. (by conv. time), api_name: metrics.platform_comparable_conversions_by_conversion_date, levels: [campaign, ad_group, ad], category: Conversions, description: "Credited to the day of the conversion, not of the click"}
+  - {name: platform_comparable_conversions_from_interactions_rate, type: number, label: Platform-comparable conv. rate, api_name: metrics.platform_comparable_conversions_from_interactions_rate, additive: false, levels: [campaign, ad_group, ad], category: Conversions, description: "As a fraction: 0.42 is 42%"}
+  - {name: platform_comparable_conversions_from_interactions_value_per_interaction, type: number, label: Platform-comparable conv. value / interaction, api_name: metrics.platform_comparable_conversions_from_interactions_value_per_interaction, additive: false, levels: [campaign, ad_group, ad], category: Conversions}
+  - {name: platform_comparable_conversions_value, type: number, label: Platform-comparable conv. value, api_name: metrics.platform_comparable_conversions_value, levels: [campaign, ad_group, ad], category: Conversions}
+  - {name: platform_comparable_conversions_value_by_conversion_date, type: number, label: Platform-comparable conv. value (by conv. time), api_name: metrics.platform_comparable_conversions_value_by_conversion_date, levels: [campaign, ad_group, ad], category: Conversions, description: "Credited to the day of the conversion, not of the click"}
+  - {name: conversion_adjustment, type: boolean, label: Conversion adjustment, api_name: segments.conversion_adjustment, levels: [campaign, ad_group, ad, keyword], category: Conversions, description: "FALSE rows hold the original value, TRUE rows the later change"}
+  - {name: conversion_attribution_event_type, type: string, label: Conversion attribution event, api_name: segments.conversion_attribution_event_type, levels: [campaign], category: Conversions}
+  - {name: conversion_lag_bucket, type: string, label: Days to conversion, api_name: segments.conversion_lag_bucket, levels: [campaign, ad_group, ad, keyword], category: Conversions, description: Days from click or impression to the conversion}
+  - {name: conversion_or_adjustment_lag_bucket, type: string, label: Days to conversion or adjustment, api_name: segments.conversion_or_adjustment_lag_bucket, levels: [campaign, ad_group, ad, keyword], category: Conversions}
+  - {name: conversion_value_rule_primary_dimension, type: string, label: Conversion value rule dimension, api_name: segments.conversion_value_rule_primary_dimension, levels: [campaign], category: Conversions, description: Primary dimension of the applied conversion value rules}
+  - {name: external_conversion_source, type: string, label: Conversion source, api_name: segments.external_conversion_source, category: Conversions}
+  - {name: new_versus_returning_customers, type: string, label: New vs. returning customers, api_name: segments.new_versus_returning_customers, levels: [campaign, ad_group, ad, keyword], category: Conversions}
+  - {name: absolute_top_impression_percentage, type: number, label: "Impr. (Abs. Top) %", api_name: metrics.absolute_top_impression_percentage, additive: false, category: Competitive metrics, description: "As a fraction: 0.42 is 42%"}
+  - {name: content_budget_lost_impression_share, type: number, label: Content lost IS (budget), api_name: metrics.content_budget_lost_impression_share, additive: false, levels: [campaign], category: Competitive metrics, description: "As a fraction: 0.42 is 42%. Google gives 0.9001 for over 90%"}
+  - {name: content_impression_share, type: number, label: Content impr. share, api_name: metrics.content_impression_share, additive: false, levels: [campaign, ad_group], category: Competitive metrics, description: "As a fraction: 0.42 is 42%. Google gives 0.0999 for under 10%"}
+  - {name: content_rank_lost_impression_share, type: number, label: Content lost IS (rank), api_name: metrics.content_rank_lost_impression_share, additive: false, levels: [campaign, ad_group], category: Competitive metrics, description: "As a fraction: 0.42 is 42%. Google gives 0.9001 for over 90%"}
+  - {name: relative_ctr, type: number, label: Relative CTR, api_name: metrics.relative_ctr, additive: false, levels: [campaign, ad_group], category: Competitive metrics, description: Your CTR over the average CTR of advertisers on the same sites}
+  - {name: search_absolute_top_impression_share, type: number, label: Search abs. top IS, api_name: metrics.search_absolute_top_impression_share, additive: false, levels: [campaign, ad_group, keyword], category: Competitive metrics, description: "As a fraction: 0.42 is 42%. Google gives 0.0999 for under 10%"}
+  - {name: search_budget_lost_absolute_top_impression_share, type: number, label: Search lost abs. top IS (budget), api_name: metrics.search_budget_lost_absolute_top_impression_share, additive: false, levels: [campaign, ad_group, keyword], category: Competitive metrics, description: "As a fraction: 0.42 is 42%. Google gives 0.9001 for over 90%"}
+  - {name: search_budget_lost_impression_share, type: number, label: Search lost IS (budget), api_name: metrics.search_budget_lost_impression_share, additive: false, levels: [campaign], category: Competitive metrics, description: "As a fraction: 0.42 is 42%. Google gives 0.9001 for over 90%"}
+  - {name: search_budget_lost_top_impression_share, type: number, label: Search lost top IS (budget), api_name: metrics.search_budget_lost_top_impression_share, additive: false, levels: [campaign, ad_group, keyword], category: Competitive metrics, description: "As a fraction: 0.42 is 42%. Google gives 0.9001 for over 90%"}
+  - {name: search_click_share, type: number, label: Search click share, api_name: metrics.search_click_share, additive: false, levels: [campaign, keyword], category: Competitive metrics, description: "As a fraction: 0.42 is 42%. Google gives 0.0999 for under 10%"}
+  - {name: search_exact_match_impression_share, type: number, label: Search exact match IS, api_name: metrics.search_exact_match_impression_share, additive: false, levels: [campaign, ad_group, keyword], category: Competitive metrics, description: "As a fraction: 0.42 is 42%. Google gives 0.0999 for under 10%"}
+  - {name: search_rank_lost_absolute_top_impression_share, type: number, label: Search lost abs. top IS (rank), api_name: metrics.search_rank_lost_absolute_top_impression_share, additive: false, levels: [campaign, ad_group, keyword], category: Competitive metrics, description: "As a fraction: 0.42 is 42%. Google gives 0.9001 for over 90%"}
+  - {name: search_rank_lost_impression_share, type: number, label: Search lost IS (rank), api_name: metrics.search_rank_lost_impression_share, additive: false, levels: [campaign, ad_group, keyword], category: Competitive metrics, description: "As a fraction: 0.42 is 42%. Google gives 0.9001 for over 90%"}
+  - {name: search_rank_lost_top_impression_share, type: number, label: Search lost top IS (rank), api_name: metrics.search_rank_lost_top_impression_share, additive: false, levels: [campaign, ad_group, keyword], category: Competitive metrics, description: "As a fraction: 0.42 is 42%. Google gives 0.9001 for over 90%"}
+  - {name: search_top_impression_share, type: number, label: Search top IS, api_name: metrics.search_top_impression_share, additive: false, levels: [campaign, ad_group, keyword], category: Competitive metrics, description: "As a fraction: 0.42 is 42%. Google gives 0.0999 for under 10%"}
+  - {name: top_impression_percentage, type: number, label: "Impr. (Top) %", api_name: metrics.top_impression_percentage, additive: false, category: Competitive metrics, description: "As a fraction: 0.42 is 42%"}
+  - {name: active_view_audibility_invalid_givt_measurable_impressions_rate, type: number, label: Active View audio GIVT impr. rate, api_name: metrics.active_view_audibility_invalid_givt_measurable_impressions_rate, additive: false, levels: [campaign, ad_group, ad], category: Active View, description: "As a fraction: 0.42 is 42%. Only general invalid traffic"}
+  - {name: active_view_audibility_invalid_measurable_impressions_rate, type: number, label: Active View audio invalid impr. rate, api_name: metrics.active_view_audibility_invalid_measurable_impressions_rate, additive: false, levels: [campaign, ad_group, ad], category: Active View, description: "As a fraction: 0.42 is 42%"}
+  - {name: active_view_audibility_measurable_impressions, type: integer, label: Active View audio-measurable impr., api_name: metrics.active_view_audibility_measurable_impressions, levels: [campaign, ad_group, ad], category: Active View}
+  - {name: active_view_audibility_measurable_impressions_rate, type: number, label: Active View audio-measurable impr. rate, api_name: metrics.active_view_audibility_measurable_impressions_rate, additive: false, levels: [campaign, ad_group, ad], category: Active View, description: "As a fraction: 0.42 is 42%"}
+  - {name: active_view_audible_impressions, type: integer, label: Active View audible impr., api_name: metrics.active_view_audible_impressions, levels: [campaign, ad_group, ad], category: Active View}
+  - {name: active_view_audible_quartile_p100_rate, type: number, label: "Active View audible at 100% rate", api_name: metrics.active_view_audible_quartile_p100_rate, additive: false, levels: [campaign, ad_group, ad], category: Active View, description: "As a fraction: 0.42 is 42%"}
+  - {name: active_view_audible_quartile_p25_rate, type: number, label: "Active View audible at 25% rate", api_name: metrics.active_view_audible_quartile_p25_rate, additive: false, levels: [campaign, ad_group, ad], category: Active View, description: "As a fraction: 0.42 is 42%"}
+  - {name: active_view_audible_quartile_p50_rate, type: number, label: "Active View audible at 50% rate", api_name: metrics.active_view_audible_quartile_p50_rate, additive: false, levels: [campaign, ad_group, ad], category: Active View, description: "As a fraction: 0.42 is 42%"}
+  - {name: active_view_audible_quartile_p75_rate, type: number, label: "Active View audible at 75% rate", api_name: metrics.active_view_audible_quartile_p75_rate, additive: false, levels: [campaign, ad_group, ad], category: Active View, description: "As a fraction: 0.42 is 42%"}
+  - {name: active_view_audible_thirty_seconds_impressions, type: integer, label: Active View audible 30 sec impr., api_name: metrics.active_view_audible_thirty_seconds_impressions, levels: [campaign, ad_group, ad], category: Active View}
+  - {name: active_view_audible_two_seconds_impressions, type: integer, label: Active View audible 2 sec impr., api_name: metrics.active_view_audible_two_seconds_impressions, levels: [campaign, ad_group, ad], category: Active View}
+  - {name: active_view_ctr, type: number, label: Active View CTR, api_name: metrics.active_view_ctr, additive: false, levels: [campaign, ad_group, ad, keyword], category: Active View, description: "As a fraction: 0.42 is 42%. Display Network only"}
+  - {name: active_view_impressions, type: integer, label: Active View viewable impr., api_name: metrics.active_view_impressions, levels: [campaign, ad_group, ad, keyword], category: Active View}
+  - {name: active_view_measurable_cost, type: number, label: Active View measurable cost, api_name: metrics.active_view_measurable_cost_micros, levels: [campaign, ad_group, ad, keyword], category: Active View, description: "In the account's currency"}
+  - {name: active_view_measurable_impressions, type: integer, label: Active View measurable impr., api_name: metrics.active_view_measurable_impressions, levels: [campaign, ad_group, ad, keyword], category: Active View}
+  - {name: ad_group_video_ad_group_settings_video_ad_sequence_step_id, type: string, label: Ad group video sequence step ID, api_name: ad_group.video_ad_group_settings.video_ad_sequence.step_id, levels: [ad_group, ad, keyword, search_term], category: Video}
+  - {name: campaign_video_campaign_settings_booking_details_cancellation_date_time, type: string, label: Campaign video booking cancellation date, api_name: campaign.video_campaign_settings.booking_details.cancellation_date_time, category: Video, description: "In the account's time zone"}
+  - {name: campaign_video_campaign_settings_booking_details_hold_expiration_date_time, type: string, label: Campaign video booking hold expiration date, api_name: campaign.video_campaign_settings.booking_details.hold_expiration_date_time, category: Video, description: "In the account's time zone"}
+  - {name: campaign_video_campaign_settings_booking_details_status, type: string, label: Campaign video booking status, api_name: campaign.video_campaign_settings.booking_details.status, category: Video}
+  - {name: campaign_video_campaign_settings_reservation_ad_category_self_disclosure_alcohol, type: boolean, label: Campaign video reservation ad category alcohol, api_name: campaign.video_campaign_settings.reservation_ad_category_self_disclosure.alcohol, category: Video}
+  - {name: campaign_video_campaign_settings_reservation_ad_category_self_disclosure_gambling, type: boolean, label: Campaign video reservation ad category gambling, api_name: campaign.video_campaign_settings.reservation_ad_category_self_disclosure.gambling, category: Video}
+  - {name: campaign_video_campaign_settings_reservation_ad_category_self_disclosure_politics, type: boolean, label: Campaign video reservation ad category politics, api_name: campaign.video_campaign_settings.reservation_ad_category_self_disclosure.politics, category: Video}
+  - {name: campaign_video_campaign_settings_video_ad_format_control_format_restriction, type: string, label: Campaign video format restriction, api_name: campaign.video_campaign_settings.video_ad_format_control.format_restriction, category: Video}
+  - {name: campaign_video_campaign_settings_video_ad_format_control_non_skippable_in_stream_restrictions_max_duration, type: string, label: Campaign video non-skippable in-stream max duration, api_name: campaign.video_campaign_settings.video_ad_format_control.non_skippable_in_stream_restrictions.max_duration, category: Video}
+  - {name: campaign_video_campaign_settings_video_ad_format_control_non_skippable_in_stream_restrictions_min_duration, type: string, label: Campaign video non-skippable in-stream min duration, api_name: campaign.video_campaign_settings.video_ad_format_control.non_skippable_in_stream_restrictions.min_duration, category: Video}
+  - {name: campaign_video_campaign_settings_video_ad_inventory_control_allow_in_feed, type: boolean, label: Campaign video allows in-feed, api_name: campaign.video_campaign_settings.video_ad_inventory_control.allow_in_feed, category: Video}
+  - {name: campaign_video_campaign_settings_video_ad_inventory_control_allow_in_stream, type: boolean, label: Campaign video allows in-stream, api_name: campaign.video_campaign_settings.video_ad_inventory_control.allow_in_stream, category: Video}
+  - {name: campaign_video_campaign_settings_video_ad_inventory_control_allow_non_skippable_in_stream, type: boolean, label: Campaign video allows non-skippable in-stream, api_name: campaign.video_campaign_settings.video_ad_inventory_control.allow_non_skippable_in_stream, category: Video}
+  - {name: campaign_video_campaign_settings_video_ad_inventory_control_allow_shorts, type: boolean, label: Campaign video allows Shorts, api_name: campaign.video_campaign_settings.video_ad_inventory_control.allow_shorts, category: Video}
+  - {name: campaign_video_campaign_settings_video_ad_sequence_minimum_duration, type: string, label: Campaign video sequence minimum duration, api_name: campaign.video_campaign_settings.video_ad_sequence.minimum_duration, category: Video}
+  - {name: average_video_watch_time_duration_millis, type: integer, label: Avg. video watch time, api_name: metrics.average_video_watch_time_duration_millis, additive: false, levels: [campaign, ad_group, ad], category: Video, description: In milliseconds}
+  - {name: coviewed_impressions, type: integer, label: Co-viewed impr., api_name: metrics.coviewed_impressions, levels: [campaign], category: Video}
+  - {name: unique_users_eight_plus, type: integer, label: "Unique users shown 8+ times", api_name: metrics.unique_users_eight_plus, additive: false, levels: [campaign], max_range_days: 31, category: Video, description: "Only for video ads; 31 days at most. Counts users, so don't add the rows up"}
+  - {name: unique_users_five_plus, type: integer, label: "Unique users shown 5+ times", api_name: metrics.unique_users_five_plus, additive: false, levels: [campaign], max_range_days: 31, category: Video, description: "Only for video ads; 31 days at most. Counts users, so don't add the rows up"}
+  - {name: unique_users_four_plus, type: integer, label: "Unique users shown 4+ times", api_name: metrics.unique_users_four_plus, additive: false, levels: [campaign], max_range_days: 31, category: Video, description: "Only for video ads; 31 days at most. Counts users, so don't add the rows up"}
+  - {name: unique_users_nine_plus, type: integer, label: "Unique users shown 9+ times", api_name: metrics.unique_users_nine_plus, additive: false, levels: [campaign], max_range_days: 31, category: Video, description: "Only for video ads; 31 days at most. Counts users, so don't add the rows up"}
+  - {name: unique_users_seven_plus, type: integer, label: "Unique users shown 7+ times", api_name: metrics.unique_users_seven_plus, additive: false, levels: [campaign], max_range_days: 31, category: Video, description: "Only for video ads; 31 days at most. Counts users, so don't add the rows up"}
+  - {name: unique_users_six_plus, type: integer, label: "Unique users shown 6+ times", api_name: metrics.unique_users_six_plus, additive: false, levels: [campaign], max_range_days: 31, category: Video, description: "Only for video ads; 31 days at most. Counts users, so don't add the rows up"}
+  - {name: unique_users_ten_plus, type: integer, label: "Unique users shown 10+ times", api_name: metrics.unique_users_ten_plus, additive: false, levels: [campaign], max_range_days: 31, category: Video, description: "Only for video ads; 31 days at most. Counts users, so don't add the rows up"}
+  - {name: unique_users_three_plus, type: integer, label: "Unique users shown 3+ times", api_name: metrics.unique_users_three_plus, additive: false, levels: [campaign], max_range_days: 31, category: Video, description: "Only for video ads; 31 days at most. Counts users, so don't add the rows up"}
+  - {name: unique_users_two_plus, type: integer, label: "Unique users shown 2+ times", api_name: metrics.unique_users_two_plus, additive: false, levels: [campaign], max_range_days: 31, category: Video, description: "Only for video ads; 31 days at most. Counts users, so don't add the rows up"}
+  - {name: video_quartile_p100_rate, type: number, label: "Video played to 100% rate", api_name: metrics.video_quartile_p100_rate, additive: false, category: Video, description: "As a fraction: 0.42 is 42%"}
+  - {name: video_quartile_p25_rate, type: number, label: "Video played to 25% rate", api_name: metrics.video_quartile_p25_rate, additive: false, category: Video, description: "As a fraction: 0.42 is 42%"}
+  - {name: video_quartile_p50_rate, type: number, label: "Video played to 50% rate", api_name: metrics.video_quartile_p50_rate, additive: false, category: Video, description: "As a fraction: 0.42 is 42%"}
+  - {name: video_quartile_p75_rate, type: number, label: "Video played to 75% rate", api_name: metrics.video_quartile_p75_rate, additive: false, category: Video, description: "As a fraction: 0.42 is 42%"}
+  - {name: video_trueview_view_rate_in_feed, type: number, label: View rate in-feed, api_name: metrics.video_trueview_view_rate_in_feed, additive: false, levels: [campaign, ad_group, ad], category: Video, description: "As a fraction: 0.42 is 42%"}
+  - {name: video_trueview_view_rate_in_stream, type: number, label: View rate in-stream, api_name: metrics.video_trueview_view_rate_in_stream, additive: false, levels: [campaign, ad_group, ad], category: Video, description: "As a fraction: 0.42 is 42%"}
+  - {name: video_trueview_view_rate_shorts, type: number, label: View rate Shorts, api_name: metrics.video_trueview_view_rate_shorts, additive: false, levels: [campaign, ad_group, ad], category: Video, description: "As a fraction: 0.42 is 42%"}
+  - {name: video_watch_time_duration_millis, type: integer, label: Video watch time, additive: false, api_name: metrics.video_watch_time_duration_millis, levels: [campaign, ad_group, ad], category: Video, description: In milliseconds}
+  - {name: youtube_comments, type: integer, label: YouTube Shorts comments, api_name: metrics.youtube_comments, levels: [campaign, ad_group, ad], category: Video}
+  - {name: youtube_likes, type: integer, label: YouTube Shorts likes, api_name: metrics.youtube_likes, levels: [campaign, ad_group, ad], category: Video}
+  - {name: youtube_shares, type: integer, label: YouTube Shorts shares, api_name: metrics.youtube_shares, levels: [campaign, ad_group, ad], category: Video}
+  - {name: ad_format_type, type: string, label: Ad format type, api_name: segments.ad_format_type, levels: [campaign, ad_group, ad], category: Video}
+  - {name: ad_sub_format_type, type: string, label: Ad sub-format type, api_name: segments.ad_sub_format_type, levels: [campaign, ad_group, ad], category: Video}
+  - {name: ad_using_video, type: boolean, label: Ad uses video, api_name: segments.ad_using_video, levels: [campaign], category: Video, description: "Only for Performance Max; other campaign types give no rows"}
+  - {name: account_call_reporting_setting_call_conversion_reporting_enabled, type: boolean, label: Account call conversion reporting, api_name: customer.call_reporting_setting.call_conversion_reporting_enabled, category: Calls}
+  - {name: account_call_reporting_setting_call_reporting_enabled, type: boolean, label: Account call reporting, api_name: customer.call_reporting_setting.call_reporting_enabled, category: Calls}
+  - {name: all_conversions_from_click_to_call, type: number, label: All conv. from click to call, api_name: metrics.all_conversions_from_click_to_call, levels: [campaign], category: Calls, description: Feed items only}
+  - {name: all_conversions_from_location_asset_click_to_call, type: number, label: All conv. from location asset click to call, api_name: metrics.all_conversions_from_location_asset_click_to_call, levels: [campaign], category: Calls}
+  - {name: phone_calls, type: integer, label: Phone calls, api_name: metrics.phone_calls, levels: [campaign, ad_group, keyword], category: Calls, description: Calls made offline}
+  - {name: phone_impressions, type: integer, label: Phone impr., api_name: metrics.phone_impressions, levels: [campaign, ad_group], category: Calls, description: Phone impressions counted offline}
+  - {name: view_through_conversions_from_location_asset_click_to_call, type: number, label: View-through conv. from location asset click to call, api_name: metrics.view_through_conversions_from_location_asset_click_to_call, levels: [campaign], category: Calls}
+  - {name: criterion_listing_group_case_value_product_brand_value, type: string, label: Listing group product brand, api_name: ad_group_criterion.listing_group.case_value.product_brand.value, levels: [keyword], category: Shopping}
+  - {name: criterion_listing_group_case_value_product_category_category_id, type: string, label: Listing group product category ID, api_name: ad_group_criterion.listing_group.case_value.product_category.category_id, levels: [keyword], category: Shopping}
+  - {name: criterion_listing_group_case_value_product_category_level, type: string, label: Listing group product category level, api_name: ad_group_criterion.listing_group.case_value.product_category.level, levels: [keyword], category: Shopping}
+  - {name: criterion_listing_group_case_value_product_channel_channel, type: string, label: Listing group product channel, api_name: ad_group_criterion.listing_group.case_value.product_channel.channel, levels: [keyword], category: Shopping}
+  - {name: criterion_listing_group_case_value_product_channel_exclusivity_channel_exclusivity, type: string, label: Listing group product channel exclusivity, api_name: ad_group_criterion.listing_group.case_value.product_channel_exclusivity.channel_exclusivity, levels: [keyword], category: Shopping}
+  - {name: criterion_listing_group_case_value_product_condition_condition, type: string, label: Listing group product condition, api_name: ad_group_criterion.listing_group.case_value.product_condition.condition, levels: [keyword], category: Shopping}
+  - {name: criterion_listing_group_case_value_product_custom_attribute_index, type: string, label: Listing group product custom attribute index, api_name: ad_group_criterion.listing_group.case_value.product_custom_attribute.index, levels: [keyword], category: Shopping}
+  - {name: criterion_listing_group_case_value_product_custom_attribute_value, type: string, label: Listing group product custom attribute value, api_name: ad_group_criterion.listing_group.case_value.product_custom_attribute.value, levels: [keyword], category: Shopping}
+  - {name: criterion_listing_group_case_value_product_item_id_value, type: string, label: Listing group product item ID, api_name: ad_group_criterion.listing_group.case_value.product_item_id.value, levels: [keyword], category: Shopping}
+  - {name: criterion_listing_group_case_value_product_type_level, type: string, label: Listing group product type level, api_name: ad_group_criterion.listing_group.case_value.product_type.level, levels: [keyword], category: Shopping}
+  - {name: criterion_listing_group_case_value_product_type_value, type: string, label: Listing group product type value, api_name: ad_group_criterion.listing_group.case_value.product_type.value, levels: [keyword], category: Shopping}
+  - {name: criterion_listing_group_type, type: string, label: Listing group type, api_name: ad_group_criterion.listing_group.type, levels: [keyword], category: Shopping}
+  - {name: campaign_pmax_campaign_settings_brand_targeting_overrides_ignore_exclusions_for_shopping_ads, type: boolean, label: Campaign Performance Max ignores brand exclusions for Shopping ads, api_name: campaign.pmax_campaign_settings.brand_targeting_overrides.ignore_exclusions_for_shopping_ads, category: Shopping}
+  - {name: campaign_shopping_setting_advertising_partner_ids, type: string, label: Campaign Shopping advertising partner IDs, api_name: campaign.shopping_setting.advertising_partner_ids, category: Shopping}
+  - {name: campaign_shopping_setting_campaign_priority, type: integer, label: Campaign Shopping priority, api_name: campaign.shopping_setting.campaign_priority, kind: dimension, category: Shopping}
+  - {name: campaign_shopping_setting_disable_product_feed, type: boolean, label: Campaign Shopping product feed disabled, api_name: campaign.shopping_setting.disable_product_feed, category: Shopping}
+  - {name: campaign_shopping_setting_enable_local, type: boolean, label: Campaign Shopping local products, api_name: campaign.shopping_setting.enable_local, category: Shopping}
+  - {name: campaign_shopping_setting_feed_label, type: string, label: Campaign Shopping feed label, api_name: campaign.shopping_setting.feed_label, category: Shopping}
+  - {name: campaign_shopping_setting_ignore_brand_exclusion_in_shopping_ads, type: boolean, label: Campaign Shopping ignores brand exclusions, api_name: campaign.shopping_setting.ignore_brand_exclusion_in_shopping_ads, category: Shopping}
+  - {name: campaign_shopping_setting_merchant_id, type: string, label: Campaign Shopping merchant ID, api_name: campaign.shopping_setting.merchant_id, category: Shopping}
+  - {name: all_cost_of_goods_sold, type: number, label: All cost of goods sold, api_name: metrics.all_cost_of_goods_sold_micros, levels: [campaign, ad_group, ad, keyword], category: Shopping, description: "In the account's currency"}
+  - {name: all_cross_sell_cost_of_goods_sold, type: number, label: All cross-sell cost of goods sold, api_name: metrics.all_cross_sell_cost_of_goods_sold_micros, levels: [campaign, ad_group, ad, keyword], category: Shopping, description: "In the account's currency"}
+  - {name: all_cross_sell_gross_profit, type: number, label: All cross-sell gross profit, api_name: metrics.all_cross_sell_gross_profit_micros, levels: [campaign, ad_group, ad, keyword], category: Shopping, description: "In the account's currency"}
+  - {name: all_cross_sell_revenue, type: number, label: All cross-sell revenue, api_name: metrics.all_cross_sell_revenue_micros, levels: [campaign, ad_group, ad, keyword], category: Shopping, description: "In the account's currency"}
+  - {name: all_cross_sell_units_sold, type: number, label: All cross-sell units sold, api_name: metrics.all_cross_sell_units_sold, levels: [campaign, ad_group, ad, keyword], category: Shopping}
+  - {name: all_gross_profit, type: number, label: All gross profit, api_name: metrics.all_gross_profit_micros, levels: [campaign, ad_group, ad, keyword], category: Shopping, description: "In the account's currency"}
+  - {name: all_lead_cost_of_goods_sold, type: number, label: All lead cost of goods sold, api_name: metrics.all_lead_cost_of_goods_sold_micros, levels: [campaign, ad_group, ad, keyword], category: Shopping, description: "In the account's currency"}
+  - {name: all_lead_gross_profit, type: number, label: All lead gross profit, api_name: metrics.all_lead_gross_profit_micros, levels: [campaign, ad_group, ad, keyword], category: Shopping, description: "In the account's currency"}
+  - {name: all_lead_revenue, type: number, label: All lead revenue, api_name: metrics.all_lead_revenue_micros, levels: [campaign, ad_group, ad, keyword], category: Shopping, description: "In the account's currency"}
+  - {name: all_lead_units_sold, type: number, label: All lead units sold, api_name: metrics.all_lead_units_sold, levels: [campaign, ad_group, ad, keyword], category: Shopping}
+  - {name: all_orders, type: number, label: All orders, api_name: metrics.all_orders, levels: [campaign, ad_group, ad, keyword], category: Shopping}
+  - {name: all_revenue, type: number, label: All revenue, api_name: metrics.all_revenue_micros, levels: [campaign, ad_group, ad, keyword], category: Shopping, description: "In the account's currency"}
+  - {name: all_units_sold, type: number, label: All units sold, api_name: metrics.all_units_sold, levels: [campaign, ad_group, ad, keyword], category: Shopping}
+  - {name: cost_of_goods_sold, type: number, label: Cost of goods sold, api_name: metrics.cost_of_goods_sold_micros, levels: [campaign, ad_group, ad, keyword], category: Shopping, description: "In the account's currency"}
+  - {name: cross_sell_cost_of_goods_sold, type: number, label: Cross-sell cost of goods sold, api_name: metrics.cross_sell_cost_of_goods_sold_micros, levels: [campaign, ad_group, ad, keyword], category: Shopping, description: "In the account's currency"}
+  - {name: cross_sell_gross_profit, type: number, label: Cross-sell gross profit, api_name: metrics.cross_sell_gross_profit_micros, levels: [campaign, ad_group, ad, keyword], category: Shopping, description: "In the account's currency"}
+  - {name: cross_sell_revenue, type: number, label: Cross-sell revenue, api_name: metrics.cross_sell_revenue_micros, levels: [campaign, ad_group, ad, keyword], category: Shopping, description: "In the account's currency"}
+  - {name: cross_sell_units_sold, type: number, label: Cross-sell units sold, api_name: metrics.cross_sell_units_sold, levels: [campaign, ad_group, ad, keyword], category: Shopping}
+  - {name: gross_profit, type: number, label: Gross profit, api_name: metrics.gross_profit_micros, levels: [campaign, ad_group, ad, keyword], category: Shopping, description: "In the account's currency"}
+  - {name: lead_cost_of_goods_sold, type: number, label: Lead cost of goods sold, api_name: metrics.lead_cost_of_goods_sold_micros, levels: [campaign, ad_group, ad, keyword], category: Shopping, description: "In the account's currency"}
+  - {name: lead_gross_profit, type: number, label: Lead gross profit, api_name: metrics.lead_gross_profit_micros, levels: [campaign, ad_group, ad, keyword], category: Shopping, description: "In the account's currency"}
+  - {name: lead_revenue, type: number, label: Lead revenue, api_name: metrics.lead_revenue_micros, levels: [campaign, ad_group, ad, keyword], category: Shopping, description: "In the account's currency"}
+  - {name: lead_units_sold, type: number, label: Lead units sold, api_name: metrics.lead_units_sold, levels: [campaign, ad_group, ad, keyword], category: Shopping}
+  - {name: orders, type: number, label: Orders, api_name: metrics.orders, levels: [campaign, ad_group, ad, keyword], category: Shopping}
+  - {name: revenue, type: number, label: Revenue, api_name: metrics.revenue_micros, levels: [campaign, ad_group, ad, keyword], category: Shopping, description: "In the account's currency"}
+  - {name: units_sold, type: number, label: Units sold, api_name: metrics.units_sold, levels: [campaign, ad_group, ad, keyword], category: Shopping}
+  - {name: ad_using_product_data, type: boolean, label: Ad uses product data, api_name: segments.ad_using_product_data, levels: [campaign], category: Shopping, description: "Only for Performance Max; other campaign types give no rows"}
+  - {name: campaign_app_campaign_setting_app_id, type: string, label: Campaign app ID, api_name: campaign.app_campaign_setting.app_id, category: App}
+  - {name: campaign_app_campaign_setting_app_store, type: string, label: Campaign app store, api_name: campaign.app_campaign_setting.app_store, category: App}
+  - {name: campaign_app_campaign_setting_bidding_strategy_goal_type, type: string, label: Campaign app bid strategy goal, api_name: campaign.app_campaign_setting.bidding_strategy_goal_type, category: App}
+  - {name: biddable_app_install_conversions, type: number, label: Biddable app installs, api_name: metrics.biddable_app_install_conversions, levels: [campaign], category: App}
+  - {name: biddable_app_post_install_conversions, type: number, label: Biddable in-app actions, api_name: metrics.biddable_app_post_install_conversions, levels: [campaign], category: App}
+  - {name: biddable_cohort_app_post_install_conversions, type: number, label: Biddable cohort in-app actions, api_name: metrics.biddable_cohort_app_post_install_conversions, levels: [campaign, ad_group], category: App}
+  - {name: sk_ad_network_installs, type: integer, label: SKAdNetwork installs, api_name: metrics.sk_ad_network_installs, levels: [campaign], category: App}
+  - {name: sk_ad_network_total_conversions, type: integer, label: SKAdNetwork conversions, api_name: metrics.sk_ad_network_total_conversions, levels: [campaign], category: App}
+  - {name: sk_ad_network_ad_event_type, type: string, label: SKAdNetwork ad event type, api_name: segments.sk_ad_network_ad_event_type, levels: [campaign], category: App}
+  - {name: sk_ad_network_attribution_credit, type: string, label: SKAdNetwork attribution credit, api_name: segments.sk_ad_network_attribution_credit, levels: [campaign], category: App}
+  - {name: sk_ad_network_coarse_conversion_value, type: string, label: SKAdNetwork coarse conversion value, api_name: segments.sk_ad_network_coarse_conversion_value, levels: [campaign], category: App}
+  - {name: sk_ad_network_fine_conversion_value, type: integer, label: SKAdNetwork fine conversion value, api_name: segments.sk_ad_network_fine_conversion_value, kind: dimension, levels: [campaign], category: App, description: Empty for non-iOS campaigns}
+  - {name: sk_ad_network_postback_sequence_index, type: integer, label: SKAdNetwork postback sequence index, api_name: segments.sk_ad_network_postback_sequence_index, kind: dimension, levels: [campaign], category: App}
+  - {name: sk_ad_network_redistributed_fine_conversion_value, type: integer, label: SKAdNetwork redistributed fine conversion value, api_name: segments.sk_ad_network_redistributed_fine_conversion_value, kind: dimension, levels: [campaign], category: App}
+  - {name: sk_ad_network_source_app_sk_ad_network_source_app_id, type: string, label: SKAdNetwork source app ID, api_name: segments.sk_ad_network_source_app.sk_ad_network_source_app_id, levels: [campaign], category: App}
+  - {name: sk_ad_network_source_domain, type: string, label: SKAdNetwork source domain, api_name: segments.sk_ad_network_source_domain, levels: [campaign], category: App, description: Empty for non-iOS campaigns}
+  - {name: sk_ad_network_source_type, type: string, label: SKAdNetwork source type, api_name: segments.sk_ad_network_source_type, levels: [campaign], category: App}
+  - {name: sk_ad_network_user_type, type: string, label: SKAdNetwork user type, api_name: segments.sk_ad_network_user_type, levels: [campaign], category: App}
+  - {name: sk_ad_network_version, type: string, label: SKAdNetwork version, api_name: segments.sk_ad_network_version, levels: [campaign], category: App}
+  - {name: criterion_listing_group_case_value_activity_id_value, type: string, label: Listing group activity ID, api_name: ad_group_criterion.listing_group.case_value.activity_id.value, levels: [keyword], category: Hotel}
+  - {name: criterion_listing_group_case_value_activity_rating_value, type: integer, label: Listing group activity rating, api_name: ad_group_criterion.listing_group.case_value.activity_rating.value, kind: dimension, levels: [keyword], category: Hotel}
+  - {name: criterion_listing_group_case_value_hotel_class_value, type: integer, label: Listing group hotel class, api_name: ad_group_criterion.listing_group.case_value.hotel_class.value, kind: dimension, levels: [keyword], category: Hotel}
+  - {name: criterion_listing_group_case_value_hotel_id_value, type: string, label: Listing group hotel ID, api_name: ad_group_criterion.listing_group.case_value.hotel_id.value, levels: [keyword], category: Hotel}
+  - {name: campaign_hotel_setting_disable_hotel_setting, type: boolean, label: Campaign hotel setting disabled, api_name: campaign.hotel_setting.disable_hotel_setting, category: Hotel}
+  - {name: campaign_hotel_setting_hotel_center_id, type: string, label: Campaign hotel center ID, api_name: campaign.hotel_setting.hotel_center_id, category: Hotel}
+  - {name: campaign_travel_campaign_settings_travel_account_id, type: string, label: Campaign travel account ID, api_name: campaign.travel_campaign_settings.travel_account_id, category: Hotel}
+  - {name: vertical_ads_average_booking_value, type: number, label: Vertical ads avg. booking value, api_name: metrics.vertical_ads_average_booking_value_micros, additive: false, levels: [campaign, ad_group], category: Hotel, description: "In the account's currency. Click-weighted daily rate with taxes and fees"}
+  - {name: vertical_ads_potential_impressions, type: integer, label: Vertical ads potential impr., api_name: metrics.vertical_ads_potential_impressions, levels: [campaign, ad_group], category: Hotel}
+  - {name: vertical_ads_price_difference_percentage, type: number, label: Vertical ads price difference, api_name: metrics.vertical_ads_price_difference_percentage, additive: false, levels: [campaign, ad_group], category: Hotel, description: Your price against the lowest competing price for the property}
+  - {name: advance_booking_window, type: integer, label: Booking advance window, api_name: segments.advance_booking_window, kind: dimension, levels: [campaign, ad_group], category: Hotel, description: In days}
+  - {name: length_of_booking, type: integer, label: Booking length, api_name: segments.length_of_booking, kind: dimension, levels: [campaign, ad_group], category: Hotel, description: In days}
+  - {name: loyalty_membership, type: string, label: Loyalty membership tier, api_name: segments.loyalty_membership, levels: [campaign], category: Hotel}
+  - {name: start_date, type: date, label: Booking start date, api_name: segments.start_date, levels: [campaign, ad_group], category: Hotel}
+  - {name: start_day_of_week, type: string, label: Booking start day of week, api_name: segments.start_day_of_week, levels: [campaign, ad_group], category: Hotel}
+  - {name: user_set_dates, type: string, label: Travel dates set by user, api_name: segments.user_set_dates, levels: [campaign, ad_group], category: Hotel, description: Whether the user picked the dates}
+  - {name: vertical_ads_event_participant_display_names, type: string, label: Event participants, api_name: segments.vertical_ads_event_participant_display_names, levels: [campaign, ad_group], category: Hotel, description: "Performers, speakers or teams of an event listing"}
+  - {name: vertical_ads_hotel_class, type: integer, label: Hotel class, api_name: segments.vertical_ads_hotel_class, kind: dimension, levels: [campaign, ad_group], category: Hotel}
+  - {name: vertical_ads_listing, type: string, label: Listing, api_name: segments.vertical_ads_listing, levels: [campaign, ad_group], category: Hotel}
+  - {name: vertical_ads_listing_brand, type: string, label: Listing brand, api_name: segments.vertical_ads_listing_brand, levels: [campaign, ad_group], category: Hotel}
+  - {name: vertical_ads_listing_user_rating, type: integer, label: Listing user rating, api_name: segments.vertical_ads_listing_user_rating, kind: dimension, levels: [campaign, ad_group], category: Hotel, description: "1 to 5, where 5 is best"}
+  - {name: vertical_ads_listing_venue, type: string, label: Listing venue, api_name: segments.vertical_ads_listing_venue, levels: [campaign, ad_group], category: Hotel}
+  - {name: vertical_ads_partner_account, type: integer, label: Partner account, api_name: segments.vertical_ads_partner_account, kind: dimension, levels: [campaign, ad_group], category: Hotel}
+  - {name: vertical_ads_price_tier, type: string, label: Price tier, api_name: segments.vertical_ads_price_tier, levels: [campaign, ad_group], category: Hotel}
+  - {name: vertical_ads_rate_rule_id, type: string, label: Rate rule ID, api_name: segments.vertical_ads_rate_rule_id, levels: [campaign, ad_group], category: Hotel}
+  - {name: vertical_ads_rate_type, type: string, label: Rate type, api_name: segments.vertical_ads_rate_type, levels: [campaign, ad_group], category: Hotel}
+  - {name: vertical_ads_vertical, type: string, label: Vertical ads type, api_name: segments.vertical_ads_vertical, levels: [campaign, ad_group], category: Hotel}
+  - {name: all_conversions_from_location_asset_store_visits, type: number, label: All conv. from location asset store visits, api_name: metrics.all_conversions_from_location_asset_store_visits, levels: [campaign], category: Store visits}
+  - {name: all_conversions_from_store_visit, type: number, label: All conv. from store visits, api_name: metrics.all_conversions_from_store_visit, levels: [campaign], category: Store visits, description: Feed items only}
+  - {name: all_conversions_from_store_website, type: number, label: All conv. from store website, api_name: metrics.all_conversions_from_store_website, levels: [campaign], category: Store visits, description: Feed items only}
+  - {name: view_through_conversions_from_location_asset_store_visits, type: number, label: View-through conv. from location asset store visits, api_name: metrics.view_through_conversions_from_location_asset_store_visits, levels: [campaign], category: Store visits}
+  - {name: asset_interaction_target_interaction_on_this_asset, type: boolean, label: Asset interaction on this asset, api_name: segments.asset_interaction_target.interaction_on_this_asset, levels: [campaign, ad_group], category: Other metrics, description: "Only with asset metrics: whether the interaction was on the asset itself"}
+  - {name: average_cpe, type: number, label: Avg. CPE, api_name: metrics.average_cpe, additive: false, category: Interactions, description: "Cost of engagement ads over their engagements, in the account's currency"}
+  - {name: engagement_rate, type: number, label: Engagement rate, api_name: metrics.engagement_rate, additive: false, category: Interactions, description: "Engagements over the impressions of ads that can be engaged with, as a fraction"}
+  - {name: trueview_average_cpv, type: number, label: Avg. CPV, api_name: metrics.trueview_average_cpv, additive: false, category: Video, description: "Cost of video ads over their views, in the account's currency"}
+  - {name: video_trueview_view_rate, type: number, label: View rate, api_name: metrics.video_trueview_view_rate, additive: false, category: Video, description: "Views over video ad impressions, as a fraction"}
+# Ratios Google Ads computes from the metrics above, named as in Google Ads. The picker shows each
+# with its formula and never exports it: a ratio of rows can't be added up. `api_name` is
+# Google's own metric the formula must give, as `pipelinica fields probe` checks
+# (docs/field-selection.md). No formula over exported columns gives Google's "Conv. rate"
+# (it divides by interactions that can be tracked to a conversion).
+derived:
+  - {name: ctr, label: "CTR, %", formula: "clicks / impressions * 100", api_name: metrics.ctr}
+  - {name: average_cpc, label: Avg. CPC, formula: "cost / clicks", api_name: metrics.average_cpc}
+  - {name: average_cpm, label: Avg. CPM, formula: "cost / impressions * 1000", api_name: metrics.average_cpm}
+  - {name: cost_per_conversion, label: Cost / conv., formula: "cost / conversions", api_name: metrics.cost_per_conversion}
+  - {name: value_per_cost, label: Conv. value / cost, formula: "conversions_value / cost", api_name: metrics.conversions_value_per_cost}
+  - {name: active_view_audible_impressions_rate, label: "Active View audible impr. rate, %", formula: "active_view_audible_impressions / active_view_audibility_measurable_impressions * 100", api_name: metrics.active_view_audible_impressions_rate}
+  - {name: active_view_audible_thirty_seconds_impressions_rate, label: "Active View audible 30 sec impr. rate, %", formula: "active_view_audible_thirty_seconds_impressions / active_view_audibility_measurable_impressions * 100", api_name: metrics.active_view_audible_thirty_seconds_impressions_rate}
+  - {name: active_view_audible_two_seconds_impressions_rate, label: "Active View audible 2 sec impr. rate, %", formula: "active_view_audible_two_seconds_impressions / active_view_audibility_measurable_impressions * 100", api_name: metrics.active_view_audible_two_seconds_impressions_rate}
+  - {name: active_view_cpm, label: Active View avg. CPM, formula: "active_view_measurable_cost / active_view_impressions * 1000", api_name: metrics.active_view_cpm, description: "In the account's currency"}
+  - {name: active_view_measurability, label: "Active View measurability, %", formula: "active_view_measurable_impressions / impressions * 100", api_name: metrics.active_view_measurability}
+  - {name: active_view_viewability, label: "Active View viewability, %", formula: "active_view_impressions / active_view_measurable_impressions * 100", api_name: metrics.active_view_viewability}
+  - {name: all_average_cart_size, label: All avg. cart size, formula: all_units_sold / all_orders, api_name: metrics.all_average_cart_size}
+  - {name: all_average_order_value, label: All avg. order value, formula: all_revenue / all_orders, api_name: metrics.all_average_order_value_micros, description: "In the account's currency"}
+  - {name: all_conversions_value_per_cost, label: All conv. value / cost, formula: all_conversions_value / cost, api_name: metrics.all_conversions_value_per_cost}
+  - {name: all_gross_profit_margin, label: "All gross profit margin, %", formula: "all_gross_profit / all_revenue * 100", api_name: metrics.all_gross_profit_margin}
+  - {name: average_cart_size, label: Avg. cart size, formula: units_sold / orders, api_name: metrics.average_cart_size}
+  - {name: average_cost, label: Avg. cost, formula: cost / interactions, api_name: metrics.average_cost, description: "In the account's currency"}
+  - {name: average_order_value, label: Avg. order value, formula: revenue / orders, api_name: metrics.average_order_value_micros, description: "In the account's currency"}
+  - {name: cost_per_all_conversions, label: Cost / all conv., formula: cost / all_conversions, api_name: metrics.cost_per_all_conversions}
+  - {name: cost_per_current_model_attributed_conversion, label: Cost / current model conv., formula: cost / current_model_attributed_conversions, api_name: metrics.cost_per_current_model_attributed_conversion}
+  - {name: cost_per_platform_comparable_conversion, label: Cost / platform-comparable conv., formula: cost / platform_comparable_conversions, api_name: metrics.cost_per_platform_comparable_conversion}
+  - {name: current_model_attributed_conversions_value_per_cost, label: Current model conv. value / cost, formula: current_model_attributed_conversions_value / cost, api_name: metrics.current_model_attributed_conversions_value_per_cost}
+  - {name: gross_profit_margin, label: "Gross profit margin, %", formula: "gross_profit / revenue * 100", api_name: metrics.gross_profit_margin}
+  - {name: interaction_rate, label: "Interaction rate, %", formula: "interactions / impressions * 100", api_name: metrics.interaction_rate}
+  - {name: phone_through_rate, label: "Phone through rate, %", formula: "phone_calls / phone_impressions * 100", api_name: metrics.phone_through_rate}
+  - {name: platform_comparable_conversions_value_per_cost, label: Platform-comparable conv. value / cost, formula: platform_comparable_conversions_value / cost, api_name: metrics.platform_comparable_conversions_value_per_cost}
+  - {name: value_per_all_conversions, label: Value / all conv., formula: all_conversions_value / all_conversions, api_name: metrics.value_per_all_conversions}
+  - {name: value_per_all_conversions_by_conversion_date, label: Value / all conv. (by conv. time), formula: all_conversions_value_by_conversion_date / all_conversions_by_conversion_date, api_name: metrics.value_per_all_conversions_by_conversion_date}
+  - {name: value_per_conversion, label: Value / conv., formula: conversions_value / conversions, api_name: metrics.value_per_conversion}
+  - {name: value_per_conversions_by_conversion_date, label: Value / conv. (by conv. time), formula: conversions_value_by_conversion_date / conversions_by_conversion_date, api_name: metrics.value_per_conversions_by_conversion_date}
+  - {name: value_per_current_model_attributed_conversion, label: Value / current model conv., formula: current_model_attributed_conversions_value / current_model_attributed_conversions, api_name: metrics.value_per_current_model_attributed_conversion}
+  - {name: value_per_platform_comparable_conversion, label: Value / platform-comparable conv., formula: platform_comparable_conversions_value / platform_comparable_conversions, api_name: metrics.value_per_platform_comparable_conversion}
+  - {name: value_per_platform_comparable_conversions_by_conversion_date, label: Value / platform-comparable conv. (by conv. time), formula: platform_comparable_conversions_value_by_conversion_date / platform_comparable_conversions_by_conversion_date, api_name: metrics.value_per_platform_comparable_conversions_by_conversion_date}
+  - {name: general_invalid_click_rate, label: "General invalid click rate, %", formula: "general_invalid_clicks / (clicks + invalid_clicks) * 100", api_name: metrics.general_invalid_click_rate}
+  - {name: invalid_click_rate, label: "Invalid click rate, %", formula: "invalid_clicks / (clicks + invalid_clicks) * 100", api_name: metrics.invalid_click_rate}
+# What the field service lists that this source doesn't offer, each with its reason (the weekly
+# API check, docs/runbook.md, reports a name in neither list as new).
+excluded:
+  - {name: segments.auction_insight_domain, why: "only beside the auction insight metrics, which Google doesn't make public"}
+  - {name: "lift_measurement_config.*", why: "Brand lift: listed as selectable, refused in a real report (requestError.UNKNOWN, 2026-11-21)"}
+  - {name: accessible_bidding_strategy.resource_name, why: "the API's path of the row's resource: the IDs carry it"}
+  - {name: accessible_bidding_strategy.target_spend.target_spend_micros, why: "deprecated by Google: Target Spend is no longer used, creation sunset in 2020"}
+  - {name: ad_group.base_ad_group, why: "a link to another resource as the API's path (customers/...): not a value"}
+  - {name: ad_group.campaign, why: "a link to another resource as the API's path (customers/...): not a value"}
+  - {name: ad_group.labels, why: "links to other resources as the API's paths (customers/...): not values"}
+  - {name: ad_group.resource_name, why: "the API's path of the row's resource: the IDs carry it"}
+  - {name: ad_group.targeting_setting.target_restrictions, why: "a nested object of several values, not one value"}
+  - {name: ad_group.url_custom_parameters, why: "a nested object of several values, not one value"}
+  - {name: ad_group_ad, why: "a nested object of several values, not one value"}
+  - {name: ad_group_ad.ad.app_ad.app_deep_link, why: "a nested object of several values, not one value"}
+  - {name: ad_group_ad.ad.app_ad.descriptions, why: "a nested object of several values, not one value"}
+  - {name: ad_group_ad.ad.app_ad.headlines, why: "a nested object of several values, not one value"}
+  - {name: ad_group_ad.ad.app_ad.html5_media_bundles, why: "a nested object of several values, not one value"}
+  - {name: ad_group_ad.ad.app_ad.images, why: "a nested object of several values, not one value"}
+  - {name: ad_group_ad.ad.app_ad.mandatory_ad_text, why: "a nested object of several values, not one value"}
+  - {name: ad_group_ad.ad.app_ad.youtube_videos, why: "a nested object of several values, not one value"}
+  - {name: ad_group_ad.ad.app_engagement_ad.descriptions, why: "a nested object of several values, not one value"}
+  - {name: ad_group_ad.ad.app_engagement_ad.headlines, why: "a nested object of several values, not one value"}
+  - {name: ad_group_ad.ad.app_engagement_ad.images, why: "a nested object of several values, not one value"}
+  - {name: ad_group_ad.ad.app_engagement_ad.videos, why: "a nested object of several values, not one value"}
+  - {name: ad_group_ad.ad.app_pre_registration_ad.descriptions, why: "a nested object of several values, not one value"}
+  - {name: ad_group_ad.ad.app_pre_registration_ad.headlines, why: "a nested object of several values, not one value"}
+  - {name: ad_group_ad.ad.app_pre_registration_ad.images, why: "a nested object of several values, not one value"}
+  - {name: ad_group_ad.ad.app_pre_registration_ad.youtube_videos, why: "a nested object of several values, not one value"}
+  - {name: ad_group_ad.ad.demand_gen_carousel_ad.carousel_cards, why: "a nested object of several values, not one value"}
+  - {name: ad_group_ad.ad.demand_gen_carousel_ad.description, why: "a nested object of several values, not one value"}
+  - {name: ad_group_ad.ad.demand_gen_carousel_ad.headline, why: "a nested object of several values, not one value"}
+  - {name: ad_group_ad.ad.demand_gen_carousel_ad.logo_image, why: "a nested object of several values, not one value"}
+  - {name: ad_group_ad.ad.demand_gen_multi_asset_ad.classic_display_images, why: "a nested object of several values, not one value"}
+  - {name: ad_group_ad.ad.demand_gen_multi_asset_ad.descriptions, why: "a nested object of several values, not one value"}
+  - {name: ad_group_ad.ad.demand_gen_multi_asset_ad.headlines, why: "a nested object of several values, not one value"}
+  - {name: ad_group_ad.ad.demand_gen_multi_asset_ad.logo_images, why: "a nested object of several values, not one value"}
+  - {name: ad_group_ad.ad.demand_gen_multi_asset_ad.marketing_images, why: "a nested object of several values, not one value"}
+  - {name: ad_group_ad.ad.demand_gen_multi_asset_ad.portrait_marketing_images, why: "a nested object of several values, not one value"}
+  - {name: ad_group_ad.ad.demand_gen_multi_asset_ad.square_marketing_images, why: "a nested object of several values, not one value"}
+  - {name: ad_group_ad.ad.demand_gen_multi_asset_ad.tall_portrait_marketing_images, why: "a nested object of several values, not one value"}
+  - {name: ad_group_ad.ad.demand_gen_product_ad.business_name, why: "a nested object of several values, not one value"}
+  - {name: ad_group_ad.ad.demand_gen_product_ad.call_to_action, why: "a nested object of several values, not one value"}
+  - {name: ad_group_ad.ad.demand_gen_product_ad.description, why: "a nested object of several values, not one value"}
+  - {name: ad_group_ad.ad.demand_gen_product_ad.headline, why: "a nested object of several values, not one value"}
+  - {name: ad_group_ad.ad.demand_gen_product_ad.logo_image, why: "a nested object of several values, not one value"}
+  - {name: ad_group_ad.ad.demand_gen_video_responsive_ad.business_name, why: "a nested object of several values, not one value"}
+  - {name: ad_group_ad.ad.demand_gen_video_responsive_ad.call_to_actions, why: "a nested object of several values, not one value"}
+  - {name: ad_group_ad.ad.demand_gen_video_responsive_ad.companion_banners, why: "a nested object of several values, not one value"}
+  - {name: ad_group_ad.ad.demand_gen_video_responsive_ad.descriptions, why: "a nested object of several values, not one value"}
+  - {name: ad_group_ad.ad.demand_gen_video_responsive_ad.headlines, why: "a nested object of several values, not one value"}
+  - {name: ad_group_ad.ad.demand_gen_video_responsive_ad.logo_images, why: "a nested object of several values, not one value"}
+  - {name: ad_group_ad.ad.demand_gen_video_responsive_ad.long_headlines, why: "a nested object of several values, not one value"}
+  - {name: ad_group_ad.ad.demand_gen_video_responsive_ad.videos, why: "a nested object of several values, not one value"}
+  - {name: ad_group_ad.ad.display_upload_ad.media_bundle, why: "a nested object of several values, not one value"}
+  - {name: ad_group_ad.ad.expanded_text_ad.description, why: "deprecated: Google's proto marks expanded text ads deprecated"}
+  - {name: ad_group_ad.ad.expanded_text_ad.description2, why: "deprecated: Google's proto marks expanded text ads deprecated"}
+  - {name: ad_group_ad.ad.expanded_text_ad.headline_part1, why: "deprecated: Google's proto marks expanded text ads deprecated"}
+  - {name: ad_group_ad.ad.expanded_text_ad.headline_part2, why: "deprecated: Google's proto marks expanded text ads deprecated"}
+  - {name: ad_group_ad.ad.expanded_text_ad.headline_part3, why: "deprecated: Google's proto marks expanded text ads deprecated"}
+  - {name: ad_group_ad.ad.expanded_text_ad.path1, why: "deprecated: Google's proto marks expanded text ads deprecated"}
+  - {name: ad_group_ad.ad.expanded_text_ad.path2, why: "deprecated: Google's proto marks expanded text ads deprecated"}
+  - {name: ad_group_ad.ad.final_app_urls, why: "a nested object of several values, not one value"}
+  - {name: ad_group_ad.ad.hotel_ad, why: "a nested object of several values, not one value"}
+  - {name: ad_group_ad.ad.image_ad.image_asset.asset, why: "a link to another resource as the API's path (customers/...): not a value"}
+  - {name: ad_group_ad.ad.legacy_app_install_ad, why: "a nested object of several values, not one value"}
+  - {name: ad_group_ad.ad.legacy_responsive_display_ad.logo_image, why: "a link to another resource as the API's path (customers/...): not a value"}
+  - {name: ad_group_ad.ad.legacy_responsive_display_ad.marketing_image, why: "a link to another resource as the API's path (customers/...): not a value"}
+  - {name: ad_group_ad.ad.legacy_responsive_display_ad.square_logo_image, why: "a link to another resource as the API's path (customers/...): not a value"}
+  - {name: ad_group_ad.ad.legacy_responsive_display_ad.square_marketing_image, why: "a link to another resource as the API's path (customers/...): not a value"}
+  - {name: ad_group_ad.ad.local_ad.call_to_actions, why: "a nested object of several values, not one value"}
+  - {name: ad_group_ad.ad.local_ad.descriptions, why: "a nested object of several values, not one value"}
+  - {name: ad_group_ad.ad.local_ad.headlines, why: "a nested object of several values, not one value"}
+  - {name: ad_group_ad.ad.local_ad.logo_images, why: "a nested object of several values, not one value"}
+  - {name: ad_group_ad.ad.local_ad.marketing_images, why: "a nested object of several values, not one value"}
+  - {name: ad_group_ad.ad.local_ad.videos, why: "a nested object of several values, not one value"}
+  - {name: ad_group_ad.ad.resource_name, why: "the API's path of the row's resource: the IDs carry it"}
+  - {name: ad_group_ad.ad.responsive_display_ad.descriptions, why: "a nested object of several values, not one value"}
+  - {name: ad_group_ad.ad.responsive_display_ad.headlines, why: "a nested object of several values, not one value"}
+  - {name: ad_group_ad.ad.responsive_display_ad.logo_images, why: "a nested object of several values, not one value"}
+  - {name: ad_group_ad.ad.responsive_display_ad.long_headline, why: "a nested object of several values, not one value"}
+  - {name: ad_group_ad.ad.responsive_display_ad.marketing_images, why: "a nested object of several values, not one value"}
+  - {name: ad_group_ad.ad.responsive_display_ad.square_logo_images, why: "a nested object of several values, not one value"}
+  - {name: ad_group_ad.ad.responsive_display_ad.square_marketing_images, why: "a nested object of several values, not one value"}
+  - {name: ad_group_ad.ad.responsive_display_ad.youtube_videos, why: "a nested object of several values, not one value"}
+  - {name: ad_group_ad.ad.responsive_search_ad.descriptions, why: "a nested object of several values, not one value"}
+  - {name: ad_group_ad.ad.responsive_search_ad.headlines, why: "a nested object of several values, not one value"}
+  - {name: ad_group_ad.ad.shopping_product_ad, why: "a nested object of several values, not one value"}
+  - {name: ad_group_ad.ad.shopping_smart_ad, why: "a nested object of several values, not one value"}
+  - {name: ad_group_ad.ad.smart_campaign_ad.descriptions, why: "a nested object of several values, not one value"}
+  - {name: ad_group_ad.ad.smart_campaign_ad.headlines, why: "a nested object of several values, not one value"}
+  - {name: ad_group_ad.ad.travel_ad, why: "a nested object of several values, not one value"}
+  - {name: ad_group_ad.ad.url_collections, why: "a nested object of several values, not one value"}
+  - {name: ad_group_ad.ad.url_custom_parameters, why: "a nested object of several values, not one value"}
+  - {name: ad_group_ad.ad.video_ad.audio, why: "a nested object of several values, not one value"}
+  - {name: ad_group_ad.ad.video_ad.bumper.companion_banner.asset, why: "a link to another resource as the API's path (customers/...): not a value"}
+  - {name: ad_group_ad.ad.video_ad.in_stream.companion_banner.asset, why: "a link to another resource as the API's path (customers/...): not a value"}
+  - {name: ad_group_ad.ad.video_ad.non_skippable.companion_banner.asset, why: "a link to another resource as the API's path (customers/...): not a value"}
+  - {name: ad_group_ad.ad.video_ad.video.asset, why: "a link to another resource as the API's path (customers/...): not a value"}
+  - {name: ad_group_ad.ad.video_responsive_ad.business_name, why: "a nested object of several values, not one value"}
+  - {name: ad_group_ad.ad.video_responsive_ad.call_to_actions, why: "a nested object of several values, not one value"}
+  - {name: ad_group_ad.ad.video_responsive_ad.companion_banners, why: "a nested object of several values, not one value"}
+  - {name: ad_group_ad.ad.video_responsive_ad.descriptions, why: "a nested object of several values, not one value"}
+  - {name: ad_group_ad.ad.video_responsive_ad.headlines, why: "a nested object of several values, not one value"}
+  - {name: ad_group_ad.ad.video_responsive_ad.logo_images, why: "a nested object of several values, not one value"}
+  - {name: ad_group_ad.ad.video_responsive_ad.long_headlines, why: "a nested object of several values, not one value"}
+  - {name: ad_group_ad.ad.video_responsive_ad.videos, why: "a nested object of several values, not one value"}
+  - {name: ad_group_ad.ad_group, why: "a link to another resource as the API's path (customers/...): not a value"}
+  - {name: ad_group_ad.ad_group_ad_asset_automation_settings, why: "a nested object of several values, not one value"}
+  - {name: ad_group_ad.labels, why: "links to other resources as the API's paths (customers/...): not values"}
+  - {name: ad_group_ad.policy_summary.policy_topic_entries, why: "a nested object of several values, not one value"}
+  - {name: ad_group_ad.resource_name, why: "the API's path of the row's resource: the IDs carry it"}
+  - {name: ad_group_criterion.ad_group, why: "a link to another resource as the API's path (customers/...): not a value"}
+  - {name: ad_group_criterion.audience.audience, why: "a link to another resource as the API's path (customers/...): not a value"}
+  - {name: ad_group_criterion.brand_list.shared_set, why: "a link to another resource as the API's path (customers/...): not a value"}
+  - {name: ad_group_criterion.combined_audience.combined_audience, why: "a link to another resource as the API's path (customers/...): not a value"}
+  - {name: ad_group_criterion.custom_affinity.custom_affinity, why: "a link to another resource as the API's path (customers/...): not a value"}
+  - {name: ad_group_criterion.custom_audience.custom_audience, why: "a link to another resource as the API's path (customers/...): not a value"}
+  - {name: ad_group_criterion.custom_intent.custom_intent, why: "a link to another resource as the API's path (customers/...): not a value"}
+  - {name: ad_group_criterion.labels, why: "links to other resources as the API's paths (customers/...): not values"}
+  - {name: ad_group_criterion.language.language_constant, why: "a link to another resource as the API's path (customers/...): not a value"}
+  - {name: ad_group_criterion.listing_group.case_value.activity_city.value, why: "a link to another resource as the API's path (customers/...): not a value"}
+  - {name: ad_group_criterion.listing_group.case_value.activity_country.value, why: "a link to another resource as the API's path (customers/...): not a value"}
+  - {name: ad_group_criterion.listing_group.case_value.activity_state.value, why: "a link to another resource as the API's path (customers/...): not a value"}
+  - {name: ad_group_criterion.listing_group.case_value.hotel_city.city_criterion, why: "a link to another resource as the API's path (customers/...): not a value"}
+  - {name: ad_group_criterion.listing_group.case_value.hotel_country_region.country_region_criterion, why: "a link to another resource as the API's path (customers/...): not a value"}
+  - {name: ad_group_criterion.listing_group.case_value.hotel_state.state_criterion, why: "a link to another resource as the API's path (customers/...): not a value"}
+  - {name: ad_group_criterion.listing_group.parent_ad_group_criterion, why: "a link to another resource as the API's path (customers/...): not a value"}
+  - {name: ad_group_criterion.listing_group.path, why: "a nested object of several values, not one value"}
+  - {name: ad_group_criterion.location.geo_target_constant, why: "a link to another resource as the API's path (customers/...): not a value"}
+  - {name: ad_group_criterion.mobile_app_category.mobile_app_category_constant, why: "a link to another resource as the API's path (customers/...): not a value"}
+  - {name: ad_group_criterion.resource_name, why: "the API's path of the row's resource: the IDs carry it"}
+  - {name: ad_group_criterion.retail_filter_bundle.shared_set, why: "a link to another resource as the API's path (customers/...): not a value"}
+  - {name: ad_group_criterion.topic.topic_constant, why: "a link to another resource as the API's path (customers/...): not a value"}
+  - {name: ad_group_criterion.url_custom_parameters, why: "a nested object of several values, not one value"}
+  - {name: ad_group_criterion.user_interest.user_interest_category, why: "a link to another resource as the API's path (customers/...): not a value"}
+  - {name: ad_group_criterion.user_list.user_list, why: "a link to another resource as the API's path (customers/...): not a value"}
+  - {name: ad_group_criterion.vertical_ads_item_group_rule_list.shared_set, why: "a link to another resource as the API's path (customers/...): not a value"}
+  - {name: ad_group_criterion.webpage.conditions, why: "a nested object of several values, not one value"}
+  - {name: bidding_strategy.enhanced_cpc, why: "a nested object of several values, not one value"}
+  - {name: bidding_strategy.resource_name, why: "the API's path of the row's resource: the IDs carry it"}
+  - {name: bidding_strategy.target_spend.target_spend_micros, why: "deprecated by Google: Target Spend is no longer used, creation sunset in 2020"}
+  - {name: campaign.accessible_bidding_strategy, why: "a link to another resource as the API's path (customers/...): not a value"}
+  - {name: campaign.asset_automation_settings, why: "a nested object of several values, not one value"}
+  - {name: campaign.base_campaign, why: "a link to another resource as the API's path (customers/...): not a value"}
+  - {name: campaign.bidding_strategy, why: "a link to another resource as the API's path (customers/...): not a value"}
+  - {name: campaign.campaign_budget, why: "a link to another resource as the API's path (customers/...): not a value"}
+  - {name: campaign.campaign_group, why: "a link to another resource as the API's path (customers/...): not a value"}
+  - {name: campaign.frequency_caps, why: "a nested object of several values, not one value"}
+  - {name: campaign.hotel_property_asset_set, why: "a link to another resource as the API's path (customers/...): not a value"}
+  - {name: campaign.labels, why: "links to other resources as the API's paths (customers/...): not values"}
+  - {name: campaign.lift_measurement_config, why: "a link to another resource as the API's path (customers/...): not a value"}
+  - {name: campaign.local_services_campaign_settings.category_bids, why: "a nested object of several values, not one value"}
+  - {name: campaign.manual_cpa, why: "a nested object of several values, not one value"}
+  - {name: campaign.manual_cpm, why: "a nested object of several values, not one value"}
+  - {name: campaign.manual_cpv, why: "a nested object of several values, not one value"}
+  - {name: campaign.performance_max_upgrade.performance_max_campaign, why: "a link to another resource as the API's path (customers/...): not a value"}
+  - {name: campaign.performance_max_upgrade.pre_upgrade_campaign, why: "a link to another resource as the API's path (customers/...): not a value"}
+  - {name: campaign.pmax_campaign_settings.local_services_pmax_campaign_settings.phone_numbers, why: "a nested object of several values, not one value"}
+  - {name: campaign.resource_name, why: "the API's path of the row's resource: the IDs carry it"}
+  - {name: campaign.selective_optimization.conversion_actions, why: "links to other resources as the API's paths (customers/...): not values"}
+  - {name: campaign.shopping_setting.use_vehicle_inventory, why: "no longer supported: use Performance Max or Shopping with listing_type"}
+  - {name: campaign.target_cpv, why: "a nested object of several values, not one value"}
+  - {name: campaign.target_spend.target_spend_micros, why: "deprecated by Google: Target Spend is no longer used, creation sunset in 2020"}
+  - {name: campaign.targeting_setting.target_restrictions, why: "a nested object of several values, not one value"}
+  - {name: campaign.text_guidelines.messaging_restrictions, why: "a nested object of several values, not one value"}
+  - {name: campaign.third_party_integration_partners.brand_lift_integration_partners, why: "a nested object of several values, not one value"}
+  - {name: campaign.third_party_integration_partners.brand_safety_integration_partners, why: "a nested object of several values, not one value"}
+  - {name: campaign.third_party_integration_partners.conversion_attribution_integration_partners, why: "a nested object of several values, not one value"}
+  - {name: campaign.third_party_integration_partners.reach_integration_partners, why: "a nested object of several values, not one value"}
+  - {name: campaign.third_party_integration_partners.viewability_integration_partners, why: "a nested object of several values, not one value"}
+  - {name: campaign.url_custom_parameters, why: "a nested object of several values, not one value"}
+  - {name: campaign.video_campaign_settings.video_ad_sequence.steps, why: "a nested object of several values, not one value"}
+  - {name: campaign_budget.budget_network_settings.settings, why: "a nested object of several values, not one value"}
+  - {name: campaign_budget.resource_name, why: "the API's path of the row's resource: the IDs carry it"}
+  - {name: campaign_group.resource_name, why: "the API's path of the row's resource: the IDs carry it"}
+  - {name: customer.call_reporting_setting.call_conversion_action, why: "a link to another resource as the API's path (customers/...): not a value"}
+  - {name: customer.local_services_settings.granular_insurance_statuses, why: "a nested object of several values, not one value"}
+  - {name: customer.local_services_settings.granular_license_statuses, why: "a nested object of several values, not one value"}
+  - {name: customer.resource_name, why: "the API's path of the row's resource: the IDs carry it"}
+  - {name: customer.video_customer.third_party_integration_partners.brand_lift_integration_partners, why: "a nested object of several values, not one value"}
+  - {name: customer.video_customer.third_party_integration_partners.brand_safety_integration_partners, why: "a nested object of several values, not one value"}
+  - {name: customer.video_customer.third_party_integration_partners.conversion_attribution_integration_partners, why: "a nested object of several values, not one value"}
+  - {name: customer.video_customer.third_party_integration_partners.reach_integration_partners, why: "a nested object of several values, not one value"}
+  - {name: customer.video_customer.third_party_integration_partners.viewability_integration_partners, why: "a nested object of several values, not one value"}
+  - {name: keyword_view.resource_name, why: "the API's path of the row's resource: the IDs carry it"}
+  - {name: metrics.auction_insight_search_absolute_top_impression_percentage, why: "Google proto: this metric is not publicly available"}
+  - {name: metrics.auction_insight_search_impression_share, why: "Google proto: this metric is not publicly available"}
+  - {name: metrics.auction_insight_search_outranking_share, why: "Google proto: this metric is not publicly available"}
+  - {name: metrics.auction_insight_search_overlap_rate, why: "Google proto: this metric is not publicly available"}
+  - {name: metrics.auction_insight_search_position_above_rate, why: "Google proto: this metric is not publicly available"}
+  - {name: metrics.auction_insight_search_top_impression_percentage, why: "Google proto: this metric is not publicly available"}
+  - {name: metrics.biddable_indirect_install_first_in_app_conversion_micros, why: "Google doesn't split it by day: every row is one day"}
+  - {name: metrics.optimization_score_uplift, why: "Google doesn't split it by day: every row is one day"}
+  - {name: metrics.optimization_score_url, why: "Google doesn't split it by day: every row is one day"}
+  - {name: metrics.primary_impressions, why: "Google: returns only with adjusted age and gender segments, which need an allowlist"}
+  - {name: metrics.results_conversions_purchase, why: "Google doesn't split it by day: every row is one day"}
+  - {name: metrics.store_visits_last_click_model_attributed_conversions, why: "Google doesn't split it by day: every row is one day"}
+  - {name: metrics.svr, why: "Google: available to allowlisted accounts only"}
+  - {name: metrics.unique_users_eight_plus_info, why: "a nested object of several values, not one value"}
+  - {name: metrics.unique_users_five_plus_info, why: "a nested object of several values, not one value"}
+  - {name: metrics.unique_users_four_plus_info, why: "a nested object of several values, not one value"}
+  - {name: metrics.unique_users_info, why: "a nested object of several values, not one value"}
+  - {name: metrics.unique_users_nine_plus_info, why: "a nested object of several values, not one value"}
+  - {name: metrics.unique_users_seven_plus_info, why: "a nested object of several values, not one value"}
+  - {name: metrics.unique_users_six_plus_info, why: "a nested object of several values, not one value"}
+  - {name: metrics.unique_users_ten_plus_info, why: "a nested object of several values, not one value"}
+  - {name: metrics.unique_users_three_plus_info, why: "a nested object of several values, not one value"}
+  - {name: metrics.unique_users_two_plus_info, why: "a nested object of several values, not one value"}
+  - {name: search_term_view.ad_group, why: "a link to another resource as the API's path (customers/...): not a value"}
+  - {name: search_term_view.resource_name, why: "the API's path of the row's resource: the IDs carry it"}
+  - {name: segments.adjusted_age_range, why: "Google: available to allowlisted accounts only"}
+  - {name: segments.adjusted_gender, why: "Google: available to allowlisted accounts only"}
+  - {name: segments.asset_interaction_target.asset, why: "a link to another resource as the API's path (customers/...): not a value"}
+  - {name: segments.conversion_action, why: "a link to another resource as the API's path (customers/...): not a value"}
+  - {name: segments.geo_target_country, why: "a link to another resource as the API's path (customers/...): not a value"}
+  - {name: segments.keyword.ad_group_criterion, why: "a link to another resource as the API's path (customers/...): not a value"}
+  - {name: segments.match_type, why: "same column name and keyword-level value as the catalog's Match type"}
+  - {name: segments.recommendation_type, why: "Google doesn't split it by day: every row is one day"}
+  - {name: segments.travel_destination_city, why: "a link to another resource as the API's path (customers/...): not a value"}
+  - {name: segments.travel_destination_country, why: "a link to another resource as the API's path (customers/...): not a value"}
+  - {name: segments.travel_destination_region, why: "a link to another resource as the API's path (customers/...): not a value"}
+  - {name: segments.vertical_ads_listing_city, why: "a link to another resource as the API's path (customers/...): not a value"}
+  - {name: segments.vertical_ads_listing_country, why: "a link to another resource as the API's path (customers/...): not a value"}
+  - {name: segments.vertical_ads_listing_region, why: "a link to another resource as the API's path (customers/...): not a value"}
+# The wizard's presets (1 to 5 per level, the common reports of agencies and small advertisers,
+# each a distinct need; the first of a level is the broad default and takes most fields):
+# the customer edits or replaces them. Google takes the conversion segments only beside the
+# conversion metrics, and the daily Quality Score with no device, network, hour or weekday split.
+presets:
+  - name: Campaign Performance
+    fields:
+      fields: [campaign_name, currency, impressions, clicks, cost, conversions, conversions_value]
+  - name: Campaigns by Device
+    fields:
+      fields: [campaign_name, device, currency, impressions, clicks, cost, conversions]
+  - name: Campaigns by Day of Week
+    fields:
+      fields: [campaign_name, day_of_week, currency, impressions, clicks, cost, conversions]
+  - name: Campaigns by Hour of Day
+    fields:
+      fields: [campaign_name, hour, currency, impressions, clicks, cost, conversions]
+  - name: Campaign Conversions by Action
+    fields:
+      fields: [campaign_name, conversion_action_name, currency, conversions, conversions_value, all_conversions, all_conversions_value]
+  - name: Ad Group Performance
+    level: ad_group
+    fields:
+      fields: [campaign_name, ad_group_name, currency, impressions, clicks, cost, conversions, conversions_value]
+  - name: Ad Groups by Device
+    level: ad_group
+    fields:
+      fields: [campaign_name, ad_group_name, device, currency, impressions, clicks, cost, conversions]
+  - name: Ad Group Conversions by Action
+    level: ad_group
+    fields:
+      fields: [campaign_name, ad_group_name, conversion_action_name, currency, conversions, conversions_value, all_conversions]
+  - name: Ad Performance
+    level: ad
+    fields:
+      fields: [campaign_name, ad_group_name, ad_id, ad_type, currency, impressions, clicks, cost, conversions]
+  - name: Ads by Device
+    level: ad
+    fields:
+      fields: [campaign_name, ad_group_name, ad_id, ad_type, device, currency, impressions, clicks, cost, conversions]
+  - name: Ad Conversions
+    level: ad
+    fields:
+      fields: [campaign_name, ad_group_name, ad_id, ad_type, currency, conversions, conversions_value, all_conversions, all_conversions_value]
+  - name: Keyword Performance
+    level: keyword
+    fields:
+      fields: [campaign_name, ad_group_name, keyword, match_type, currency, impressions, clicks, cost, conversions]
+  - name: Keywords with Quality Score
+    level: keyword
+    fields:
+      fields: [campaign_name, ad_group_name, keyword, match_type, quality_score, currency, impressions, clicks, cost]
+  - name: Keywords with Impression Share
+    level: keyword
+    fields:
+      fields: [campaign_name, ad_group_name, keyword, match_type, search_impression_share, currency, impressions, clicks, cost]
+  - name: Keyword Conversions
+    level: keyword
+    fields:
+      fields: [campaign_name, ad_group_name, keyword, match_type, currency, cost, conversions, conversions_value, all_conversions]
+  - name: Search Terms
+    level: search_term
+    fields:
+      fields: [campaign_name, ad_group_name, search_term, currency, impressions, clicks, cost, conversions]
+  - name: Search Terms by Device
+    level: search_term
+    fields:
+      fields: [campaign_name, ad_group_name, search_term, device, currency, impressions, clicks, cost, conversions]
+  - name: Search Term Conversions
+    level: search_term
+    fields:
+      fields: [campaign_name, ad_group_name, search_term, search_term_status, currency, cost, conversions, conversions_value]

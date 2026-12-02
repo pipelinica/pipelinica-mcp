@@ -1,0 +1,260 @@
+# Columns of Microsoft Advertising's performance reports (Reporting API v13, REST), named as in the
+# Microsoft Advertising UI. Generated 2026-11-20 from the column enums of Microsoft's REST SDK
+# (github.com/BingAds/BingAds-Python-SDK, openapi_client/models/reporting), which `api_watch()` reads
+# weekly. Each `level` is a report type (its `api_name`); each field's `api_name` is its report column
+# and its `levels` the report types that offer it. A row is one day of the level's object, keyed by
+# the `always` ids of the level; every other column picked (device, network, ...) splits it further.
+# Ad group reports name the ad group's status `Status`: the connector asks for it by that name.
+levels:
+  - {id: campaign, name: Campaigns, api_name: CampaignPerformanceReportRequest}
+  - {id: ad_group, name: Ad groups, api_name: AdGroupPerformanceReportRequest}
+  - {id: ad, name: Ads, api_name: AdPerformanceReportRequest}
+  - {id: keyword, name: Keywords, api_name: KeywordPerformanceReportRequest}
+  - {id: search_term, name: Search terms, api_name: SearchQueryPerformanceReportRequest}
+fields:
+  - {name: date, type: date, description: "The day of the row (Microsoft's report day)", always: true, api_name: TimePeriod}
+  - {name: campaign_id, type: string, label: Campaign ID, always: true, api_name: CampaignId}
+  - {name: ad_group_id, type: string, label: Ad group ID, always: true, api_name: AdGroupId, levels: [ad_group, ad, keyword, search_term]}
+  - {name: ad_id, type: string, label: Ad ID, always: true, api_name: AdId, levels: [ad]}
+  - {name: keyword_id, type: string, label: Keyword ID, always: true, api_name: KeywordId, levels: [keyword]}
+  - {name: search_term, type: string, label: Search term, description: What the person searched for, always: true, api_name: SearchQuery, levels: [search_term]}
+  - {name: account_id, type: string, label: Account ID, api_name: AccountId, popular: true}
+  - {name: account_name, type: string, label: Account name, api_name: AccountName, popular: true}
+  - {name: account_number, type: string, label: Account number, description: "The account number Microsoft Advertising shows, such as F123ABCD", api_name: AccountNumber, category: Account}
+  - {name: account_status, type: string, label: Account status, api_name: AccountStatus, category: Account}
+  - {name: customer_id, type: string, label: Customer ID, description: The customer (manager) the account belongs to, api_name: CustomerId, levels: [campaign, ad_group, ad, search_term], category: Account}
+  - {name: customer_name, type: string, label: Customer name, api_name: CustomerName, levels: [campaign, ad_group, ad, search_term], category: Account}
+  - {name: currency, type: string, label: Currency, description: "The account's currency", api_name: CurrencyCode, levels: [campaign, ad_group, ad, keyword], popular: true}
+  - {name: campaign_name, type: string, label: Campaign, api_name: CampaignName, popular: true}
+  - {name: campaign_status, type: string, label: Campaign status, description: "Today's status, on every day's row", api_name: CampaignStatus, popular: true}
+  - {name: campaign_type, type: string, label: Campaign type, description: "Search & content, Shopping, Performance max, Audience, ...", api_name: CampaignType, levels: [campaign, ad_group, ad, search_term], popular: true}
+  - {name: campaign_labels, type: string, label: Campaign labels, api_name: CampaignLabels, levels: [campaign], category: Campaign}
+  - {name: base_campaign_id, type: string, label: Base campaign ID, description: "For an experiment, its base campaign; else the campaign itself", api_name: BaseCampaignId, levels: [campaign, ad_group, ad, keyword], category: Campaign}
+  - {name: budget_name, type: string, label: Shared budget, description: "Empty for a campaign's own budget", api_name: BudgetName, levels: [campaign], category: Campaign}
+  - {name: budget_status, type: string, label: Shared budget status, api_name: BudgetStatus, levels: [campaign], category: Campaign}
+  - {name: budget_association_status, type: string, label: Budget association status, api_name: BudgetAssociationStatus, levels: [campaign], category: Campaign}
+  - {name: marketing_objective, type: string, label: Marketing objective, api_name: MarketingObjective, category: Campaign}
+  - {name: channel, type: string, label: Channel, api_name: Channel, category: Campaign}
+  - {name: sub_channel, type: string, label: Sub-channel, api_name: SubChannel, category: Campaign}
+  - {name: ad_group_name, type: string, label: Ad group, api_name: AdGroupName, levels: [ad_group, ad, keyword, search_term], popular: true}
+  - {name: ad_group_status, type: string, label: Ad group status, description: "Today's status, on every day's row", api_name: AdGroupStatus, levels: [ad_group, ad, keyword, search_term], popular: true}
+  - {name: ad_group_type, type: string, label: Ad group type, api_name: AdGroupType, levels: [ad_group], category: Ad group}
+  - {name: ad_group_labels, type: string, label: Ad group labels, api_name: AdGroupLabels, levels: [ad_group], category: Ad group}
+  - {name: asset_group_id, type: string, label: Asset group ID, description: Performance Max search terms, api_name: AssetGroupId, levels: [search_term], category: Search term}
+  - {name: asset_group_name, type: string, label: Asset group, description: Performance Max search terms, api_name: AssetGroupName, levels: [search_term], category: Search term}
+  - {name: asset_group_status, type: string, label: Asset group status, api_name: AssetGroupStatus, levels: [search_term], category: Search term}
+  - {name: ad_type, type: string, label: Ad type, api_name: AdType, levels: [ad, keyword, search_term], popular: true}
+  - {name: ad_status, type: string, label: Ad status, api_name: AdStatus, levels: [ad, search_term], popular: true}
+  - {name: ad_title, type: string, label: Ad title, api_name: AdTitle, levels: [ad], category: Ad}
+  - {name: headline, type: string, label: Headline, api_name: Headline, levels: [ad], category: Ad}
+  - {name: long_headline, type: string, label: Long headline, api_name: LongHeadline, levels: [ad], category: Ad}
+  - {name: title_part_1, type: string, label: Title part 1, api_name: TitlePart1, levels: [ad], category: Ad}
+  - {name: title_part_2, type: string, label: Title part 2, api_name: TitlePart2, levels: [ad], category: Ad}
+  - {name: title_part_3, type: string, label: Title part 3, api_name: TitlePart3, levels: [ad], category: Ad}
+  - {name: ad_description, type: string, label: Ad description, api_name: AdDescription, levels: [ad], category: Ad}
+  - {name: ad_description_2, type: string, label: Ad description 2, api_name: AdDescription2, levels: [ad], category: Ad}
+  - {name: business_name, type: string, label: Business name, api_name: BusinessName, levels: [ad], category: Ad}
+  - {name: path_1, type: string, label: Path 1, api_name: Path1, levels: [ad], category: Ad}
+  - {name: path_2, type: string, label: Path 2, api_name: Path2, levels: [ad], category: Ad}
+  - {name: display_url, type: string, label: Display URL, api_name: DisplayUrl, levels: [ad], category: Ad}
+  - {name: ad_labels, type: string, label: Ad labels, api_name: AdLabels, levels: [ad], category: Ad}
+  - {name: ad_strength, type: string, label: Ad strength, description: "Poor, Average, Good or Excellent (responsive search ads)", api_name: AdStrength, levels: [ad], category: Ad}
+  - {name: ad_strength_action_items, type: string, label: Ad strength suggestions, api_name: AdStrengthActionItems, levels: [ad], category: Ad}
+  - {name: keyword, type: string, label: Keyword, api_name: Keyword, levels: [keyword, search_term], popular: true}
+  - {name: keyword_status, type: string, label: Keyword status, api_name: KeywordStatus, levels: [keyword, search_term], popular: true}
+  - {name: match_type, type: string, label: Match type, description: "The keyword's match type: Exact, Phrase or Broad. Splits each day's row.", api_name: BidMatchType, popular: true}
+  - {name: delivered_match_type, type: string, label: Delivered match type, description: "The match type the search matched. Splits each day's row.", api_name: DeliveredMatchType, category: Keyword}
+  - {name: keyword_labels, type: string, label: Keyword labels, api_name: KeywordLabels, levels: [keyword], category: Keyword}
+  - {name: bid_strategy_type, type: string, label: Bid strategy type, api_name: BidStrategyType, levels: [keyword], category: Keyword}
+  - {name: ad_group_criterion_id, type: string, label: Ad group criterion ID, description: "The keyword's id in the ad group", api_name: AdGroupCriterionId, levels: [search_term], category: Search term}
+  - {name: max_cpc, type: number, label: Max. CPC, kind: dimension, description: "Today's bid, on every day's row", api_name: CurrentMaxCpc, levels: [keyword], category: Bids}
+  - {name: first_page_bid, type: number, label: First page bid, kind: dimension, description: "Today's estimate, on every day's row", api_name: FirstPageBid, levels: [keyword], category: Bids}
+  - {name: mainline_bid, type: number, label: Mainline bid, kind: dimension, description: "Today's estimate, on every day's row", api_name: MainlineBid, levels: [keyword], category: Bids}
+  - {name: mainline_1_bid, type: number, label: Mainline position 1 bid, kind: dimension, description: "Today's estimate, on every day's row", api_name: Mainline1Bid, levels: [keyword], category: Bids}
+  - {name: final_url, type: string, label: Final URL, api_name: FinalUrl, levels: [ad, keyword], category: URLs and tracking}
+  - {name: final_mobile_url, type: string, label: Final mobile URL, api_name: FinalMobileUrl, levels: [ad, keyword], category: URLs and tracking}
+  - {name: final_app_url, type: string, label: Final app URL, api_name: FinalAppUrl, levels: [ad, keyword], category: URLs and tracking}
+  - {name: destination_url, type: string, label: Destination URL, api_name: DestinationUrl, levels: [ad, keyword, search_term], category: URLs and tracking}
+  - {name: tracking_template, type: string, label: Tracking template, api_name: TrackingTemplate, levels: [campaign, ad_group, ad, keyword], category: URLs and tracking}
+  - {name: custom_parameters, type: string, label: Custom parameters, api_name: CustomParameters, levels: [campaign, ad_group, ad, keyword], category: URLs and tracking}
+  - {name: final_url_suffix, type: string, label: Final URL suffix, api_name: FinalUrlSuffix, levels: [campaign, ad_group, ad, keyword], category: URLs and tracking}
+  - {name: device, type: string, label: Device, description: "Computer, Smartphone or Tablet. Splits each day's row.", api_name: DeviceType, popular: true}
+  - {name: network, type: string, label: Network, description: "Microsoft sites and select traffic, Syndicated search partners, Audience, ... Splits each day's row.", api_name: Network, popular: true}
+  - {name: device_os, type: string, label: Device OS, description: "Splits each day's row", api_name: DeviceOS, category: Splits}
+  - {name: top_vs_other, type: string, label: Top vs. other, description: "Where the ad showed: top of the page or elsewhere. Splits each day's row.", api_name: TopVsOther, category: Splits}
+  - {name: ad_distribution, type: string, label: Ad distribution, description: "Splits each day's row", api_name: AdDistribution, levels: [campaign, ad_group, ad, keyword], category: Splits}
+  - {name: language, type: string, label: Language, description: "The language of the page that showed the ad. Splits each day's row.", api_name: Language, levels: [ad_group, ad, keyword, search_term], category: Splits}
+  - {name: goal, type: string, label: Conversion goal, description: "Splits each day's row by conversion goal", api_name: Goal, category: Conversions}
+  - {name: goal_type, type: string, label: Conversion goal type, description: "Splits each day's row by goal type", api_name: GoalType, category: Conversions}
+  - {name: goal_id, type: string, label: Conversion goal ID, api_name: GoalId, levels: [ad_group, ad, keyword], category: Conversions}
+  - {name: conversion_delay, type: string, label: Conversion delay, description: "The time from the click to the conversion. Splits each day's row.", api_name: ConversionDelay, levels: [campaign], category: Conversions}
+  - {name: impressions, type: integer, label: Impressions, api_name: Impressions, popular: true}
+  - {name: clicks, type: integer, label: Clicks, api_name: Clicks, popular: true}
+  - {name: spend, type: number, label: Spend, description: "In the account's currency", api_name: Spend, popular: true}
+  - {name: conversions, type: number, label: Conversions, api_name: Conversions, popular: true}
+  - {name: revenue, type: number, label: Revenue, description: "Conversion revenue, in the account's currency", api_name: Revenue, popular: true}
+  - {name: all_conversions, type: number, label: All conv., description: "Conversions of every goal, also those excluded from bidding", api_name: AllConversions, popular: true}
+  - {name: all_revenue, type: number, label: All conv. revenue, api_name: AllRevenue, popular: true}
+  - {name: conversions_qualified, type: number, label: Conversions (qualified), description: "Conversions with fractional credit, such as partial offline conversions", api_name: ConversionsQualified, category: Conversions}
+  - {name: all_conversions_qualified, type: number, label: All conv. (qualified), api_name: AllConversionsQualified, category: Conversions}
+  - {name: view_through_conversions, type: number, label: View-through conv., api_name: ViewThroughConversions, levels: [campaign, ad_group, ad, keyword], popular: true}
+  - {name: view_through_conversions_qualified, type: number, label: View-through conv. (qualified), api_name: ViewThroughConversionsQualified, levels: [campaign, ad_group, ad, keyword], category: Conversions}
+  - {name: view_through_revenue, type: number, label: View-through revenue, api_name: ViewThroughRevenue, levels: [campaign, ad_group, ad, keyword], category: Conversions}
+  - {name: assists, type: integer, label: Assists, description: "Conversions this ad's earlier click helped", api_name: Assists, category: Conversions}
+  - {name: new_customer_conversions, type: number, label: New customer conv., api_name: NewCustomerConversions, levels: [campaign], category: New customers}
+  - {name: new_customer_revenue, type: number, label: New customer revenue, api_name: NewCustomerRevenue, levels: [campaign], category: New customers}
+  - {name: new_customer_count, type: number, label: New customers, api_name: NewCustomerCount, levels: [campaign], category: New customers}
+  - {name: new_customer_spend, type: number, label: New customer spend, api_name: NewCustomerSpend, levels: [campaign], category: New customers}
+  - {name: unknown_customer_conversions, type: number, label: Unknown customer conv., api_name: UnknownCustomerConversions, levels: [campaign], category: New customers}
+  - {name: unknown_customer_revenue, type: number, label: Unknown customer revenue, api_name: UnknownCustomerRevenue, levels: [campaign], category: New customers}
+  - {name: phone_impressions, type: integer, label: Phone impressions, api_name: PhoneImpressions, levels: [campaign, ad_group], category: Calls}
+  - {name: phone_calls, type: integer, label: Phone calls, api_name: PhoneCalls, levels: [campaign, ad_group], category: Calls}
+  - {name: low_quality_clicks, type: integer, label: Low-quality clicks, description: Clicks you were not charged for, api_name: LowQualityClicks, levels: [campaign], category: Low quality}
+  - {name: low_quality_general_clicks, type: integer, label: Low-quality clicks (general), description: Clicks you were not charged for, api_name: LowQualityGeneralClicks, levels: [campaign], category: Low quality}
+  - {name: low_quality_sophisticated_clicks, type: integer, label: Low-quality clicks (sophisticated), description: Clicks you were not charged for, api_name: LowQualitySophisticatedClicks, levels: [campaign], category: Low quality}
+  - {name: low_quality_impressions, type: integer, label: Low-quality impressions, api_name: LowQualityImpressions, levels: [campaign], category: Low quality}
+  - {name: low_quality_conversions, type: number, label: Low-quality conv., api_name: LowQualityConversionsQualified, levels: [campaign], category: Low quality}
+  - {name: video_views, type: integer, label: Video views, api_name: VideoViews, levels: [campaign, ad_group, ad], category: Video}
+  - {name: video_views_25, type: integer, label: "Video views at 25%", api_name: VideoViewsAt25Percent, levels: [campaign, ad_group, ad], category: Video}
+  - {name: video_views_50, type: integer, label: "Video views at 50%", api_name: VideoViewsAt50Percent, levels: [campaign, ad_group, ad], category: Video}
+  - {name: video_views_75, type: integer, label: "Video views at 75%", api_name: VideoViewsAt75Percent, levels: [campaign, ad_group, ad], category: Video}
+  - {name: completed_video_views, type: integer, label: Completed video views, api_name: CompletedVideoViews, levels: [campaign, ad_group, ad], category: Video}
+  - {name: watch_time_ms, type: integer, label: Watch time (ms), api_name: TotalWatchTimeInMS, levels: [campaign, ad_group, ad], category: Video}
+  - {name: sales, type: number, label: Sales, api_name: Sales, levels: [campaign, ad_group], category: Sales and apps}
+  - {name: installs, type: number, label: Installs, api_name: Installs, levels: [campaign, ad_group], category: Sales and apps}
+  - {name: downloads, type: number, label: Downloads, api_name: Downloads, levels: [campaign], category: Sales and apps}
+  - {name: app_installs, type: number, label: App installs, api_name: AppInstalls, levels: [campaign], category: Sales and apps}
+  - {name: purchases, type: number, label: In-app purchases, api_name: Purchases, levels: [campaign], category: Sales and apps}
+  - {name: subscriptions, type: number, label: Subscriptions, api_name: Subscriptions, levels: [campaign], category: Sales and apps}
+  - {name: impression_share, type: number, label: "Impr. share, %", additive: false, description: "Your impressions out of those you could have had, in percent (12.34 is 12.34%)", api_name: ImpressionSharePercent, levels: [campaign, ad_group], popular: true}
+  - {name: impression_share_lost_to_budget, type: number, label: "Impr. share lost to budget, %", additive: false, api_name: ImpressionLostToBudgetPercent, levels: [campaign, ad_group], category: Impression share}
+  - {name: impression_share_lost_to_rank, type: number, label: "Impr. share lost to rank, %", additive: false, api_name: ImpressionLostToRankAggPercent, levels: [campaign, ad_group], category: Impression share}
+  - {name: exact_match_impression_share, type: number, label: "Exact match impr. share, %", additive: false, api_name: ExactMatchImpressionSharePercent, levels: [campaign, ad_group], category: Impression share}
+  - {name: click_share, type: number, label: "Click share, %", additive: false, api_name: ClickSharePercent, levels: [campaign, ad_group], category: Impression share}
+  - {name: top_impression_share, type: number, label: "Top impr. share, %", additive: false, api_name: TopImpressionSharePercent, levels: [campaign, ad_group], category: Impression share}
+  - {name: top_impression_share_lost_to_rank, type: number, label: "Top impr. share lost to rank, %", additive: false, api_name: TopImpressionShareLostToRankPercent, levels: [campaign, ad_group], category: Impression share}
+  - {name: top_impression_share_lost_to_budget, type: number, label: "Top impr. share lost to budget, %", additive: false, api_name: TopImpressionShareLostToBudgetPercent, levels: [campaign, ad_group], category: Impression share}
+  - {name: absolute_top_impression_share, type: number, label: "Abs. top impr. share, %", additive: false, api_name: AbsoluteTopImpressionSharePercent, levels: [campaign, ad_group], category: Impression share}
+  - {name: absolute_top_impression_share_lost_to_rank, type: number, label: "Abs. top impr. share lost to rank, %", additive: false, api_name: AbsoluteTopImpressionShareLostToRankPercent, levels: [campaign, ad_group], category: Impression share}
+  - {name: absolute_top_impression_share_lost_to_budget, type: number, label: "Abs. top impr. share lost to budget, %", additive: false, api_name: AbsoluteTopImpressionShareLostToBudgetPercent, levels: [campaign, ad_group], category: Impression share}
+  - {name: audience_impression_share, type: number, label: "Audience impr. share, %", additive: false, api_name: AudienceImpressionSharePercent, levels: [campaign, ad_group], category: Impression share}
+  - {name: audience_impression_share_lost_to_rank, type: number, label: "Audience impr. share lost to rank, %", additive: false, api_name: AudienceImpressionLostToRankPercent, levels: [campaign, ad_group], category: Impression share}
+  - {name: audience_impression_share_lost_to_budget, type: number, label: "Audience impr. share lost to budget, %", additive: false, api_name: AudienceImpressionLostToBudgetPercent, levels: [campaign, ad_group], category: Impression share}
+  - {name: top_impression_rate, type: number, label: "Top impr. rate, %", additive: false, description: "Impressions at the top of the page, out of all yours", api_name: TopImpressionRatePercent, category: Impression share}
+  - {name: absolute_top_impression_rate, type: number, label: "Abs. top impr. rate, %", additive: false, description: "Impressions in the first position, out of all yours", api_name: AbsoluteTopImpressionRatePercent, category: Impression share}
+  - {name: relative_ctr, type: number, label: Relative CTR, additive: false, description: Your CTR divided by the CTR of ads shown beside yours, api_name: RelativeCtr, levels: [campaign, ad_group], category: Impression share}
+  - {name: quality_score, type: number, label: Quality Score, additive: false, description: "Today's score, 1 to 10, on every day's row; empty when not computed", api_name: QualityScore, levels: [campaign, ad_group, keyword], category: Quality}
+  - {name: expected_ctr, type: number, label: Expected CTR, additive: false, description: "Today's rating: 1 is below average, 2 average, 3 above average", api_name: ExpectedCtr, levels: [campaign, ad_group, keyword], category: Quality}
+  - {name: ad_relevance, type: number, label: Ad relevance, additive: false, description: "Today's rating: 1 is below average, 2 average, 3 above average", api_name: AdRelevance, levels: [campaign, ad_group, keyword], category: Quality}
+  - {name: landing_page_experience, type: number, label: Landing page experience, additive: false, description: "Today's rating: 1 is below average, 2 average, 3 above average", api_name: LandingPageExperience, levels: [campaign, ad_group, keyword], category: Quality}
+  - {name: historical_quality_score, type: number, label: Quality Score (hist.), additive: false, description: "The day's Quality Score, 1 to 10; empty when not computed", api_name: HistoricalQualityScore, levels: [campaign, ad_group, keyword], popular: true}
+  - {name: historical_expected_ctr, type: number, label: Expected CTR (hist.), additive: false, api_name: HistoricalExpectedCtr, levels: [campaign, ad_group, keyword], category: Quality}
+  - {name: historical_ad_relevance, type: number, label: Ad relevance (hist.), additive: false, api_name: HistoricalAdRelevance, levels: [campaign, ad_group, keyword], category: Quality}
+  - {name: historical_landing_page_experience, type: number, label: Landing page experience (hist.), additive: false, api_name: HistoricalLandingPageExperience, levels: [campaign, ad_group, keyword], category: Quality}
+  - {name: quality_impact, type: number, label: Quality impact, additive: false, description: "0 is none, 1 low, 2 medium, 3 high: how many more impressions a better Quality Score could add", api_name: QualityImpact, levels: [keyword], category: Quality}
+# The wizard's presets (the common reports of agencies and small advertisers, each a distinct need;
+# the first of a level is the broad default): the customer edits or replaces them. Impression share
+# goes with no device, network or goal split (Microsoft's column restrictions).
+presets:
+  - name: Campaign Performance
+    fields:
+      fields: [campaign_name, currency, impressions, clicks, spend, conversions, revenue]
+  - name: Campaigns by Device
+    fields:
+      fields: [campaign_name, device, currency, impressions, clicks, spend, conversions]
+  - name: Campaigns by Network
+    fields:
+      fields: [campaign_name, network, currency, impressions, clicks, spend, conversions]
+  - name: Campaign Impression Share
+    fields:
+      fields: [campaign_name, impression_share, impression_share_lost_to_budget, impression_share_lost_to_rank, currency, impressions, clicks, spend]
+  - name: Campaign Conversions
+    fields:
+      fields: [campaign_name, currency, spend, conversions, revenue, all_conversions, all_revenue, view_through_conversions]
+  - name: Ad Group Performance
+    level: ad_group
+    fields:
+      fields: [campaign_name, ad_group_name, currency, impressions, clicks, spend, conversions, revenue]
+  - name: Ad Groups by Device
+    level: ad_group
+    fields:
+      fields: [campaign_name, ad_group_name, device, currency, impressions, clicks, spend, conversions]
+  - name: Ad Group Impression Share
+    level: ad_group
+    fields:
+      fields: [campaign_name, ad_group_name, impression_share, impression_share_lost_to_budget, impression_share_lost_to_rank, currency, impressions, clicks, spend]
+  - name: Ad Performance
+    level: ad
+    fields:
+      fields: [campaign_name, ad_group_name, ad_type, final_url, currency, impressions, clicks, spend, conversions]
+  - name: Ads by Device
+    level: ad
+    fields:
+      fields: [campaign_name, ad_group_name, ad_type, device, currency, impressions, clicks, spend, conversions]
+  - name: Keyword Performance
+    level: keyword
+    fields:
+      fields: [campaign_name, ad_group_name, keyword, match_type, currency, impressions, clicks, spend, conversions]
+  - name: Keywords with Quality Score
+    level: keyword
+    fields:
+      fields: [campaign_name, ad_group_name, keyword, match_type, historical_quality_score, currency, impressions, clicks, spend]
+  - name: Keyword Conversions
+    level: keyword
+    fields:
+      fields: [campaign_name, ad_group_name, keyword, match_type, currency, spend, conversions, revenue, all_conversions]
+  - name: Search Terms
+    level: search_term
+    fields:
+      fields: [campaign_name, ad_group_name, keyword, delivered_match_type, impressions, clicks, spend, conversions]
+  - name: Search Terms by Device
+    level: search_term
+    fields:
+      fields: [campaign_name, ad_group_name, keyword, device, impressions, clicks, spend, conversions]
+# Ratios Microsoft reports at every level, with the formulas its documentation gives (report
+# attributes and performance statistics, 2026-11-20). The picker shows each with its formula and never
+# exports it: a ratio of rows can't be added up. `pipelinica fields probe` checks each formula gives
+# Microsoft's own column (docs/field-selection.md).
+derived:
+  - {name: ctr, label: "CTR, %", formula: "clicks / impressions * 100", api_name: Ctr}
+  - {name: average_cpc, label: Avg. CPC, formula: "spend / clicks", api_name: AverageCpc}
+  - {name: average_cpm, label: Avg. CPM, formula: "spend / impressions * 1000", api_name: AverageCpm}
+  - {name: conversion_rate, label: "Conv. rate, %", formula: "conversions / clicks * 100", api_name: ConversionRate}
+  - {name: cost_per_conversion, label: Cost / conv., formula: "spend / conversions", api_name: CostPerConversion}
+  - {name: return_on_ad_spend, label: ROAS, formula: "revenue / spend", api_name: ReturnOnAdSpend}
+  - {name: revenue_per_conversion, label: Revenue / conv., formula: "revenue / conversions", api_name: RevenuePerConversion}
+  - {name: cost_per_assist, label: Cost / assist, formula: "spend / assists", api_name: CostPerAssist}
+  - {name: revenue_per_assist, label: Revenue / assist, formula: "revenue / assists", api_name: RevenuePerAssist}
+  - {name: all_return_on_ad_spend, label: All conv. ROAS, formula: "all_revenue / spend", api_name: AllReturnOnAdSpend}
+# Columns Microsoft lists that we don't offer, and why. A ratio offered at only some levels can't be a
+# `derived:` entry (those count as offered at every level): its counts are exported, so divide them.
+excluded:
+  - {name: AveragePosition, why: "Microsoft retired it on 2021-03-31: reports give 0"}
+  - {name: LowQualityConversions, why: "Microsoft deprecated it on 2022-03-31 for LowQualityConversionsQualified, offered as Low-quality conv."}
+  - {name: NewCustomerConversionRate, why: "Microsoft deprecated it in August 2025: reports give it empty"}
+  - {name: NewCustomerCPA, why: "Microsoft deprecated it in August 2025: reports give it empty"}
+  - {name: NewCustomerReturnOnAdSpend, why: "Microsoft deprecated it in August 2025: reports give it empty"}
+  - {name: AllConversionRate, why: "Microsoft divides it by Conversions, not AllConversions (probe, 2026-11-20): divide the exported all-conversion counts"}
+  - {name: AllCostPerConversion, why: "Microsoft divides it by Conversions, not AllConversions (probe, 2026-11-20): divide the exported all-conversion counts"}
+  - {name: AllRevenuePerConversion, why: "Microsoft divides it by Conversions, not AllConversions (probe, 2026-11-20): divide the exported all-conversion counts"}
+  - {name: LowQualityClicksPercent, why: "a ratio offered at some levels only: divide its exported counts", levels: [campaign]}
+  - {name: LowQualityImpressionsPercent, why: "a ratio offered at some levels only: divide its exported counts", levels: [campaign]}
+  - {name: LowQualityConversionRate, why: "a ratio offered at some levels only: divide its exported counts", levels: [campaign]}
+  - {name: Ptr, why: "a ratio offered at some levels only: divide its exported counts", levels: [campaign, ad_group]}
+  - {name: ViewThroughRate, why: "a ratio offered at some levels only: divide its exported counts", levels: [campaign, ad_group, ad]}
+  - {name: AverageCPV, why: "a ratio offered at some levels only: divide its exported counts", levels: [campaign, ad_group, ad]}
+  - {name: VideoCompletionRate, why: "a ratio offered at some levels only: divide its exported counts", levels: [campaign, ad_group, ad]}
+  - {name: AverageWatchTimePerVideoView, why: "a ratio offered at some levels only: divide its exported counts", levels: [campaign, ad_group, ad]}
+  - {name: AverageWatchTimePerImpression, why: "a ratio offered at some levels only: divide its exported counts", levels: [campaign, ad_group, ad]}
+  - {name: CostPerSale, why: "a ratio offered at some levels only: divide its exported counts", levels: [campaign, ad_group]}
+  - {name: RevenuePerSale, why: "a ratio offered at some levels only: divide its exported counts", levels: [campaign, ad_group]}
+  - {name: CostPerInstall, why: "a ratio offered at some levels only: divide its exported counts", levels: [campaign, ad_group]}
+  - {name: RevenuePerInstall, why: "a ratio offered at some levels only: divide its exported counts", levels: [campaign, ad_group]}
+  - {name: PostClickDownloadRate, why: "a ratio offered at some levels only: divide its exported counts", levels: [campaign]}
+  - {name: CostPerDownload, why: "a ratio offered at some levels only: divide its exported counts", levels: [campaign]}
+  - {name: PostClickInstallRate, why: "a ratio offered at some levels only: divide its exported counts", levels: [campaign]}
+  - {name: CPI, why: "a ratio offered at some levels only: divide its exported counts", levels: [campaign]}
+  - {name: PostInstallPurchaseRate, why: "a ratio offered at some levels only: divide its exported counts", levels: [campaign]}
+  - {name: CPP, why: "a ratio offered at some levels only: divide its exported counts", levels: [campaign]}
+  - {name: PostInstallSubscriptionRate, why: "a ratio offered at some levels only: divide its exported counts", levels: [campaign]}
+  - {name: CPS, why: "a ratio offered at some levels only: divide its exported counts", levels: [campaign]}

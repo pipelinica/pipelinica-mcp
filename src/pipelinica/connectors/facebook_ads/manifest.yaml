@@ -1,0 +1,25 @@
+id: facebook_ads
+name: Facebook Ads  # display name (owner, 2026-11-15; docs/decision.md); the id stays legacy's key
+roles: [source]
+auth:
+  kind: oauth2
+  provider: meta
+  scopes: [ads_read, email]  # legacy's (pipeline_web/app/routes/facebook_login.py)
+  # AI clients' changes (docs/mcp.md, section 11): asked when the person chooses Editing.
+  edit_scopes: [ads_management]
+api_version: v27.0
+# Rows are reloaded by date; ad platforms restate recent conversions for about 30 days.
+incremental:
+  date_column: date
+  restatement_days: 30
+  # Insights keep about 37 months, and the monthly full reload asks from the start date: capped
+  # at 36 months, the plans' longest lookback (2026-11-20; legacy had no cap). Older stored days
+  # stay, as every reload merges by date.
+  max_history_days: 1095
+  periods: [week, month, year, range]
+# How `pipelinica fields watch` learns of API changes (docs/adding-a-connector.md): Meta's Python
+# SDK on GitHub, read by `api_watch()`.
+api_watch:
+  signal: public
+# Secret Manager: {"app_id": ..., "app_secret": ...} of the Facebook app customers connected to.
+app_config_secret: facebook-app

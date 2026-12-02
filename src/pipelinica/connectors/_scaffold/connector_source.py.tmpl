@@ -1,0 +1,23 @@
+
+
+class ${class_name}SourceConfig(ConnectorConfig):
+    """Source settings stored in the pipeline document, under the legacy step_data key names."""
+
+    # TODO: add the fields the wizard stores, for example: account_id: str
+
+
+class ${class_name}Source(Source[${class_name}SourceConfig]):
+    config_model = ${class_name}SourceConfig
+
+    def fetch(
+        self,
+        config: ${class_name}SourceConfig,
+        window: Window | None,
+        ctx: Ctx,
+    ) -> Iterator[pa.RecordBatch]:
+        # TODO: call the ${name} API with the kit helpers (retry, pagination, polling,
+        # windows) and yield record batches whose columns are catalog fields.
+        raise NotImplementedError
+
+
+source = ${class_name}Source()

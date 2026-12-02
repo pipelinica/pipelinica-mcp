@@ -1,0 +1,1195 @@
+# Output columns of the TikTok Ads source: one row per campaign per day (owner, 2026-11-12; legacy
+# kept only the first campaign of each day), split further by the breakdowns picked (an AUDIENCE
+# report when one only it lists is picked: the connector's AUDIENCE_ONLY). Types follow legacy data_schemas/data_types. Which breakdowns and metrics
+# combine is TikTok's to say: the wizard's check and `pipelinica fields probe` ask it.
+# `levels`: the report type, whose `api_name` is TikTok's `data_level` (checked 2026-11-19). A row
+# is one campaign, ad group or ad per day, keyed by that level's id: TikTok takes the level's id as
+# the one id dimension, and gives the parent ids (and the names) as attribute metrics.
+levels:
+  - {id: campaign, name: Campaigns, api_name: AUCTION_CAMPAIGN}  # legacy's only level
+  - {id: ad_group, name: Ad groups, api_name: AUCTION_ADGROUP}
+  - {id: ad, name: Ads, api_name: AUCTION_AD}
+fields:
+  - name: date
+    type: date
+    api_name: stat_time_day
+    description: Day the row belongs to, in the advertiser's time zone (stat_time_day)
+    always: true
+  # The ids are in every row of their levels, never picked: `levels` on an `always` field is where
+  # the connector adds it (campaign_id: at every level).
+  - {name: campaign_id, type: string, label: Campaign ID, always: true}
+  - {name: adgroup_id, type: string, label: Ad group ID, always: true, levels: [ad_group, ad]}
+  - {name: ad_id, type: string, label: Ad ID, always: true, levels: [ad]}
+  # Audience breakdowns: each splits every day's row of a campaign, ad group or ad.
+  - {name: age, type: string, label: Age, group: dimensions, description: "AGE_18_24, AGE_25_34, ...", popular: true}
+  - {name: gender, type: string, label: Gender, group: dimensions, popular: true}
+  - {name: country_code, type: string, label: Country, group: dimensions, description: "ISO country code", popular: true}
+  - {name: platform, type: string, label: Platform, group: dimensions, description: "ANDROID, IPHONE, IPAD, PC, ...", popular: true}
+  # Legacy stores TikTok's attribute metrics (the name, the currency) with the metrics.
+  - {name: campaign_name, type: string, label: Campaign name, group: metrics, popular: true}
+  - {name: adgroup_name, type: string, label: Ad group name, group: metrics, levels: [ad_group, ad], popular: true}
+  - {name: ad_name, type: string, label: Ad name, group: metrics, levels: [ad], popular: true}
+  - {name: currency, type: string, label: Currency, group: metrics, popular: true}
+  - {name: impressions, type: integer, label: Impressions, group: metrics, popular: true}
+  - {name: clicks, type: integer, label: Clicks (destination), group: metrics, popular: true}
+  - {name: conversion, type: integer, label: Conversions, group: metrics, popular: true}
+  - {name: spend, type: number, label: Cost, group: metrics, popular: true}
+  # Unique people: a day's reach can't be added to another's.
+  - {name: reach, type: integer, label: Reach, group: metrics, additive: false, description: "People who saw the ads in the row's day.", popular: true}
+  - {name: frequency, type: number, label: Frequency, group: metrics, additive: false, description: "Average times each person saw the ads in the row's day.", popular: true}
+  # Video and engagement (TikTok's names; added 2026-11-19). Plays and views are counts; the
+  # averages are per row, not additive.
+  - {name: video_play_actions, type: integer, label: Video plays, group: metrics, category: Video}
+  - {name: video_watched_2s, type: integer, label: "Video views (2 s)", group: metrics, category: Video}
+  - {name: video_watched_6s, type: integer, label: "Video views (6 s)", group: metrics, category: Video}
+  - {name: video_views_p25, type: integer, label: Video views at 25%, group: metrics, category: Video}
+  - {name: video_views_p50, type: integer, label: Video views at 50%, group: metrics, category: Video}
+  - {name: video_views_p75, type: integer, label: Video views at 75%, group: metrics, category: Video}
+  - {name: video_views_p100, type: integer, label: Video views at 100%, group: metrics, category: Video}
+  - {name: average_video_play, type: number, label: Average play time (s), group: metrics, additive: false, description: "Seconds a video was played on average per view, in the row's day.", category: Video}
+  - {name: average_video_play_per_user, type: number, label: Average play time per viewer (s), group: metrics, additive: false, description: "Seconds each person played the video on average, in the row's day.", category: Video}
+  - {name: likes, type: integer, label: Likes, group: metrics, category: Engagement}
+  - {name: comments, type: integer, label: Comments, group: metrics, category: Engagement}
+  - {name: shares, type: integer, label: Shares, group: metrics, category: Engagement}
+  - {name: follows, type: integer, label: Follows, group: metrics, category: Engagement}
+  - {name: profile_visits, type: integer, label: Profile visits, group: metrics, category: Engagement}
+  # Every other name TikTok's report API lists (owner, 2026-11-21: every field the API offers), from
+  # its docs of 2026-11-21. Not popular: they sit under "More dimensions and metrics", by category.
+  # A metric without a formula over exported metrics is TikTok's own value per row (`additive:
+  # false`). `levels` on an attribute metric: the data levels TikTok serves it at. Which of them a
+  # BASIC or an AUDIENCE report takes is TikTok's to say: `check()` asks.
+  # Performance: 3 fields
+  - {name: billed_cost, type: number, label: "Net cost", group: metrics, category: Performance}
+  - {name: gross_impressions, type: integer, label: "Gross Impressions (Includes Invalid Impressions)", group: metrics, category: Performance}
+  - {name: cost_per_1000_reached, type: number, label: "Cost per 1,000 people reached", group: metrics, additive: false, category: Performance, description: "TikTok's own value for each row. Do not add rows together."}
+  # Conversions: 42 fields
+  - {name: custom_event_type, type: string, label: "Custom event type", group: dimensions, category: Conversions}
+  - {name: event_source_id, type: string, label: "Event source ID", group: dimensions, category: Conversions}
+  - {name: real_time_conversion, type: integer, label: "Conversions by conversion time", group: metrics, category: Conversions}
+  - {name: result, type: integer, label: "Results", group: metrics, category: Conversions}
+  - {name: real_time_result, type: integer, label: "Real-time results", group: metrics, category: Conversions}
+  - {name: secondary_goal_result, type: integer, label: "Deep funnel result", group: metrics, category: Conversions}
+  - {name: total_onsite_add_to_wishlist_value, type: number, label: "Add to wishlist value (TikTok)", group: metrics, category: "TikTok onsite"}
+  - {name: total_onsite_add_billing_value, type: number, label: "Billing add value (TikTok)", group: metrics, category: "TikTok onsite"}
+  - {name: cost_per_onsite_form, type: number, label: "Cost per form submitted (TikTok)", group: metrics, additive: false, category: "TikTok onsite", description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: value_per_onsite_form, type: number, label: "Value per form submitted (TikTok)", group: metrics, additive: false, category: "TikTok onsite", description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: total_onsite_form_value, type: number, label: "Form submission value (TikTok)", group: metrics, category: "TikTok onsite"}
+  - {name: cost_per_offline_form_event, type: number, label: "Cost per form submitted (offline)", group: metrics, additive: false, category: "Offline events", description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: value_per_offline_form_event, type: number, label: "Value per form submitted (offline)", group: metrics, additive: false, category: "Offline events", description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: value_per_offline_initiate_checkout_event, type: number, label: "Value per checkout initiated (offline)", group: metrics, additive: false, category: "Offline events", description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: cost_per_offline_search_event, type: number, label: "Cost per search (offline)", group: metrics, additive: false, category: "Offline events", description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: value_per_offline_search_event, type: number, label: "Value per search (offline)", group: metrics, additive: false, category: "Offline events", description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: messaging_total_conversation_tiktok_direct_message, type: integer, label: "Conversations (TikTok direct message)", group: metrics, category: Conversions}
+  - {name: messaging_total_conversation_instant_messaging_app, type: integer, label: "Conversations (Instant messaging app)", group: metrics, category: Conversions}
+  - {name: value_per_onsite_shopping, type: number, label: "Average order value (Shop)", group: metrics, additive: false, category: "TikTok onsite", description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: total_onsite_shopping_value, type: number, label: "Gross revenue (Shop)", group: metrics, category: "TikTok onsite"}
+  - {name: shop_total_purchase_by_order_submission, type: integer, label: "Purchases (Shop) by order submission time", group: metrics, category: Conversions}
+  - {name: shop_gross_revenue_by_order_submission, type: number, label: "Gross revenue (Shop) by order submission time", group: metrics, category: Conversions}
+  - {name: shop_total_items_purchased, type: integer, label: "Items purchased (Shop)", group: metrics, category: Conversions}
+  - {name: value_per_onsite_initiate_checkout_count, type: number, label: "Value per checkout initiated (Shop)", group: metrics, additive: false, category: "TikTok onsite", description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: total_onsite_initiate_checkout_count_value, type: number, label: "Checkout initiation value (Shop)", group: metrics, category: "TikTok onsite"}
+  - {name: total_onsite_on_web_detail_value, type: number, label: "Product page view value (Shop)", group: metrics, category: "TikTok onsite"}
+  - {name: total_onsite_on_web_cart_value, type: number, label: "Add to cart value (Shop)", group: metrics, category: "TikTok onsite"}
+  - {name: vta_conversion, type: integer, label: "VTA conversions", group: metrics, category: Conversions}
+  - {name: cta_conversion, type: integer, label: "CTA conversions", group: metrics, category: Conversions}
+  - {name: engaged_view_through_conversions, type: integer, label: "EVTA conversions", group: metrics, category: Conversions}
+  - {name: vta_app_install, type: integer, label: "VTA app installs", group: metrics, category: Conversions}
+  - {name: cta_app_install, type: integer, label: "CTA app installs", group: metrics, category: Conversions}
+  - {name: evta_app_install, type: integer, label: "EVTA app installs", group: metrics, category: Conversions}
+  - {name: vta_registration, type: integer, label: "VTA registrations", group: metrics, category: Conversions}
+  - {name: cta_registration, type: integer, label: "CTA registrations", group: metrics, category: Conversions}
+  - {name: evta_registration, type: integer, label: "EVTA registrations", group: metrics, category: Conversions}
+  - {name: vta_purchase, type: integer, label: "VTA purchases (app)", group: metrics, category: Conversions}
+  - {name: cta_purchase, type: integer, label: "CTA purchases (app)", group: metrics, category: Conversions}
+  - {name: evta_purchase, type: integer, label: "EVTA purchases (app)", group: metrics, category: Conversions}
+  - {name: vta_complete_payment, type: integer, label: "VTA purchases (website)", group: metrics, category: Conversions}
+  - {name: evta_payments_completed, type: integer, label: "EVTA purchases (website)", group: metrics, category: Conversions}
+  - {name: vta_complete_payment_value, type: number, label: "VTA purchase value", group: metrics, category: Conversions}
+  # Engagement: 12 fields
+  - {name: post_id, type: string, label: "Post ID", group: dimensions, category: Engagement}
+  - {name: engagements, type: integer, label: "Clicks (all)", group: metrics, category: Engagement}
+  - {name: clicks_on_music_disc, type: integer, label: "Sound clicks", group: metrics, category: Engagement}
+  - {name: duet_clicks, type: integer, label: "Duet button clicks", group: metrics, category: Engagement}
+  - {name: stitch_clicks, type: integer, label: "Stitch button clicks", group: metrics, category: Engagement}
+  - {name: sound_usage_clicks, type: integer, label: "Use sound button clicks", group: metrics, category: Engagement}
+  - {name: anchor_clicks, type: integer, label: "Anchor clicks", group: metrics, category: Engagement}
+  - {name: anchor_click_rate, type: number, label: "Anchor click rate, %", group: metrics, additive: false, category: Engagement, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: clicks_on_hashtag_challenge, type: integer, label: "Hashtag clicks", group: metrics, category: Engagement}
+  - {name: tt_playlist_visit, type: integer, label: "Playlist page visit", group: metrics, category: Engagement}
+  - {name: new_consideration_size, type: integer, label: "New consideration size", group: metrics, category: Engagement}
+  - {name: single_image_impressions, type: integer, label: "Single image impression", group: metrics, category: Engagement, description: "Only with the image_id dimension."}
+  # Video: 7 fields
+  - {name: video_material_id, type: string, label: "Video material ID", group: dimensions, category: Video}
+  - {name: engaged_view, type: integer, label: "6-second focused views", group: metrics, category: Video}
+  - {name: paid_engaged_view, type: integer, label: "6-second focused views (paid views)", group: metrics, category: Video}
+  - {name: paid_engagement_engaged_view, type: integer, label: "6-second focused views (paid interactions)", group: metrics, category: Video}
+  - {name: engaged_view_15s, type: integer, label: "15-second focused views", group: metrics, category: Video}
+  - {name: paid_engaged_view_15s, type: integer, label: "15-second focused views (paid views)", group: metrics, category: Video}
+  - {name: paid_engagement_engaged_view_15s, type: integer, label: "15-second focused views (paid interactions)", group: metrics, category: Video}
+  # Page events: 47 fields
+  - {name: page_id, type: string, label: "Page ID", group: dimensions, category: Page events}
+  - {name: component_name, type: string, label: "Instant form component", group: dimensions, category: Page events}
+  - {name: complete_payment, type: integer, label: "Purchases (website)", group: metrics, category: Page events}
+  # TikTok's docs: "total value of website purchase actions"; no account had data to show it adds
+  # up, and its name says "rate" (probe.DOUBTFUL), so it is a per-row value until one does.
+  - {name: total_complete_payment_rate, type: number, label: "Purchase value (website)", group: metrics, additive: false, category: Page events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: total_landing_page_view, type: integer, label: "Landing page views (website)", group: metrics, category: Page events}
+  - {name: total_pageview, type: integer, label: "Page views (website)", group: metrics, category: Page events}
+  - {name: total_value_per_pageview, type: number, label: "Total page view value (website)", group: metrics, category: Page events}
+  - {name: button_click, type: integer, label: "Button clicks (website)", group: metrics, category: Page events}
+  - {name: total_button_click_value, type: number, label: "Button click value (website)", group: metrics, category: Page events}
+  - {name: online_consult, type: integer, label: "Contacts (website)", group: metrics, category: Page events}
+  - {name: total_online_consult_value, type: number, label: "Contact value (website)", group: metrics, category: Page events}
+  - {name: user_registration, type: integer, label: "Registrations (website)", group: metrics, category: Page events}
+  - {name: total_user_registration_value, type: number, label: "Registration value (website)", group: metrics, category: Page events}
+  - {name: page_content_view_events, type: integer, label: "Content views (website)", group: metrics, category: Page events}
+  - {name: total_page_view_content_events_value, type: number, label: "Content view value (website)", group: metrics, category: Page events}
+  - {name: web_event_add_to_cart, type: integer, label: "Adds to cart (website)", group: metrics, category: Page events}
+  - {name: total_web_event_add_to_cart_value, type: number, label: "Add to cart value (website)", group: metrics, category: Page events}
+  - {name: on_web_order, type: integer, label: "Orders placed (website)", group: metrics, category: Page events}
+  - {name: total_on_web_order_value, type: number, label: "Orders placed value (website)", group: metrics, category: Page events}
+  - {name: initiate_checkout, type: integer, label: "Checkouts initiated (website)", group: metrics, category: Page events}
+  - {name: value_per_initiate_checkout, type: number, label: "Value per checkout initiated (website)", group: metrics, additive: false, category: Page events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: total_initiate_checkout_value, type: number, label: "Checkout initiation value (website)", group: metrics, category: Page events}
+  - {name: add_billing, type: integer, label: "Payment info added (website)", group: metrics, category: Page events}
+  - {name: value_per_add_billing, type: number, label: "Value per payment info added (website)", group: metrics, additive: false, category: Page events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: total_add_billing_value, type: number, label: "Add payment info value (website)", group: metrics, category: Page events}
+  - {name: page_event_search, type: integer, label: "Searches (website)", group: metrics, category: Page events}
+  - {name: cost_per_page_event_search, type: number, label: "Cost per search (website)", group: metrics, additive: false, category: Page events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: value_per_page_event_search, type: number, label: "Value per search (website)", group: metrics, additive: false, category: Page events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: total_page_event_search_value, type: number, label: "Search value (website)", group: metrics, category: Page events}
+  - {name: form, type: integer, label: "Form submissions (website)", group: metrics, category: Page events}
+  - {name: cost_per_form, type: number, label: "Cost per form submitted (website)", group: metrics, additive: false, category: Page events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: value_per_form, type: number, label: "Value per form submitted (website)", group: metrics, additive: false, category: Page events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: total_form_value, type: number, label: "Form submission value (website)", group: metrics, category: Page events}
+  - {name: download_start, type: integer, label: "Downloads (website)", group: metrics, category: Page events}
+  - {name: total_download_start_value, type: number, label: "Download value (website)", group: metrics, category: Page events}
+  - {name: on_web_add_to_wishlist, type: integer, label: "Adds to wishlist (website)", group: metrics, category: Page events}
+  - {name: total_on_web_add_to_wishlist_value, type: number, label: "Add to wishlist value (website)", group: metrics, category: Page events}
+  - {name: on_web_subscribe, type: integer, label: "Subscriptions (website)", group: metrics, category: Page events}
+  - {name: total_on_web_subscribe_value, type: number, label: "Subscription value (website)", group: metrics, category: Page events}
+  - {name: website_total_find_location, type: integer, label: "Total find location", group: metrics, category: Page events}
+  - {name: website_total_find_location_value, type: number, label: "Total find location value", group: metrics, category: Page events}
+  - {name: website_total_schedule, type: integer, label: "Total schedule", group: metrics, category: Page events}
+  - {name: website_total_schedule_value, type: number, label: "Total schedule value", group: metrics, category: Page events}
+  - {name: website_total_customize_product, type: integer, label: "Total customize product", group: metrics, category: Page events}
+  - {name: website_total_customize_product_value, type: number, label: "Total customize product value", group: metrics, category: Page events}
+  - {name: custom_page_events, type: integer, label: "Custom events (website)", group: metrics, category: Page events}
+  - {name: custom_page_events_value, type: number, label: "Custom event value (website)", group: metrics, category: Page events}
+  # In-app events: 144 fields
+  - {name: registration, type: integer, label: "Unique registrations (app)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: cost_per_registration, type: number, label: "Unique cost per registration (app)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: registration_rate, type: number, label: "Unique registration rate (app)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: total_registration, type: integer, label: "Registrations (app)", group: metrics, category: In-app events}
+  - {name: purchase, type: integer, label: "Unique purchases (app)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: cost_per_purchase, type: number, label: "Unique cost per purchase (app)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: purchase_rate, type: number, label: "Unique purchase rate (app)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: total_purchase, type: integer, label: "Purchases (app)", group: metrics, category: In-app events}
+  - {name: total_purchase_value, type: number, label: "Purchase value (app)", group: metrics, category: In-app events}
+  - {name: total_purchase_roas_day0, type: number, label: "Day 0 purchase ROAS", group: metrics, category: In-app events, additive: false, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: total_purchase_roas_day2, type: number, label: "Day 2 purchase ROAS", group: metrics, category: In-app events, additive: false, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: total_purchase_roas_day6, type: number, label: "Day 6 purchase ROAS", group: metrics, category: In-app events, additive: false, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: total_purchase_value_day0, type: number, label: "Day 0 purchase value", group: metrics, category: In-app events}
+  - {name: total_purchase_value_day2, type: number, label: "Day 2 purchase value", group: metrics, category: In-app events}
+  - {name: total_purchase_value_day6, type: number, label: "Day 6 purchase value", group: metrics, category: In-app events}
+  - {name: app_event_add_to_cart, type: integer, label: "Unique adds to cart (app)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: cost_per_app_event_add_to_cart, type: number, label: "Unique cost per add to cart (app)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: app_event_add_to_cart_rate, type: number, label: "Unique add to cart rate (app)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: total_app_event_add_to_cart, type: integer, label: "Adds to cart (app)", group: metrics, category: In-app events}
+  - {name: total_app_event_add_to_cart_value, type: number, label: "Add to cart value (app)", group: metrics, category: In-app events}
+  - {name: checkout, type: integer, label: "Unique checkouts (app)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: cost_per_checkout, type: number, label: "Unique cost per checkout (app)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: checkout_rate, type: number, label: "Unique checkout rate (app)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: total_checkout, type: integer, label: "Checkouts (app)", group: metrics, category: In-app events}
+  - {name: total_checkout_value, type: number, label: "Checkout value (app)", group: metrics, category: In-app events}
+  - {name: view_content, type: integer, label: "Unique content views (app)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: cost_per_view_content, type: number, label: "Unique cost per content view (app)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: view_content_rate, type: number, label: "Unique content view rate (app)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: total_view_content, type: integer, label: "Content views (app)", group: metrics, category: In-app events}
+  - {name: total_view_content_value, type: number, label: "Content view value (app)", group: metrics, category: In-app events}
+  - {name: add_payment_info, type: integer, label: "Unique payment info adds (app)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: cost_per_add_payment_info, type: number, label: "Unique cost per payment info add (app)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: add_payment_info_rate, type: number, label: "Unique payment info add rate (app)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: total_add_payment_info, type: integer, label: "Payment info adds (app)", group: metrics, category: In-app events}
+  - {name: cost_total_add_payment_info, type: number, label: "Cost per payment info add (app)", group: metrics, category: In-app events, additive: false, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: add_to_wishlist, type: integer, label: "Unique adds to wishlist (app)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: cost_per_add_to_wishlist, type: number, label: "Unique cost per add to wishlist (app)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: add_to_wishlist_rate, type: number, label: "Unique add to wishlist rate (app)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: total_add_to_wishlist, type: integer, label: "Adds to wishlist (app)", group: metrics, category: In-app events}
+  - {name: total_add_to_wishlist_value, type: number, label: "Add to wishlist value (app)", group: metrics, category: In-app events}
+  - {name: launch_app, type: integer, label: "Unique app launches (app)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: cost_per_launch_app, type: number, label: "Unique cost per app launch (app)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: launch_app_rate, type: number, label: "Unique app launch rate (app)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: total_launch_app, type: integer, label: "App launches (app)", group: metrics, category: In-app events}
+  - {name: cost_per_total_launch_app, type: number, label: "Cost per app launch (app)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: complete_tutorial, type: integer, label: "Unique tutorials completed (app)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: cost_per_complete_tutorial, type: number, label: "Unique cost per complete tutorial (app)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: total_complete_tutorial, type: integer, label: "Tutorials completed (app)", group: metrics, category: In-app events}
+  - {name: cost_per_total_complete_tutorial, type: number, label: "Cost per complete tutorial (app)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: value_per_total_complete_tutorial, type: number, label: "Value per complete tutorial (app)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: total_complete_tutorial_value, type: number, label: "Tutorial completion value (app)", group: metrics, category: In-app events}
+  - {name: create_group, type: integer, label: "Unique groups created (app)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: cost_per_create_group, type: number, label: "Unique cost per group created (app)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: total_create_group, type: integer, label: "Groups created (app)", group: metrics, category: In-app events}
+  - {name: value_per_total_create_group, type: number, label: "Value per group created (app)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: total_create_group_value, type: number, label: "Group creation value (app)", group: metrics, category: In-app events}
+  - {name: join_group, type: integer, label: "Unique group joins (app)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: cost_per_join_group, type: number, label: "Unique cost per group join (app)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: total_join_group, type: integer, label: "Group joins (app)", group: metrics, category: In-app events}
+  - {name: value_per_total_join_group, type: number, label: "Value per group join (app)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: total_join_group_value, type: number, label: "Group joining value (app)", group: metrics, category: In-app events}
+  - {name: create_gamerole, type: integer, label: "Unique roles created (app)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: cost_per_create_gamerole, type: number, label: "Unique cost per role created (app)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: total_create_gamerole, type: integer, label: "Roles created (app)", group: metrics, category: In-app events}
+  - {name: value_per_total_create_gamerole, type: number, label: "Value per role created (app)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: total_create_gamerole_value, type: number, label: "Role creation value (app)", group: metrics, category: In-app events}
+  - {name: spend_credits, type: integer, label: "Unique credit spends (app)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: cost_per_spend_credits, type: number, label: "Unique cost per credit spend (app)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: spend_credits_rate, type: number, label: "Unique credit spend rate (app)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: total_spend_credits, type: integer, label: "Credit spends (app)", group: metrics, category: In-app events}
+  - {name: total_spend_credits_value, type: number, label: "Credit spend value (app)", group: metrics, category: In-app events}
+  - {name: achieve_level, type: integer, label: "Unique levels achieved (app)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: cost_per_achieve_level, type: number, label: "Unique cost per unique level achieved (app)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: total_achieve_level, type: integer, label: "Levels achieved (app)", group: metrics, category: In-app events}
+  - {name: value_per_total_achieve_level, type: number, label: "Value per level achieved (app)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: total_achieve_level_value, type: number, label: "Level achievement value (app)", group: metrics, category: In-app events}
+  - {name: unlock_achievement, type: integer, label: "Unique achievements unlocked (app)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: cost_per_unlock_achievement, type: number, label: "Unique cost per achievement unlocked (app)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: total_unlock_achievement, type: integer, label: "Achievements unlocked (app)", group: metrics, category: In-app events}
+  - {name: value_per_total_unlock_achievement, type: number, label: "Value per achievement unlocked (app)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: total_unlock_achievement_value, type: number, label: "Unlocked achievement value (app)", group: metrics, category: In-app events}
+  - {name: sales_lead, type: integer, label: "Unique leads generated (app)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: cost_per_sales_lead, type: number, label: "Unique cost per lead generated (app)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: total_sales_lead, type: integer, label: "Leads generated (app)", group: metrics, category: In-app events}
+  - {name: value_per_total_sales_lead, type: number, label: "Value per lead generated (app)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: total_sales_lead_value, type: number, label: "Lead generation value (app)", group: metrics, category: In-app events}
+  - {name: in_app_ad_click, type: integer, label: "Unique in-app ad clicks (app)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: cost_per_in_app_ad_click, type: number, label: "Unique cost per in-app ad click (app)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: total_in_app_ad_click, type: integer, label: "In-app ad clicks (app)", group: metrics, category: In-app events}
+  - {name: total_in_app_ad_click_value, type: number, label: "In-app ad click value (app)", group: metrics, category: In-app events}
+  - {name: in_app_ad_impr, type: integer, label: "Unique in-app ad impressions (app)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: cost_per_in_app_ad_impr, type: number, label: "Unique cost per in-app ad impression (app)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: total_in_app_ad_impr, type: integer, label: "In-app ad impressions (app)", group: metrics, category: In-app events}
+  - {name: total_in_app_ad_impr_value, type: number, label: "In-app ad impression value (app)", group: metrics, category: In-app events}
+  - {name: loan_apply, type: integer, label: "Unique loan applications (app)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: cost_per_loan_apply, type: number, label: "Unique cost per loan application (app)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: loan_apply_rate, type: number, label: "Unique loan application rate (app)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: total_loan_apply, type: integer, label: "Loan applications (app)", group: metrics, category: In-app events}
+  - {name: loan_credit, type: integer, label: "Unique loan approvals (app)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: cost_per_loan_credit, type: number, label: "Unique cost per loan approval (app)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: loan_credit_rate, type: number, label: "Unique loan approval rate (app)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: total_loan_credit, type: integer, label: "Loan approvals (app)", group: metrics, category: In-app events}
+  - {name: loan_disbursement, type: integer, label: "Unique loan disbursals (app)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: cost_per_loan_disbursement, type: number, label: "Unique cost per loan disbursal (app)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: loan_disbursement_rate, type: number, label: "Unique loan disbursal rate (app)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: total_loan_disbursement, type: integer, label: "Loan disbursals (app)", group: metrics, category: In-app events}
+  - {name: login, type: integer, label: "Unique logins (app)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: cost_per_login, type: number, label: "Unique cost per login (app)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: login_rate, type: number, label: "Unique login rate (app)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: total_login, type: integer, label: "Logins (app)", group: metrics, category: In-app events}
+  - {name: ratings, type: integer, label: "Unique ratings (app)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: cost_per_ratings, type: number, label: "Unique cost per rating (app)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: ratings_rate, type: number, label: "Unique rate rate (%)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: total_ratings, type: integer, label: "Ratings (app)", group: metrics, category: In-app events}
+  - {name: total_ratings_value, type: number, label: "Rating value (app)", group: metrics, category: In-app events}
+  - {name: search, type: integer, label: "Unique searches (app)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: cost_per_search, type: number, label: "Unique cost per search (app)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: search_rate, type: number, label: "Unique search rate (app)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: total_search, type: integer, label: "Searches (app)", group: metrics, category: In-app events}
+  - {name: cost_per_total_search, type: number, label: "Cost per search (app)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: start_trial, type: integer, label: "Unique trial started (app)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: cost_per_start_trial, type: number, label: "Unique cost per trial started (app)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: start_trial_rate, type: number, label: "Unique trial start rate (app)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: total_start_trial, type: integer, label: "Trials started (app)", group: metrics, category: In-app events}
+  - {name: subscribe, type: integer, label: "Unique subscriptions (app)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: cost_per_subscribe, type: number, label: "Unique cost per subscription (app)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: subscribe_rate, type: number, label: "Unique subscription rate (app)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: total_subscribe, type: integer, label: "Subscriptions (app)", group: metrics, category: In-app events}
+  - {name: total_subscribe_value, type: number, label: "Subscription value (app)", group: metrics, category: In-app events}
+  - {name: unique_custom_app_events, type: integer, label: "Unique custom events (app)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: cost_per_unique_custom_app_event, type: number, label: "Cost per unique custom event (app)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: custom_app_events, type: integer, label: "Custom events (app)", group: metrics, category: In-app events}
+  - {name: custom_app_events_value, type: number, label: "Custom event value (app)", group: metrics, category: In-app events}
+  - {name: unique_ad_impression_events, type: integer, label: "Unique ad impressions", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: customized_ad_impression_event_rate, type: number, label: "Unique ad impression rate (%)", group: metrics, additive: false, category: In-app events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: ads_impression_events, type: integer, label: "Ads impressions", group: metrics, category: In-app events}
+  - {name: cost_pre_ad_impression_event, type: number, label: "Cost per ads impression", group: metrics, category: In-app events, additive: false, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: total_ad_impression_events_value, type: number, label: "Ads impression value", group: metrics, category: In-app events}
+  - {name: ad_impression_ad_revenue_roas_day0, type: number, label: "Day 0 ad revenue ROAS", group: metrics, category: In-app events, additive: false, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: ad_impression_ad_revenue_roas_day2, type: number, label: "Day 2 ad revenue ROAS", group: metrics, category: In-app events, additive: false, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: ad_impression_ad_revenue_roas_day6, type: number, label: "Day 6 ad revenue ROAS", group: metrics, category: In-app events, additive: false, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: ad_impression_ad_revenue_day0, type: number, label: "Day 0 ad revenue", group: metrics, category: In-app events}
+  - {name: ad_impression_ad_revenue_day2, type: number, label: "Day 2 ad revenue", group: metrics, category: In-app events}
+  - {name: ad_impression_ad_revenue_day6, type: number, label: "Day 6 ad revenue", group: metrics, category: In-app events}
+  # App: 10 fields
+  - {name: real_time_app_install, type: integer, label: "App installs by conversion time", group: metrics, category: App}
+  - {name: real_time_app_install_cost, type: number, label: "Cost per app install by conversion time", group: metrics, category: App, additive: false, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: app_install, type: integer, label: "App install", group: metrics, category: App}
+  - {name: next_day_open, type: integer, label: "Unique Day 1 retentions", group: metrics, additive: false, category: App, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: cost_per_next_day_open, type: number, label: "Cost per unique Day 1 retention", group: metrics, additive: false, category: App, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: total_next_day_open, type: integer, label: "Day 1 retentions", group: metrics, category: App}
+  - {name: day7_retention, type: integer, label: "Unique Day 7 retentions", group: metrics, additive: false, category: App, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: cost_per_day7_retention, type: number, label: "Cost per unique Day 7 retention", group: metrics, additive: false, category: App, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: total_day7_retention, type: integer, label: "Day 7 retentions", group: metrics, category: App}
+  - {name: total_day7_retention_value, type: number, label: "Day 7 retention value", group: metrics, category: App}
+  # Interactive add-ons: 17 fields
+  - {name: interactive_add_on_impressions, type: integer, label: "Interactive Add-on impressions", group: metrics, category: Interactive add-ons}
+  - {name: interactive_add_on_destination_clicks, type: integer, label: "Interactive Add-on destination clicks", group: metrics, category: Interactive add-ons}
+  - {name: interactive_add_on_activity_clicks, type: integer, label: "Interactive Add-on activity clicks", group: metrics, category: Interactive add-ons}
+  - {name: interactive_add_on_option_a_clicks, type: integer, label: "Interactive Add-on option A clicks", group: metrics, category: Interactive add-ons}
+  - {name: interactive_add_on_option_b_clicks, type: integer, label: "Interactive Add-on option B clicks", group: metrics, category: Interactive add-ons}
+  - {name: countdown_sticker_recall_clicks, type: integer, label: "Countdown sticker recall clicks", group: metrics, category: Interactive add-ons}
+  - {name: ix_page_duration_avg, type: number, label: "Instant experience average view time", group: metrics, additive: false, category: Interactive add-ons, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: ix_page_viewrate_avg, type: number, label: "Instant experience average view percentage", group: metrics, additive: false, category: Interactive add-ons, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: ix_video_views, type: integer, label: "Instant experience video views", group: metrics, category: Interactive add-ons}
+  - {name: ix_video_views_p25, type: integer, label: "Instant experience video views at 25%", group: metrics, category: Interactive add-ons}
+  - {name: ix_video_views_p50, type: integer, label: "Instant experience video views at 50%", group: metrics, category: Interactive add-ons}
+  - {name: ix_video_views_p75, type: integer, label: "Instant experience video views at 75%", group: metrics, category: Interactive add-ons}
+  - {name: ix_video_views_p100, type: integer, label: "Instant experience video views at 100%", group: metrics, category: Interactive add-ons}
+  - {name: ix_average_video_play, type: number, label: "Average Instant experience video view time", group: metrics, additive: false, category: Interactive add-ons, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: ix_page_view_count, type: integer, label: "Page views (TikTok)", group: metrics, category: Interactive add-ons}
+  - {name: ix_button_click_count, type: integer, label: "Outbound clicks (TikTok)", group: metrics, category: Interactive add-ons}
+  - {name: ix_product_click_count, type: integer, label: "Product clicks (TikTok)", group: metrics, category: Interactive add-ons}
+  # Live: 5 fields
+  - {name: room_id, type: string, label: "LIVE room ID", group: dimensions, category: Live}
+  - {name: live_views, type: integer, label: "LIVE views", group: metrics, category: Live}
+  - {name: live_unique_views, type: integer, label: "LIVE unique views", group: metrics, additive: false, category: Live, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: live_effective_views, type: integer, label: "10-second LIVE views", group: metrics, category: Live}
+  - {name: live_product_clicks, type: integer, label: "LIVE Product Clicks", group: metrics, category: Live}
+  # iOS app installs (SKAN): 135 fields
+  - {name: skan_postback_sequence, type: string, label: "SKAN postback sequence", group: dimensions, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_result, type: integer, label: "Results (SKAN)", group: metrics, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_conversion, type: integer, label: "Conversions (SKAN)", group: metrics, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_click_time_conversion, type: integer, label: "Conversions (SKAN click time)", group: metrics, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_click_time_conversion_rate, type: number, label: "CVR (SKAN click time, clicks)", group: metrics, levels: [campaign, ad_group], additive: false, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only. TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_click_time_conversion_rate_v2, type: number, label: "CVR (SKAN click time, impressions)", group: metrics, levels: [campaign, ad_group], additive: false, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only. TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_app_install, type: integer, label: "App install (SKAN)", group: metrics, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_app_install_withheld, type: integer, label: "App Installs (SKAN Privacy Withheld)", group: metrics, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_registration, type: integer, label: "Unique registrations (SKAN)", group: metrics, additive: false, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only. TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_cost_per_registration, type: number, label: "Cost per unique registration (SKAN)", group: metrics, additive: false, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only. TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_registration_rate, type: number, label: "Unique registration rate (SKAN)", group: metrics, additive: false, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only. TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_total_registration, type: integer, label: "Registrations (SKAN)", group: metrics, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_purchase, type: integer, label: "Unique purchases (SKAN)", group: metrics, additive: false, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only. TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_cost_per_purchase, type: number, label: "Cost per unique purchase (SKAN)", group: metrics, additive: false, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only. TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_purchase_rate, type: number, label: "Unique purchase rate (%) (SKAN)", group: metrics, additive: false, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only. TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_total_purchase, type: integer, label: "Purchases (SKAN)", group: metrics, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_total_purchase_value, type: number, label: "Purchase value (SKAN)", group: metrics, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_add_to_cart, type: integer, label: "Unique adds to cart (SKAN)", group: metrics, additive: false, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only. TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_cost_per_add_to_cart, type: number, label: "Cost per unique add to cart (SKAN)", group: metrics, additive: false, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only. TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_add_to_cart_rate, type: number, label: "Unique add to cart rate (SKAN)", group: metrics, additive: false, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only. TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_total_add_to_cart, type: integer, label: "Adds to cart (SKAN)", group: metrics, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_total_add_to_cart_value, type: number, label: "Add to cart value (SKAN)", group: metrics, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_checkout, type: integer, label: "Unique checkouts (SKAN)", group: metrics, additive: false, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only. TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_cost_per_checkout, type: number, label: "Cost per unique checkout (SKAN)", group: metrics, additive: false, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only. TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_checkout_rate, type: number, label: "Unique checkout rate (SKAN)", group: metrics, additive: false, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only. TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_total_checkout, type: integer, label: "Checkouts (SKAN)", group: metrics, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_total_checkout_value, type: number, label: "Checkout value (SKAN)", group: metrics, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_view_content, type: integer, label: "Unique content views (SKAN)", group: metrics, additive: false, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only. TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_cost_per_view_content, type: number, label: "Cost per unique content view (SKAN)", group: metrics, additive: false, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only. TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_view_content_rate, type: number, label: "Unique content view rate (SKAN)", group: metrics, additive: false, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only. TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_total_view_content, type: integer, label: "Content views (SKAN)", group: metrics, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_total_view_content_value, type: number, label: "Content view value (SKAN)", group: metrics, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_add_payment_info, type: integer, label: "Unique payment info adds (SKAN)", group: metrics, additive: false, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only. TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_cost_per_add_payment_info, type: number, label: "Cost per unique payment info add (SKAN)", group: metrics, additive: false, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only. TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_add_payment_info_rate, type: number, label: "Unique payment info add rate (SKAN)", group: metrics, additive: false, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only. TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_total_add_payment_info, type: integer, label: "Payment info adds (SKAN)", group: metrics, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_cost_total_add_payment_info, type: number, label: "Cost per payment info add (SKAN)", group: metrics, category: "iOS app installs (SKAN)", additive: false, description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_add_to_wishlist, type: integer, label: "Unique adds to wishlist (SKAN)", group: metrics, additive: false, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only. TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_cost_per_add_to_wishlist, type: number, label: "Cost per unique add to wishlist (SKAN)", group: metrics, additive: false, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only. TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_add_to_wishlist_rate, type: number, label: "Unique add to wishlist rate (SKAN)", group: metrics, additive: false, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only. TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_total_add_to_wishlist, type: integer, label: "Adds to wishlist (SKAN)", group: metrics, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_total_add_to_wishlist_value, type: number, label: "Add to wishlist value (SKAN)", group: metrics, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_launch_app, type: integer, label: "Unique app launches (SKAN)", group: metrics, additive: false, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only. TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_cost_per_launch_app, type: number, label: "Cost per unique app launch (SKAN)", group: metrics, additive: false, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only. TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_launch_app_rate, type: number, label: "Unique app launch rate (SKAN)", group: metrics, additive: false, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only. TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_total_launch_app, type: integer, label: "App launches (SKAN)", group: metrics, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_cost_per_total_launch_app, type: number, label: "Cost per app launch (SKAN)", group: metrics, additive: false, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only. TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_complete_tutorial, type: integer, label: "Unique tutorials completed (SKAN)", group: metrics, additive: false, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only. TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_cost_per_complete_tutorial, type: number, label: "Cost per unique tutorial completed (SKAN)", group: metrics, additive: false, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only. TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_total_complete_tutorial, type: integer, label: "Tutorials completed (SKAN)", group: metrics, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_total_complete_tutorial_value, type: number, label: "Tutorial completion value (SKAN)", group: metrics, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_create_group, type: integer, label: "Unique groups created (SKAN)", group: metrics, additive: false, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only. TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_cost_per_create_group, type: number, label: "Cost per unique group created (SKAN)", group: metrics, additive: false, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only. TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_total_create_group, type: integer, label: "Groups created (SKAN)", group: metrics, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_total_create_group_value, type: number, label: "Group creation value (SKAN)", group: metrics, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_join_group, type: integer, label: "Unique group joins (SKAN)", group: metrics, additive: false, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only. TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_cost_per_join_group, type: number, label: "Cost per unique group join (SKAN)", group: metrics, additive: false, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only. TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_total_join_group, type: integer, label: "Group joins (SKAN)", group: metrics, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_total_join_group_value, type: number, label: "Group joining value (SKAN)", group: metrics, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_create_gamerole, type: integer, label: "Unique roles created (SKAN)", group: metrics, additive: false, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only. TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_cost_per_create_gamerole, type: number, label: "Cost per unique role created (SKAN)", group: metrics, additive: false, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only. TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_total_create_gamerole, type: integer, label: "Roles created (SKAN)", group: metrics, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_total_create_gamerole_value, type: number, label: "Role creation value (SKAN)", group: metrics, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_spend_credits, type: integer, label: "Unique credit spends (SKAN)", group: metrics, additive: false, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only. TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_cost_per_spend_credits, type: number, label: "Cost per unique credit spend (SKAN)", group: metrics, additive: false, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only. TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_spend_credits_rate, type: number, label: "Unique credit spend rate (SKAN)", group: metrics, additive: false, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only. TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_total_spend_credits, type: integer, label: "Credit spends (SKAN)", group: metrics, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_total_spend_credits_value, type: number, label: "Credit spend value (SKAN)", group: metrics, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_achieve_level, type: integer, label: "Unique levels achieved (SKAN)", group: metrics, additive: false, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only. TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_cost_per_achieve_level, type: number, label: "Cost per unique level achieved (SKAN)", group: metrics, additive: false, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only. TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_total_achieve_level, type: integer, label: "Levels achieved (SKAN)", group: metrics, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_total_achieve_level_value, type: number, label: "Level achievement value (SKAN)", group: metrics, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_unlock_achievement, type: integer, label: "Unique achievements unlocked (SKAN)", group: metrics, additive: false, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only. TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_cost_per_unlock_achievement, type: number, label: "Cost per unique achievement unlocked (SKAN)", group: metrics, additive: false, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only. TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_unlock_achievement_rate, type: number, label: "Unique achievement unlocked rate (SKAN)", group: metrics, additive: false, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only. TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_total_unlock_achievement, type: integer, label: "Achievements unlocked (SKAN)", group: metrics, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_total_unlock_achievement_value, type: number, label: "Unlocked achievement value (SKAN)", group: metrics, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_sales_lead, type: integer, label: "Unique leads generated (SKAN)", group: metrics, additive: false, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only. TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_cost_per_sales_lead, type: number, label: "Cost per unique lead generated (SKAN)", group: metrics, additive: false, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only. TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_total_sales_lead, type: integer, label: "Leads generated (SKAN)", group: metrics, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_total_sales_lead_value, type: number, label: "Lead generation value (SKAN)", group: metrics, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_in_app_ad_click, type: integer, label: "Unique in-app ad clicks (SKAN)", group: metrics, additive: false, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only. TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_cost_per_in_app_ad_click, type: number, label: "Cost per unique in-app ad click (SKAN)", group: metrics, additive: false, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only. TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_in_app_ad_click_rate, type: number, label: "Unique in-app ad click rate (SKAN)", group: metrics, additive: false, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only. TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_total_in_app_ad_click, type: integer, label: "In-app ad clicks (SKAN)", group: metrics, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_total_in_app_ad_click_value, type: number, label: "In-app ad click value (SKAN)", group: metrics, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_in_app_ad_impr, type: integer, label: "Unique in-app ad impressions (SKAN)", group: metrics, additive: false, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only. TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_cost_per_in_app_ad_impr, type: number, label: "Cost per unique in-app ad impression (SKAN)", group: metrics, additive: false, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only. TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_in_app_ad_impr_rate, type: number, label: "Unique in-app ad impression rate (SKAN)", group: metrics, additive: false, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only. TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_total_in_app_ad_impr, type: integer, label: "In-app ad impressions (SKAN)", group: metrics, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_total_in_app_ad_impr_value, type: number, label: "In-app ad impression value (SKAN)", group: metrics, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_loan_apply, type: integer, label: "Unique loan applications (SKAN)", group: metrics, additive: false, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only. TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_cost_per_loan_apply, type: number, label: "Cost per unique loan application (SKAN)", group: metrics, additive: false, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only. TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_loan_apply_rate, type: number, label: "Unique loan application rate (SKAN)", group: metrics, additive: false, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only. TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_total_loan_apply, type: integer, label: "Loan applications (SKAN)", group: metrics, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_loan_credit, type: integer, label: "Unique loan approvals (SKAN)", group: metrics, additive: false, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only. TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_cost_per_loan_credit, type: number, label: "Cost per unique loan approval (SKAN)", group: metrics, additive: false, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only. TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_loan_credit_rate, type: number, label: "Unique loan approval rate (SKAN)", group: metrics, additive: false, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only. TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_total_loan_credit, type: integer, label: "Loan approvals (SKAN)", group: metrics, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_loan_disbursement, type: integer, label: "Unique loan disbursals (SKAN)", group: metrics, additive: false, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only. TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_cost_per_loan_disbursement, type: number, label: "Cost per unique loan disbursal (SKAN)", group: metrics, additive: false, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only. TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_loan_disbursement_rate, type: number, label: "Unique loan disbursal rate (SKAN)", group: metrics, additive: false, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only. TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_total_loan_disbursement, type: integer, label: "Loan disbursals (SKAN)", group: metrics, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_login, type: integer, label: "Unique logins (SKAN)", group: metrics, additive: false, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only. TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_cost_per_login, type: number, label: "Cost per unique login (SKAN)", group: metrics, additive: false, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only. TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_login_rate, type: number, label: "Unique login rate (SKAN)", group: metrics, additive: false, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only. TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_total_login, type: integer, label: "Logins (SKAN)", group: metrics, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_ratings, type: integer, label: "Unique ratings (SKAN)", group: metrics, additive: false, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only. TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_cost_per_ratings, type: number, label: "Cost per unique rating (SKAN)", group: metrics, additive: false, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only. TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_ratings_rate, type: number, label: "Unique rate rate (SKAN)", group: metrics, additive: false, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only. TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_total_ratings, type: integer, label: "Ratings (SKAN)", group: metrics, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_total_ratings_value, type: number, label: "Rating value (SKAN)", group: metrics, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_search, type: integer, label: "Unique searches (SKAN)", group: metrics, additive: false, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only. TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_cost_per_search, type: number, label: "Cost per unique search (SKAN)", group: metrics, additive: false, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only. TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_search_rate, type: number, label: "Unique search rate (SKAN)", group: metrics, additive: false, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only. TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_total_search, type: integer, label: "Searches (SKAN)", group: metrics, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_cost_per_total_search, type: number, label: "Cost per search (SKAN)", group: metrics, additive: false, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only. TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_start_trial, type: integer, label: "Unique trial started (SKAN)", group: metrics, additive: false, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only. TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_cost_per_start_trial, type: number, label: "Cost per unique trial started (SKAN)", group: metrics, additive: false, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only. TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_start_trial_rate, type: number, label: "Unique trial start rate (SKAN)", group: metrics, additive: false, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only. TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_total_start_trial, type: integer, label: "Trials started (SKAN)", group: metrics, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_subscribe, type: integer, label: "Unique subscriptions (SKAN)", group: metrics, additive: false, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only. TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_cost_per_subscribe, type: number, label: "Cost per unique subscription (SKAN)", group: metrics, additive: false, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only. TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_subscribe_rate, type: number, label: "Unique subscription rate (SKAN)", group: metrics, additive: false, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only. TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_total_subscribe, type: integer, label: "Subscriptions (SKAN)", group: metrics, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_total_subscribe_value, type: number, label: "Subscription value (SKAN)", group: metrics, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_vta_conversion, type: integer, label: "VTA conversions (SKAN)", group: metrics, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_vta_app_install, type: integer, label: "VTA app installs (SKAN)", group: metrics, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_vta_registration, type: integer, label: "VTA registrations (SKAN)", group: metrics, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_vta_purchase, type: integer, label: "VTA purchases (SKAN)", group: metrics, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_cta_conversion, type: integer, label: "CTA conversions (SKAN)", group: metrics, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_cta_app_install, type: integer, label: "CTA app installs (SKAN)", group: metrics, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_cta_registration, type: integer, label: "CTA registrations (SKAN)", group: metrics, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_cta_purchase, type: integer, label: "CTA purchases (SKAN)", group: metrics, category: "iOS app installs (SKAN)", description: "SKAN Dedicated Campaigns only."}
+  # TikTok onsite: 108 fields
+  - {name: onsite_total_purchase, type: integer, label: "Purchases (TikTok) (onsite)", group: metrics, category: TikTok onsite}
+  - {name: onsite_total_purchase_value, type: number, label: "Purchase value (TikTok) (onsite)", group: metrics, category: TikTok onsite}
+  - {name: onsite_unique_purchase, type: integer, label: "Unique purchase", group: metrics, additive: false, category: TikTok onsite, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: onsite_cost_per_unique_purchase, type: number, label: "Cost per unique purchase", group: metrics, additive: false, category: TikTok onsite, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: onsite_total_purchase_value_calendar_day0, type: number, label: "Calendar day 0 purchase value", group: metrics, category: TikTok onsite}
+  - {name: onsite_total_purchase_value_calendar_day6, type: number, label: "Calendar day 6 purchase value", group: metrics, category: TikTok onsite}
+  - {name: onsite_total_purchase_value_calendar_day13, type: number, label: "Calendar day 13 purchase value", group: metrics, category: TikTok onsite}
+  - {name: onsite_total_purchase_roas_calendar_day0, type: number, label: "Calendar Day 0 purchase ROAS", group: metrics, category: TikTok onsite, additive: false, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: onsite_total_purchase_roas_calendar_day6, type: number, label: "Calendar day 6 purchase ROAS", group: metrics, category: TikTok onsite, additive: false, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: onsite_total_purchase_roas_calendar_day13, type: number, label: "Calendar day 13 purchase ROAS", group: metrics, category: TikTok onsite, additive: false, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: onsite_total_purchase_value_day0, type: number, label: "Day 0 purchase value (onsite)", group: metrics, category: TikTok onsite}
+  - {name: onsite_total_purchase_value_day1, type: number, label: "Day 1 purchase value", group: metrics, category: TikTok onsite}
+  - {name: onsite_total_purchase_value_day2, type: number, label: "Day 2 purchase value (onsite)", group: metrics, category: TikTok onsite}
+  - {name: onsite_total_purchase_value_day3, type: number, label: "Day 3 purchase value", group: metrics, category: TikTok onsite}
+  - {name: onsite_total_purchase_value_day4, type: number, label: "Day 4 purchase value", group: metrics, category: TikTok onsite}
+  - {name: onsite_total_purchase_value_day5, type: number, label: "Day 5 purchase value", group: metrics, category: TikTok onsite}
+  - {name: onsite_total_purchase_value_day6, type: number, label: "Day 6 purchase value (onsite)", group: metrics, category: TikTok onsite}
+  - {name: onsite_total_purchase_value_day13, type: number, label: "Day 13 purchase value", group: metrics, category: TikTok onsite}
+  - {name: onsite_total_purchase_value_day20, type: number, label: "Day 20 purchase value", group: metrics, category: TikTok onsite}
+  - {name: onsite_total_purchase_value_day27, type: number, label: "Day 27 purchase value", group: metrics, category: TikTok onsite}
+  - {name: onsite_total_purchase_value_day29, type: number, label: "Day 29 purchase value", group: metrics, category: TikTok onsite}
+  - {name: onsite_total_purchase_roas_day0, type: number, label: "Day 0 purchase ROAS (onsite)", group: metrics, category: TikTok onsite, additive: false, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: onsite_total_purchase_roas_day1, type: number, label: "Day 1 purchase ROAS", group: metrics, category: TikTok onsite, additive: false, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: onsite_total_purchase_roas_day2, type: number, label: "Day 2 purchase ROAS (onsite)", group: metrics, category: TikTok onsite, additive: false, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: onsite_total_purchase_roas_day3, type: number, label: "Day 3 purchase ROAS", group: metrics, category: TikTok onsite, additive: false, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: onsite_total_purchase_roas_day4, type: number, label: "Day 4 purchase ROAS", group: metrics, category: TikTok onsite, additive: false, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: onsite_total_purchase_roas_day5, type: number, label: "Day 5 purchase ROAS", group: metrics, category: TikTok onsite, additive: false, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: onsite_total_purchase_roas_day6, type: number, label: "Day 6 purchase ROAS (onsite)", group: metrics, category: TikTok onsite, additive: false, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: onsite_total_purchase_roas_day13, type: number, label: "Day 13 purchase ROAS", group: metrics, category: TikTok onsite, additive: false, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: onsite_total_purchase_roas_day20, type: number, label: "Day 20 purchase ROAS", group: metrics, category: TikTok onsite, additive: false, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: onsite_total_purchase_roas_day27, type: number, label: "Day 27 purchase ROAS", group: metrics, category: TikTok onsite, additive: false, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: onsite_total_purchase_roas_day29, type: number, label: "Day 29 purchase ROAS", group: metrics, category: TikTok onsite, additive: false, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: onsite_total_checkout_initiation, type: integer, label: "Checkouts initiated (TikTok)", group: metrics, category: TikTok onsite}
+  - {name: onsite_cost_per_checkout_initiation, type: number, label: "Cost per checkout initiation (TikTok)", group: metrics, additive: false, category: TikTok onsite, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: onsite_value_per_checkout_initiation, type: number, label: "Value per checkout initiation (TikTok)", group: metrics, additive: false, category: TikTok onsite, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: onsite_total_checkout_initiation_value, type: number, label: "Checkout initiation value (TikTok)", group: metrics, category: TikTok onsite}
+  - {name: onsite_unique_checkout_initiation, type: integer, label: "Unique checkout", group: metrics, additive: false, category: TikTok onsite, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: onsite_cost_per_unique_checkout_initiation, type: number, label: "Cost per unique checkout", group: metrics, additive: false, category: TikTok onsite, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: onsite_total_add_to_cart, type: integer, label: "Add to cart (TikTok)", group: metrics, category: TikTok onsite}
+  - {name: onsite_total_add_to_cart_value, type: number, label: "Add to cart value (TikTok)", group: metrics, category: TikTok onsite}
+  - {name: onsite_unique_add_to_cart, type: integer, label: "Unique add to cart events", group: metrics, additive: false, category: TikTok onsite, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: onsite_cost_per_unique_add_to_cart, type: number, label: "Cost per unique add to cart action", group: metrics, additive: false, category: TikTok onsite, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: onsite_total_product_details_page_view, type: integer, label: "Product details page view (TikTok)", group: metrics, category: TikTok onsite}
+  - {name: onsite_total_product_details_page_view_value, type: number, label: "Product details page view value (TikTok)", group: metrics, category: TikTok onsite}
+  - {name: onsite_unique_first_launch_conversion_time, type: integer, label: "Active by conversion time", group: metrics, additive: false, category: TikTok onsite, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: onsite_cost_per_unique_first_launch_conversion_time, type: number, label: "Cost per active by conversion time", group: metrics, additive: false, category: TikTok onsite, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: onsite_unique_first_launch, type: integer, label: "Active by impression time", group: metrics, additive: false, category: TikTok onsite, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: onsite_cost_per_unique_first_launch, type: number, label: "Cost per active by impression time", group: metrics, additive: false, category: TikTok onsite, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: onsite_unique_non_first_launch, type: integer, label: "Unique launch", group: metrics, additive: false, category: TikTok onsite, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: onsite_cost_per_unique_non_first_launch, type: number, label: "Cost per unique launch", group: metrics, additive: false, category: TikTok onsite, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: onsite_total_non_first_launch, type: integer, label: "Total launch", group: metrics, category: TikTok onsite}
+  - {name: onsite_unique_registration, type: integer, label: "Unique registration", group: metrics, additive: false, category: TikTok onsite, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: onsite_cost_per_unique_registration, type: number, label: "Cost per unique registration", group: metrics, additive: false, category: TikTok onsite, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: onsite_total_registration, type: integer, label: "Total registration", group: metrics, category: TikTok onsite}
+  - {name: onsite_unique_ad_impression, type: integer, label: "Unique ad impression event", group: metrics, additive: false, category: TikTok onsite, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: onsite_cost_per_unique_ad_impression, type: number, label: "Cost per unique ad impression event", group: metrics, additive: false, category: TikTok onsite, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: onsite_total_ad_impression, type: integer, label: "Total ad impression events", group: metrics, category: TikTok onsite}
+  - {name: onsite_total_ad_impression_value, type: number, label: "Total ad impression value", group: metrics, category: TikTok onsite}
+  - {name: onsite_value_per_ad_impression, type: number, label: "Value per ad impression event", group: metrics, additive: false, category: TikTok onsite, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: onsite_ad_impression_ad_revenue_calendar_day0, type: number, label: "Calendar day 0 ad revenue", group: metrics, category: TikTok onsite}
+  - {name: onsite_ad_impression_ad_revenue_calendar_day6, type: number, label: "Calendar day 6 ad revenue", group: metrics, category: TikTok onsite}
+  - {name: onsite_ad_impression_ad_revenue_calendar_day13, type: number, label: "Calendar day 13 ad revenue", group: metrics, category: TikTok onsite}
+  - {name: onsite_ad_impression_ad_revenue_roas_calendar_day0, type: number, label: "Calendar Day 0 ad revenue ROAS", group: metrics, category: TikTok onsite, additive: false, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: onsite_ad_impression_ad_revenue_roas_calendar_day6, type: number, label: "Calendar Day 6 ad revenue ROAS", group: metrics, category: TikTok onsite, additive: false, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: onsite_ad_impression_ad_revenue_roas_calendar_day13, type: number, label: "Calendar Day 13 ad revenue ROAS", group: metrics, category: TikTok onsite, additive: false, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: onsite_ad_impression_ad_revenue_day0, type: number, label: "Day 0 ad revenue (onsite)", group: metrics, category: TikTok onsite}
+  - {name: onsite_ad_impression_ad_revenue_day1, type: number, label: "Day 1 ad revenue", group: metrics, category: TikTok onsite}
+  - {name: onsite_ad_impression_ad_revenue_day2, type: number, label: "Day 2 ad revenue (onsite)", group: metrics, category: TikTok onsite}
+  - {name: onsite_ad_impression_ad_revenue_day3, type: number, label: "Day 3 ad revenue", group: metrics, category: TikTok onsite}
+  - {name: onsite_ad_impression_ad_revenue_day4, type: number, label: "Day 4 ad revenue", group: metrics, category: TikTok onsite}
+  - {name: onsite_ad_impression_ad_revenue_day5, type: number, label: "Day 5 ad revenue", group: metrics, category: TikTok onsite}
+  - {name: onsite_ad_impression_ad_revenue_day6, type: number, label: "Day 6 ad revenue (onsite)", group: metrics, category: TikTok onsite}
+  - {name: onsite_ad_impression_ad_revenue_day13, type: number, label: "Day 13 ad revenue", group: metrics, category: TikTok onsite}
+  - {name: onsite_ad_impression_ad_revenue_roas_day0, type: number, label: "Day 0 ad revenue ROAS (onsite)", group: metrics, category: TikTok onsite, additive: false, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: onsite_ad_impression_ad_revenue_roas_day1, type: number, label: "Day 1 ad revenue ROAS", group: metrics, category: TikTok onsite, additive: false, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: onsite_ad_impression_ad_revenue_roas_day2, type: number, label: "Day 2 ad revenue ROAS (onsite)", group: metrics, category: TikTok onsite, additive: false, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: onsite_ad_impression_ad_revenue_roas_day3, type: number, label: "Day 3 ad revenue ROAS", group: metrics, category: TikTok onsite, additive: false, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: onsite_ad_impression_ad_revenue_roas_day4, type: number, label: "Day 4 ad revenue ROAS", group: metrics, category: TikTok onsite, additive: false, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: onsite_ad_impression_ad_revenue_roas_day5, type: number, label: "Day 5 ad revenue ROAS", group: metrics, category: TikTok onsite, additive: false, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: onsite_ad_impression_ad_revenue_roas_day6, type: number, label: "Day 6 ad revenue ROAS (onsite)", group: metrics, category: TikTok onsite, additive: false, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: onsite_ad_impression_ad_revenue_roas_day13, type: number, label: "Day 13 ad revenue ROAS", group: metrics, category: TikTok onsite, additive: false, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: onsite_add_to_wishlist, type: integer, label: "Adds to wishlist (TikTok)", group: metrics, category: TikTok onsite}
+  - {name: onsite_add_billing, type: integer, label: "Billing adds (TikTok)", group: metrics, category: TikTok onsite}
+  - {name: onsite_form, type: integer, label: "Form submissions (TikTok)", group: metrics, category: TikTok onsite}
+  - {name: onsite_total_filtered_out_form_submission, type: integer, label: "Filtered out form submissions (TikTok)", group: metrics, category: TikTok onsite}
+  - {name: onsite_download_start, type: integer, label: "App store clicks (TikTok)", group: metrics, category: TikTok onsite}
+  - {name: onsite_destination_visits, type: integer, label: "Destination visits (TikTok)", group: metrics, category: TikTok onsite}
+  - {name: onsite_unique_subscribe, type: integer, label: "Unique subscriptions (TikTok)", group: metrics, additive: false, category: TikTok onsite, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: onsite_cost_per_unique_subscribe, type: number, label: "Cost per unique subscription (TikTok)", group: metrics, additive: false, category: TikTok onsite, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: onsite_total_subscribe, type: integer, label: "Subscriptions (TikTok)", group: metrics, category: TikTok onsite}
+  - {name: onsite_total_subscribe_value, type: number, label: "Subscription value (TikTok)", group: metrics, category: TikTok onsite}
+  - {name: onsite_subscribe_value_day0, type: number, label: "Day 0 subscription value", group: metrics, category: TikTok onsite}
+  - {name: onsite_subscribe_value_day1, type: number, label: "Day 1 subscription value", group: metrics, category: TikTok onsite}
+  - {name: onsite_subscribe_value_day2, type: number, label: "Day 2 subscription value", group: metrics, category: TikTok onsite}
+  - {name: onsite_subscribe_value_day3, type: number, label: "Day 3 subscription value", group: metrics, category: TikTok onsite}
+  - {name: onsite_subscribe_value_day4, type: number, label: "Day 4 subscription value", group: metrics, category: TikTok onsite}
+  - {name: onsite_subscribe_value_day5, type: number, label: "Day 5 subscription value", group: metrics, category: TikTok onsite}
+  - {name: onsite_subscribe_value_day6, type: number, label: "Day 6 subscription value", group: metrics, category: TikTok onsite}
+  - {name: onsite_subscribe_value_day13, type: number, label: "Day 13 subscription value", group: metrics, category: TikTok onsite}
+  - {name: onsite_subscribe_value_day20, type: number, label: "Day 20 subscription value", group: metrics, category: TikTok onsite}
+  - {name: onsite_subscribe_value_day27, type: number, label: "Day 27 subscription value", group: metrics, category: TikTok onsite}
+  - {name: onsite_subscribe_value_day29, type: number, label: "Day 29 subscription value", group: metrics, category: TikTok onsite}
+  - {name: onsite_ad_impression_ad_revenue_roas, type: number, label: "Ad revenue ROAS (TikTok)", group: metrics, additive: false, category: TikTok onsite, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: onsite_shopping_roas, type: number, label: "ROAS (Shop)", group: metrics, additive: false, category: TikTok onsite, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: onsite_shopping, type: integer, label: "Purchases (Shop)", group: metrics, category: TikTok onsite}
+  - {name: onsite_initiate_checkout_count, type: integer, label: "Checkouts initiated (Shop)", group: metrics, category: TikTok onsite}
+  - {name: onsite_on_web_detail, type: integer, label: "Product page views (Shop)", group: metrics, category: TikTok onsite}
+  - {name: onsite_on_web_cart, type: integer, label: "Add to cart (Shop)", group: metrics, category: TikTok onsite}
+  # Offline events: 39 fields
+  - {name: offline_total_crm_events, type: integer, label: "CRM events", group: metrics, category: Offline events}
+  - {name: offline_crm_event_value, type: number, label: "CRM event value", group: metrics, category: Offline events}
+  - {name: offline_shopping_events, type: integer, label: "Purchases (offline)", group: metrics, category: Offline events}
+  - {name: offline_shopping_events_value, type: number, label: "Purchase value (offline)", group: metrics, category: Offline events}
+  - {name: offline_contact_events, type: integer, label: "Contacts (offline)", group: metrics, category: Offline events}
+  - {name: offline_contact_events_value, type: number, label: "Contact value (offline)", group: metrics, category: Offline events}
+  - {name: offline_subscribe_events, type: integer, label: "Subscriptions (offline)", group: metrics, category: Offline events}
+  - {name: offline_subscribe_events_value, type: number, label: "Subscription value (offline)", group: metrics, category: Offline events}
+  - {name: offline_form_events, type: integer, label: "Form submissions (offline)", group: metrics, category: Offline events}
+  - {name: offline_form_events_value, type: number, label: "Form submission value (offline)", group: metrics, category: Offline events}
+  - {name: offline_add_payment_info_events, type: integer, label: "Payment info adds (offline)", group: metrics, category: Offline events}
+  - {name: offline_add_payment_info_events_value, type: number, label: "Payment info add value (offline)", group: metrics, category: Offline events}
+  - {name: offline_add_to_cart_events, type: integer, label: "Adds to cart (offline)", group: metrics, category: Offline events}
+  - {name: offline_add_to_cart_events_value, type: number, label: "Add to cart value (offline)", group: metrics, category: Offline events}
+  - {name: offline_add_to_wishlist_events, type: integer, label: "Adds to wishlist (offline)", group: metrics, category: Offline events}
+  - {name: offline_add_to_wishlist_events_value, type: number, label: "Add to wishlist value (offline)", group: metrics, category: Offline events}
+  - {name: offline_click_button_events, type: integer, label: "Button clicks (offline)", group: metrics, category: Offline events}
+  - {name: offline_click_button_events_value, type: number, label: "Button click value (offline)", group: metrics, category: Offline events}
+  - {name: offline_complete_registration_events, type: integer, label: "Registrations (offline)", group: metrics, category: Offline events}
+  - {name: offline_complete_registration_events_value, type: number, label: "Registration value (offline)", group: metrics, category: Offline events}
+  - {name: offline_download_events, type: integer, label: "Downloads (offline)", group: metrics, category: Offline events}
+  - {name: offline_download_events_value, type: number, label: "Download value (offline)", group: metrics, category: Offline events}
+  - {name: offline_initiate_checkout_events, type: integer, label: "Checkouts initiated (offline)", group: metrics, category: Offline events}
+  - {name: offline_initiate_checkout_events_value, type: number, label: "Checkout initiation value (offline)", group: metrics, category: Offline events}
+  - {name: offline_place_order_events, type: integer, label: "Orders placed (offline)", group: metrics, category: Offline events}
+  - {name: offline_place_order_events_value, type: number, label: "Orders placed value (offline)", group: metrics, category: Offline events}
+  - {name: offline_search_events, type: integer, label: "Searches (offline)", group: metrics, category: Offline events}
+  - {name: offline_search_events_value, type: number, label: "Search value (offline)", group: metrics, category: Offline events}
+  - {name: offline_view_content_events, type: integer, label: "Content views (offline)", group: metrics, category: Offline events}
+  - {name: offline_view_content_events_value, type: number, label: "Content view value (offline)", group: metrics, category: Offline events}
+  - {name: offline_preferred_leads, type: integer, label: "Preferred leads (offline)", group: metrics, category: Offline events}
+  - {name: offline_total_find_location, type: integer, label: "Total find location (offline)", group: metrics, category: Offline events}
+  - {name: offline_total_find_location_value, type: number, label: "Total find location value (offline)", group: metrics, category: Offline events}
+  - {name: offline_total_schedule, type: integer, label: "Total schedule (offline)", group: metrics, category: Offline events}
+  - {name: offline_total_schedule_value, type: number, label: "Total schedule value (offline)", group: metrics, category: Offline events}
+  - {name: offline_total_customize_product, type: integer, label: "Total customize product (offline)", group: metrics, category: Offline events}
+  - {name: offline_total_customize_product_value, type: number, label: "Total customize product value (offline)", group: metrics, category: Offline events}
+  - {name: offline_total_custom_events, type: integer, label: "Custom events (offline)", group: metrics, category: Offline events}
+  - {name: offline_total_custom_event_value, type: number, label: "Custom event value (offline)", group: metrics, category: Offline events}
+  # Native Growth: 81 fields
+  - {name: native_growth_total_purchase_event_count, type: integer, label: "Native Growth total purchase (TikTok)", group: metrics, category: Native Growth}
+  - {name: native_growth_unique_purchase, type: integer, label: "Native Growth unique purchase (TikTok)", group: metrics, additive: false, category: Native Growth, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: native_growth_cost_per_unique_purchase, type: number, label: "Native Growth cost per unique purchase (TikTok)", group: metrics, additive: false, category: Native Growth, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: native_growth_total_purchase_value, type: number, label: "Native Growth total purchase value (TikTok)", group: metrics, category: Native Growth}
+  - {name: native_growth_purchase_event_count_d0, type: integer, label: "Native Growth day 0 purchase", group: metrics, category: Native Growth}
+  - {name: native_growth_purchase_value_d0, type: number, label: "Native Growth day 0 purchase value", group: metrics, category: Native Growth}
+  - {name: native_growth_purchase_value_d1, type: number, label: "Native Growth day 1 purchase value", group: metrics, category: Native Growth}
+  - {name: native_growth_purchase_value_d2, type: number, label: "Native Growth day 2 purchase value", group: metrics, category: Native Growth}
+  - {name: native_growth_purchase_value_d3, type: number, label: "Native Growth day 3 purchase value", group: metrics, category: Native Growth}
+  - {name: native_growth_purchase_value_d4, type: number, label: "Native Growth day 4 purchase value", group: metrics, category: Native Growth}
+  - {name: native_growth_purchase_value_d5, type: number, label: "Native Growth day 5 purchase value", group: metrics, category: Native Growth}
+  - {name: native_growth_purchase_value_d6, type: number, label: "Native Growth day 6 purchase value", group: metrics, category: Native Growth}
+  - {name: native_growth_purchase_value_d13, type: number, label: "Native Growth day 13 purchase value", group: metrics, category: Native Growth}
+  - {name: native_growth_purchase_value_d20, type: number, label: "Native Growth day 20 purchase value", group: metrics, category: Native Growth}
+  - {name: native_growth_purchase_value_d27, type: number, label: "Native Growth day 27 purchase value", group: metrics, category: Native Growth}
+  - {name: native_growth_purchase_value_d29, type: number, label: "Native Growth day 29 purchase value", group: metrics, category: Native Growth}
+  - {name: native_growth_purchase_value_d31, type: number, label: "Native Growth day 31 purchase value", group: metrics, category: Native Growth}
+  - {name: native_growth_purchase_roas_d0, type: number, label: "Native Growth day 0 purchase ROAS", group: metrics, category: Native Growth, additive: false, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: native_growth_purchase_roas_d1, type: number, label: "Native Growth day 1 purchase ROAS", group: metrics, category: Native Growth, additive: false, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: native_growth_purchase_roas_d2, type: number, label: "Native Growth day 2 purchase ROAS", group: metrics, category: Native Growth, additive: false, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: native_growth_purchase_roas_d3, type: number, label: "Native Growth day 3 purchase ROAS", group: metrics, category: Native Growth, additive: false, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: native_growth_purchase_roas_d4, type: number, label: "Native Growth day 4 purchase ROAS", group: metrics, category: Native Growth, additive: false, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: native_growth_purchase_roas_d5, type: number, label: "Native Growth day 5 purchase ROAS", group: metrics, category: Native Growth, additive: false, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: native_growth_purchase_roas_d6, type: number, label: "Native Growth day 6 purchase ROAS", group: metrics, category: Native Growth, additive: false, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: native_growth_purchase_roas_d13, type: number, label: "Native Growth day 13 purchase ROAS", group: metrics, category: Native Growth, additive: false, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: native_growth_purchase_roas_d20, type: number, label: "Native Growth day 20 purchase ROAS", group: metrics, category: Native Growth, additive: false, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: native_growth_purchase_roas_d27, type: number, label: "Native Growth day 27 purchase ROAS", group: metrics, category: Native Growth, additive: false, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: native_growth_purchase_roas_d29, type: number, label: "Native Growth day 29 purchase ROAS", group: metrics, category: Native Growth, additive: false, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: native_growth_purchase_roas_d31, type: number, label: "Native Growth day 31 purchase ROAS", group: metrics, category: Native Growth, additive: false, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: native_growth_active_by_conversion_time, type: integer, label: "Native Growth active by conversion time (TikTok)", group: metrics, category: Native Growth}
+  - {name: native_growth_active, type: integer, label: "Native Growth active (TikTok)", group: metrics, category: Native Growth}
+  - {name: native_growth_unique_launch_app, type: integer, label: "Native Growth unique launch", group: metrics, additive: false, category: Native Growth, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: native_growth_cost_per_unique_launch_app, type: number, label: "Native Growth cost per unique launch", group: metrics, additive: false, category: Native Growth, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: native_growth_total_launch_event_count, type: integer, label: "Native Growth total launch", group: metrics, category: Native Growth}
+  - {name: native_growth_unique_ad_impression_event, type: integer, label: "Native Growth unique ad impression event", group: metrics, additive: false, category: Native Growth, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: native_growth_cost_per_unique_ad_impression_event, type: number, label: "Native Growth cost per unique ad impression event", group: metrics, additive: false, category: Native Growth, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: native_growth_total_ad_impression_event_count, type: integer, label: "Native Growth total ad impression events", group: metrics, category: Native Growth}
+  - {name: native_growth_total_ad_impression_value, type: number, label: "Native Growth total ad impression value", group: metrics, category: Native Growth}
+  - {name: native_growth_value_per_ad_impression_event, type: number, label: "Native Growth value per ad impression event", group: metrics, additive: false, category: Native Growth, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: native_growth_ad_revenue_roas, type: number, label: "Native Growth ad revenue ROAS", group: metrics, additive: false, category: Native Growth, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: native_growth_ad_revenue_event_count_d0, type: number, label: "Native Growth day 0 ad revenue", group: metrics, category: Native Growth}
+  - {name: native_growth_ad_revenue_value_d0, type: number, label: "Native Growth day 0 ad revenue value", group: metrics, category: Native Growth}
+  - {name: native_growth_ad_revenue_value_d1, type: number, label: "Native Growth day 1 ad revenue value", group: metrics, category: Native Growth}
+  - {name: native_growth_ad_revenue_value_d2, type: number, label: "Native Growth day 2 ad revenue value", group: metrics, category: Native Growth}
+  - {name: native_growth_ad_revenue_value_d3, type: number, label: "Native Growth day 3 ad revenue value", group: metrics, category: Native Growth}
+  - {name: native_growth_ad_revenue_value_d4, type: number, label: "Native Growth day 4 ad revenue value", group: metrics, category: Native Growth}
+  - {name: native_growth_ad_revenue_value_d5, type: number, label: "Native Growth day 5 ad revenue value", group: metrics, category: Native Growth}
+  - {name: native_growth_ad_revenue_value_d6, type: number, label: "Native Growth day 6 ad revenue value", group: metrics, category: Native Growth}
+  - {name: native_growth_ad_revenue_value_d13, type: number, label: "Native Growth day 13 ad revenue value", group: metrics, category: Native Growth}
+  - {name: native_growth_ad_revenue_value_d20, type: number, label: "Native Growth day 20 ad revenue value", group: metrics, category: Native Growth}
+  - {name: native_growth_ad_revenue_value_d27, type: number, label: "Native Growth day 27 ad revenue value", group: metrics, category: Native Growth}
+  - {name: native_growth_ad_revenue_value_d29, type: number, label: "Native Growth day 29 ad revenue value", group: metrics, category: Native Growth}
+  - {name: native_growth_ad_revenue_value_d31, type: number, label: "Native Growth day 31 ad revenue value", group: metrics, category: Native Growth}
+  - {name: native_growth_ad_revenue_roas_d0, type: number, label: "Native Growth day 0 ad revenue ROAS", group: metrics, category: Native Growth, additive: false, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: native_growth_ad_revenue_roas_d1, type: number, label: "Native Growth day 1 ad revenue ROAS", group: metrics, category: Native Growth, additive: false, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: native_growth_ad_revenue_roas_d2, type: number, label: "Native Growth day 2 ad revenue ROAS", group: metrics, category: Native Growth, additive: false, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: native_growth_ad_revenue_roas_d3, type: number, label: "Native Growth day 3 ad revenue ROAS", group: metrics, category: Native Growth, additive: false, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: native_growth_ad_revenue_roas_d4, type: number, label: "Native Growth day 4 ad revenue ROAS", group: metrics, category: Native Growth, additive: false, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: native_growth_ad_revenue_roas_d5, type: number, label: "Native Growth day 5 ad revenue ROAS", group: metrics, category: Native Growth, additive: false, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: native_growth_ad_revenue_roas_d6, type: number, label: "Native Growth day 6 ad revenue ROAS", group: metrics, category: Native Growth, additive: false, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: native_growth_ad_revenue_roas_d13, type: number, label: "Native Growth day 13 ad revenue ROAS", group: metrics, category: Native Growth, additive: false, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: native_growth_ad_revenue_roas_d20, type: number, label: "Native Growth day 20 ad revenue ROAS", group: metrics, category: Native Growth, additive: false, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: native_growth_ad_revenue_roas_d27, type: number, label: "Native Growth day 27 ad revenue ROAS", group: metrics, category: Native Growth, additive: false, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: native_growth_ad_revenue_roas_d29, type: number, label: "Native Growth day 29 ad revenue ROAS", group: metrics, category: Native Growth, additive: false, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: native_growth_ad_revenue_roas_d31, type: number, label: "Native Growth day 31 ad revenue ROAS", group: metrics, category: Native Growth, additive: false, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: native_growth_unique_subscribe_count, type: integer, label: "Native Growth unique subscribe", group: metrics, additive: false, category: Native Growth, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: native_growth_cost_per_unique_subscribe, type: number, label: "Native Growth cost per unique subscribe", group: metrics, additive: false, category: Native Growth, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: native_growth_total_subscribe_event_count, type: integer, label: "Native Growth total subscribe", group: metrics, category: Native Growth}
+  - {name: native_growth_total_subscribe_value, type: number, label: "Native Growth total subscribe value", group: metrics, category: Native Growth}
+  - {name: native_growth_subscribe_value_d0, type: number, label: "Native Growth day 0 subscribe value", group: metrics, category: Native Growth}
+  - {name: native_growth_subscribe_value_d1, type: number, label: "Native Growth day 1 subscribe value", group: metrics, category: Native Growth}
+  - {name: native_growth_subscribe_value_d2, type: number, label: "Native Growth day 2 subscribe value", group: metrics, category: Native Growth}
+  - {name: native_growth_subscribe_value_d3, type: number, label: "Native Growth day 3 subscribe value", group: metrics, category: Native Growth}
+  - {name: native_growth_subscribe_value_d4, type: number, label: "Native Growth day 4 subscribe value", group: metrics, category: Native Growth}
+  - {name: native_growth_subscribe_value_d5, type: number, label: "Native Growth day 5 subscribe value", group: metrics, category: Native Growth}
+  - {name: native_growth_subscribe_value_d6, type: number, label: "Native Growth day 6 subscribe value", group: metrics, category: Native Growth}
+  - {name: native_growth_subscribe_value_d13, type: number, label: "Native Growth day 13 subscribe value", group: metrics, category: Native Growth}
+  - {name: native_growth_subscribe_value_d20, type: number, label: "Native Growth day 20 subscribe value", group: metrics, category: Native Growth}
+  - {name: native_growth_subscribe_value_d27, type: number, label: "Native Growth day 27 subscribe value", group: metrics, category: Native Growth}
+  - {name: native_growth_subscribe_value_d29, type: number, label: "Native Growth day 29 subscribe value", group: metrics, category: Native Growth}
+  - {name: native_growth_subscribe_value_d31, type: number, label: "Native Growth day 31 subscribe value", group: metrics, category: Native Growth}
+  # Audience: 14 fields
+  - {name: province_id, type: string, label: "Region", group: dimensions, category: Audience}
+  - {name: dma_id, type: string, label: "DMA (US)", group: dimensions, category: Audience}
+  - {name: ac, type: string, label: "Audience network", group: dimensions, category: Audience}
+  - {name: language, type: string, label: "Language", group: dimensions, category: Audience}
+  - {name: interest_category, type: string, label: "Interest category", group: dimensions, category: Audience}
+  - {name: interest_category_tier2, type: string, label: "Interest category (tier 2)", group: dimensions, category: Audience}
+  - {name: interest_category_tier3, type: string, label: "Interest category (tier 3)", group: dimensions, category: Audience}
+  - {name: interest_category_tier4, type: string, label: "Interest category (tier 4)", group: dimensions, category: Audience}
+  - {name: behavior_id, type: string, label: "Behavior", group: dimensions, category: Audience}
+  - {name: placement, type: string, label: "Placement", group: dimensions, category: Audience}
+  - {name: device_brand_id, type: string, label: "Device brand", group: dimensions, category: Audience}
+  - {name: contextual_tag, type: string, label: "Contextual tag", group: dimensions, category: Audience, description: "Auction ads only."}
+  - {name: additional_interests, type: string, label: "Additional interests", group: dimensions, category: Audience}
+  - {name: purchase_intention, type: string, label: "Purchase intention", group: dimensions, category: Audience}
+  - {name: hashtag, type: string, label: "Hashtag", group: dimensions, category: Audience}
+  - {name: audience_tags, type: string, label: "Audience tags", group: dimensions, category: Audience}
+  # Other: 6 fields
+  - {name: ad_type, type: string, label: "Ad type", group: dimensions, category: Other}
+  - {name: image_id, type: string, label: "Image ID", group: dimensions, category: Other}
+  - {name: minis_id, type: string, label: "Minis ID", group: dimensions, category: Other, description: "Metrics use a 180-day attribution window."}
+  - {name: search_terms, type: string, label: "Search term", group: dimensions, levels: [campaign, ad_group], category: Other}
+  - {name: search_keyword, type: string, label: "Search keyword", group: dimensions, levels: [campaign, ad_group], category: Other}
+  - {name: match_type, type: string, label: "Match type", group: dimensions, levels: [campaign, ad_group], category: Other}
+  # Attributes: 46 fields
+  - {name: advertiser_id, type: string, label: "Advertiser account ID", group: metrics, category: Attributes}
+  - {name: advertiser_name, type: string, label: "Advertiser account name", group: metrics, category: Attributes}
+  - {name: campaign_automation_type, type: string, label: "Campaign automation type", group: metrics, category: Attributes, description: "MANUAL or automated (Smart+) campaign."}
+  - {name: objective_type, type: string, label: "Advertising objective", group: metrics, category: Attributes}
+  - {name: split_test, type: string, label: "Split test status", group: metrics, category: Attributes}
+  - {name: campaign_budget, type: number, label: "Campaign budget", group: metrics, additive: false, category: Attributes, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: campaign_dedicate_type, type: string, label: "Campaign type", group: metrics, category: Attributes}
+  - {name: app_promotion_type, type: string, label: "App promotion type", group: metrics, category: Attributes}
+  - {name: placement_type, type: string, label: "Placement type", group: metrics, levels: [ad_group, ad], category: Attributes}
+  - {name: promotion_type, type: string, label: "Promotion type", group: metrics, levels: [ad_group, ad], category: Attributes}
+  - {name: opt_status, type: string, label: "Automated creative optimization", group: metrics, levels: [ad_group, ad], category: Attributes}
+  - {name: adgroup_download_url, type: string, label: "Download URL/Website URL", group: metrics, levels: [ad_group, ad], category: Attributes}
+  - {name: profile_image, type: string, label: "Profile image", group: metrics, levels: [ad_group, ad], category: Attributes}
+  - {name: dpa_target_audience_type, type: string, label: "Target audience type for DPA", group: metrics, levels: [ad_group, ad], category: Attributes}
+  - {name: budget, type: number, label: "Ad group budget", group: metrics, levels: [ad_group, ad], additive: false, category: Attributes, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: smart_target, type: string, label: "Optimization goal", group: metrics, levels: [ad_group, ad], category: Attributes}
+  - {name: billing_event, type: string, label: "Billing Event", group: metrics, levels: [ad_group, ad], category: Attributes}
+  - {name: bid_strategy, type: string, label: "Bid strategy", group: metrics, levels: [ad_group, ad], category: Attributes}
+  - {name: bid, type: number, label: "Bid", group: metrics, levels: [ad_group, ad], additive: false, category: Attributes, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: bid_secondary_goal, type: number, label: "Bid for secondary goal", group: metrics, levels: [ad_group, ad], additive: false, category: Attributes, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: aeo_type, type: string, label: "App Event Optimization Type", group: metrics, levels: [ad_group, ad], category: Attributes}
+  - {name: ad_text, type: string, label: "Ad title", group: metrics, levels: [ad], category: Attributes}
+  - {name: call_to_action, type: string, label: "Call to action", group: metrics, levels: [ad], category: Attributes}
+  - {name: ad_profile_image, type: string, label: "Profile image (Ad level)", group: metrics, levels: [ad], category: Attributes}
+  - {name: ad_url, type: string, label: "URL (Ad level)", group: metrics, levels: [ad], category: Attributes}
+  - {name: tt_app_id, type: string, label: "TikTok App ID", group: metrics, levels: [ad_group, ad], category: Attributes}
+  - {name: tt_app_name, type: string, label: "TikTok App Name", group: metrics, levels: [ad_group, ad], category: Attributes}
+  - {name: mobile_app_id, type: string, label: "Mobile App ID", group: metrics, levels: [ad_group, ad], category: Attributes}
+  - {name: image_mode, type: string, label: "Format", group: metrics, levels: [ad], category: Attributes}
+  - {name: is_aco, type: boolean, label: "Automated creative ad (ACO)", group: metrics, levels: [ad_group], category: Attributes}
+  - {name: is_smart_creative, type: boolean, label: "Smart Creative ad", group: metrics, levels: [ad], category: Attributes}
+  - {name: minis_name, type: string, label: "Minis name", group: metrics, category: Attributes, description: "Only with the minis_id dimension."}
+  - {name: optimization_event, type: string, label: "Optimization event", group: metrics, levels: [ad_group, ad], category: Attributes, description: "The event the ad group optimizes for, such as IAA (ad revenue value)."}
+  - {name: device_brand_name, type: string, label: "Device brand name", group: metrics, category: Attributes, description: "Only with the device_brand_id dimension."}
+  - {name: behavior_name, type: string, label: "Behavior name", group: metrics, category: Attributes, description: "Only with the behavior_id dimension."}
+  - {name: action_category, type: string, label: "Action / behavior category", group: metrics, category: Attributes, description: "Only with the behavior_id dimension."}
+  - {name: action_scene, type: string, label: "Action scene", group: metrics, category: Attributes, description: "Only with the behavior_id dimension."}
+  - {name: user_action, type: string, label: "User action", group: metrics, category: Attributes, description: "Only with the behavior_id dimension."}
+  - {name: action_period, type: string, label: "Action period (days)", group: metrics, category: Attributes, description: "Only with the behavior_id dimension."}
+  - {name: delivery_type, type: string, label: "Delivery type", group: metrics, levels: [ad_group, ad], category: Attributes}
+  - {name: adgroup_display_name, type: string, label: "Ad group display name", group: metrics, levels: [ad_group, ad], category: Attributes}
+  - {name: adgroup_schedule, type: string, label: "Ad group schedule", group: metrics, levels: [ad_group, ad], category: Attributes, description: "Such as \"2024-01-09-Ongoing\"."}
+  - {name: optimization_preference, type: string, label: "Optimization preference", group: metrics, levels: [ad_group, ad], category: Attributes, description: "Such as \"Optimize conversion at lowest cost\"."}
+  - {name: image_info, type: string, label: "Image information", group: metrics, levels: [ad], category: Attributes, description: "The image's address."}
+  - {name: ad_display_name, type: string, label: "Ad display name", group: metrics, levels: [ad], category: Attributes}
+  - {name: identity_type, type: string, label: "Identity type", group: metrics, levels: [ad], category: Attributes, description: "Such as \"TikTok account (Spark Ads)\"."}
+  - {name: complete_payment_roas, type: number, label: "Purchase ROAS (website)", group: metrics, additive: false, category: Page events, description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: value_per_complete_payment, type: number, label: "Value per purchase (website)", group: metrics, additive: false, category: Page events, description: "TikTok's own value for each row. Do not add rows together."}
+  # Rates TikTok counts over unique people (no formula over exported counts gives them).
+  - {name: complete_tutorial_rate, type: number, label: "Unique tutorial completion rate (app)", group: metrics, additive: false, category: "In-app events", description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: create_group_rate, type: number, label: "Unique group creation rate (app)", group: metrics, additive: false, category: "In-app events", description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: join_group_rate, type: number, label: "Unique group joining rate (app)", group: metrics, additive: false, category: "In-app events", description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: create_gamerole_rate, type: number, label: "Unique role creation rate (app)", group: metrics, additive: false, category: "In-app events", description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: achieve_level_rate, type: number, label: "Unique level achievement rate (app)", group: metrics, additive: false, category: "In-app events", description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: unlock_achievement_rate, type: number, label: "Unique unlocked achievement rate (app)", group: metrics, additive: false, category: "In-app events", description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: sales_lead_rate, type: number, label: "Unique lead generation rate (app)", group: metrics, additive: false, category: "In-app events", description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_complete_tutorial_rate, type: number, label: "Unique tutorial completion rate (SKAN)", group: metrics, additive: false, category: "iOS app installs (SKAN)", description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_create_group_rate, type: number, label: "Unique group creation rate (SKAN)", group: metrics, additive: false, category: "iOS app installs (SKAN)", description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_join_group_rate, type: number, label: "Unique group joining rate (SKAN)", group: metrics, additive: false, category: "iOS app installs (SKAN)", description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_create_gamerole_rate, type: number, label: "Unique role creation rate (SKAN)", group: metrics, additive: false, category: "iOS app installs (SKAN)", description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_achieve_level_rate, type: number, label: "Unique level achievement rate (SKAN)", group: metrics, additive: false, category: "iOS app installs (SKAN)", description: "TikTok's own value for each row. Do not add rows together."}
+  - {name: skan_sales_lead_rate, type: number, label: "Unique lead generation rate (SKAN)", group: metrics, additive: false, category: "iOS app installs (SKAN)", description: "TikTok's own value for each row. Do not add rows together."}
+# Ratios TikTok computes from the metrics above, named as in TikTok Ads Manager. The picker shows
+# each with its formula and never exports it: a ratio of rows can't be added up. `api_name` is
+# TikTok's own metric the formula must give, as `pipelinica fields probe` checks
+# (docs/field-selection.md).
+derived:
+  - {name: ctr, label: "CTR (destination), %", formula: "clicks / impressions * 100", api_name: ctr}
+  - {name: cpc, label: "CPC (destination)", formula: "spend / clicks", api_name: cpc}
+  - {name: cpm, label: CPM, formula: "spend / impressions * 1000", api_name: cpm}
+  - {name: cost_per_conversion, label: Cost per conversion, formula: "spend / conversion", api_name: cost_per_conversion}
+  - {name: conversion_rate, label: "Conversion rate (CVR, clicks), %", formula: "conversion / clicks * 100", api_name: conversion_rate}
+# The wizard's 
+  # The rest of TikTok's ratios: a formula over exported metrics where the docs name one (cost per
+  # X = cost / X, a rate = X / impressions, clicks or installs, value per X, ROAS = value / cost);
+  # `pipelinica fields probe` checks each against TikTok's own value.
+  - {name: conversion_rate_v2, label: "Conversion rate (CVR)", formula: "conversion / impressions * 100", api_name: conversion_rate_v2}
+  - {name: real_time_cost_per_conversion, label: "Cost per conversion by conversion time", formula: "spend / real_time_conversion", api_name: real_time_cost_per_conversion}
+  - {name: real_time_conversion_rate, label: "Real-time conversion rate (CVR, clicks)", formula: "real_time_conversion / clicks * 100", api_name: real_time_conversion_rate}
+  - {name: real_time_conversion_rate_v2, label: "Conversion rate (CVR) by conversion time", formula: "real_time_conversion / impressions * 100", api_name: real_time_conversion_rate_v2}
+  - {name: cost_per_result, label: "Cost per result", formula: "spend / result", api_name: cost_per_result}
+  - {name: result_rate, label: "Result rate", formula: "result / impressions * 100", api_name: result_rate}
+  - {name: real_time_cost_per_result, label: "Real-time cost per result", formula: "spend / real_time_result", api_name: real_time_cost_per_result}
+  - {name: real_time_result_rate, label: "Real-time result rate", formula: "real_time_result / impressions * 100", api_name: real_time_result_rate}
+  - {name: cost_per_secondary_goal_result, label: "Cost per deep funnel result", formula: "spend / secondary_goal_result", api_name: cost_per_secondary_goal_result}
+  - {name: secondary_goal_result_rate, label: "Deep funnel result rate", formula: "secondary_goal_result / impressions * 100", api_name: secondary_goal_result_rate}
+  - {name: engagement_rate, label: "CTR (all)", formula: "engagements / impressions * 100", api_name: engagement_rate}
+  - {name: profile_visits_rate, label: "Paid profile visit rate", formula: "profile_visits / impressions * 100", api_name: profile_visits_rate}
+  - {name: tt_playlist_visit_rate, label: "Playlist page visit rate", formula: "tt_playlist_visit / impressions * 100", api_name: tt_playlist_visit_rate}
+  - {name: cost_per_consideration, label: "Cost per consideration", formula: "spend / new_consideration_size", api_name: cost_per_consideration}
+  - {name: new_consideration_rate, label: "New consideration rate", formula: "new_consideration_size / impressions * 100", api_name: new_consideration_rate}
+  - {name: single_image_impression_rate, label: "Single image showrate", formula: "single_image_impressions / impressions * 100", api_name: single_image_impression_rate, description: "Only with the image_id dimension."}
+  - {name: single_image_ctr, label: "Single image CTR", formula: "clicks / single_image_impressions * 100", api_name: single_image_ctr, description: "Only with the image_id dimension."}
+  - {name: cost_per_app_install, label: "Cost per app install", formula: "spend / app_install", api_name: cost_per_app_install}
+  - {name: cost_per_total_registration, label: "Cost per registration (app)", formula: "spend / total_registration", api_name: cost_per_total_registration}
+  - {name: cost_per_total_purchase, label: "Cost per purchase (app)", formula: "spend / total_purchase", api_name: cost_per_total_purchase}
+  - {name: value_per_total_purchase, label: "Value per purchase (app)", formula: "total_purchase_value / total_purchase", api_name: value_per_total_purchase}
+  - {name: total_active_pay_roas, label: "Purchase ROAS (app)", formula: "total_purchase_value / spend", api_name: total_active_pay_roas}
+  - {name: cost_per_total_app_event_add_to_cart, label: "Cost per add to cart (app)", formula: "spend / total_app_event_add_to_cart", api_name: cost_per_total_app_event_add_to_cart}
+  - {name: value_per_total_app_event_add_to_cart, label: "Value per add to cart (app)", formula: "total_app_event_add_to_cart_value / total_app_event_add_to_cart", api_name: value_per_total_app_event_add_to_cart}
+  - {name: cost_per_total_checkout, label: "Cost per checkout (app)", formula: "spend / total_checkout", api_name: cost_per_total_checkout}
+  - {name: value_per_checkout, label: "Value per checkout (app)", formula: "total_checkout_value / total_checkout", api_name: value_per_checkout}
+  - {name: cost_per_total_view_content, label: "Cost per content view (app)", formula: "spend / total_view_content", api_name: cost_per_total_view_content}
+  - {name: value_per_total_view_content, label: "Value per content view (app)", formula: "total_view_content_value / total_view_content", api_name: value_per_total_view_content}
+  - {name: next_day_open_rate, label: "Day 1 retention rate (%)", formula: "total_next_day_open / app_install * 100", api_name: next_day_open_rate}
+  - {name: cost_per_total_next_day_open, label: "Cost per Day 1 retention", formula: "spend / total_next_day_open", api_name: cost_per_total_next_day_open}
+  - {name: day7_retention_rate, label: "Day 7 retention rate (%)", formula: "total_day7_retention / app_install * 100", api_name: day7_retention_rate}
+  - {name: cost_per_total_day7_retention, label: "Cost per Day 7 retention", formula: "spend / total_day7_retention", api_name: cost_per_total_day7_retention}
+  - {name: value_per_total_day7_retention, label: "Value per Day 7 retention", formula: "total_day7_retention_value / total_day7_retention", api_name: value_per_total_day7_retention}
+  - {name: cost_per_total_add_to_wishlist, label: "Cost per add to wishlist (app)", formula: "spend / total_add_to_wishlist", api_name: cost_per_total_add_to_wishlist}
+  - {name: value_per_total_add_to_wishlist, label: "Value per add to wishlist (app)", formula: "total_add_to_wishlist_value / total_add_to_wishlist", api_name: value_per_total_add_to_wishlist}
+  - {name: cost_per_total_create_group, label: "Cost per group created (app)", formula: "spend / total_create_group", api_name: cost_per_total_create_group}
+  - {name: cost_per_total_join_group, label: "Cost per group join (app)", formula: "spend / total_join_group", api_name: cost_per_total_join_group}
+  - {name: cost_per_total_create_gamerole, label: "Cost per role created (app)", formula: "spend / total_create_gamerole", api_name: cost_per_total_create_gamerole}
+  - {name: cost_per_total_spend_credits, label: "Cost per credit spend (app)", formula: "spend / total_spend_credits", api_name: cost_per_total_spend_credits}
+  - {name: value_per_total_spend_credits, label: "Value per credit spend (app)", formula: "total_spend_credits_value / total_spend_credits", api_name: value_per_total_spend_credits}
+  - {name: cost_per_total_achieve_level, label: "Cost per level achieved (app)", formula: "spend / total_achieve_level", api_name: cost_per_total_achieve_level}
+  - {name: cost_per_total_unlock_achievement, label: "Cost per achievement unlocked (app)", formula: "spend / total_unlock_achievement", api_name: cost_per_total_unlock_achievement}
+  - {name: cost_per_total_sales_lead, label: "Cost per lead generated (app)", formula: "spend / total_sales_lead", api_name: cost_per_total_sales_lead}
+  - {name: in_app_ad_click_rate, label: "In-app ad click rate (app)", formula: "total_in_app_ad_click / app_install * 100", api_name: in_app_ad_click_rate}
+  - {name: cost_per_total_in_app_ad_click, label: "Cost per in-app ad click (app)", formula: "spend / total_in_app_ad_click", api_name: cost_per_total_in_app_ad_click}
+  - {name: value_per_total_in_app_ad_click, label: "Value per in-app ad click (app)", formula: "total_in_app_ad_click_value / total_in_app_ad_click", api_name: value_per_total_in_app_ad_click}
+  - {name: in_app_ad_impr_rate, label: "In-app ad impression rate (app)", formula: "total_in_app_ad_impr / app_install * 100", api_name: in_app_ad_impr_rate}
+  - {name: cost_per_total_in_app_ad_impr, label: "Cost per in-app ad impression (app)", formula: "spend / total_in_app_ad_impr", api_name: cost_per_total_in_app_ad_impr}
+  - {name: value_per_total_in_app_ad_impr, label: "Value per in-app ad impression (app)", formula: "total_in_app_ad_impr_value / total_in_app_ad_impr", api_name: value_per_total_in_app_ad_impr}
+  - {name: cost_per_total_loan_apply, label: "Cost per loan application (app)", formula: "spend / total_loan_apply", api_name: cost_per_total_loan_apply}
+  - {name: cost_per_total_loan_credit, label: "Cost per loan approval (app)", formula: "spend / total_loan_credit", api_name: cost_per_total_loan_credit}
+  - {name: cost_per_total_loan_disbursement, label: "Cost per loan disbursal (app)", formula: "spend / total_loan_disbursement", api_name: cost_per_total_loan_disbursement}
+  - {name: cost_per_total_login, label: "Cost per login (app)", formula: "spend / total_login", api_name: cost_per_total_login}
+  - {name: cost_per_total_ratings, label: "Cost per rating (app)", formula: "spend / total_ratings", api_name: cost_per_total_ratings}
+  - {name: value_per_total_ratings, label: "Value per rating (app)", formula: "total_ratings_value / total_ratings", api_name: value_per_total_ratings}
+  - {name: cost_per_total_start_trial, label: "Cost per trial started (app)", formula: "spend / total_start_trial", api_name: cost_per_total_start_trial}
+  - {name: cost_per_total_subscribe, label: "Cost per subscription (app)", formula: "spend / total_subscribe", api_name: cost_per_total_subscribe}
+  - {name: value_per_total_subscribe, label: "Value per subscription (app)", formula: "total_subscribe_value / total_subscribe", api_name: value_per_total_subscribe}
+  - {name: custom_app_event_rate, label: "Custom event rate (app) (%)", formula: "custom_app_events / app_install * 100", api_name: custom_app_event_rate}
+  - {name: cost_per_custom_app_event, label: "Cost per custom event (app)", formula: "spend / custom_app_events", api_name: cost_per_custom_app_event}
+  - {name: value_per_custom_app_event, label: "Value per custom event (app)", formula: "custom_app_events_value / custom_app_events", api_name: value_per_custom_app_event}
+  - {name: cost_per_unique_ad_impression_event, label: "Cost per unique ads impression", formula: "spend / ads_impression_events", api_name: cost_per_unique_ad_impression_event}
+  - {name: value_per_ad_impression_event, label: "Value per ads impression", formula: "total_ad_impression_events_value / ads_impression_events", api_name: value_per_ad_impression_event}
+  - {name: total_ad_impression_roas, label: "Ads impression ROAS", formula: "total_ad_impression_events_value / spend", api_name: total_ad_impression_roas}
+  - {name: cost_per_complete_payment, label: "Cost per purchase (website)", formula: "spend / complete_payment", api_name: cost_per_complete_payment}
+  - {name: complete_payment_rate, label: "Unique purchase rate (website) (%)", formula: "complete_payment / clicks * 100", api_name: complete_payment_rate}
+  - {name: cost_per_landing_page_view, label: "Cost per landing page view (website)", formula: "spend / total_landing_page_view", api_name: cost_per_landing_page_view}
+  - {name: landing_page_view_rate, label: "Landing page view rate (website)", formula: "total_landing_page_view / clicks * 100", api_name: landing_page_view_rate}
+  - {name: cost_per_pageview, label: "Cost per page view (website)", formula: "spend / total_pageview", api_name: cost_per_pageview}
+  - {name: pageview_rate, label: "Page view rate (website) (%)", formula: "total_pageview / clicks * 100", api_name: pageview_rate}
+  - {name: avg_value_per_pageview, label: "Value per page view (website)", formula: "total_value_per_pageview / total_pageview", api_name: avg_value_per_pageview}
+  - {name: cost_per_button_click, label: "Cost per button click (website)", formula: "spend / button_click", api_name: cost_per_button_click}
+  - {name: button_click_rate, label: "Unique button click rate (website)", formula: "button_click / clicks * 100", api_name: button_click_rate}
+  - {name: value_per_button_click, label: "Value per button click (website)", formula: "total_button_click_value / button_click", api_name: value_per_button_click}
+  - {name: cost_per_online_consult, label: "Cost per contact (website)", formula: "spend / online_consult", api_name: cost_per_online_consult}
+  - {name: online_consult_rate, label: "Unique contact rate (website)", formula: "online_consult / clicks * 100", api_name: online_consult_rate}
+  - {name: value_per_online_consult, label: "Value per contact (website)", formula: "total_online_consult_value / online_consult", api_name: value_per_online_consult}
+  - {name: cost_per_user_registration, label: "Cost per registration (website)", formula: "spend / user_registration", api_name: cost_per_user_registration}
+  - {name: user_registration_rate, label: "Unique registration rate (website) (%)", formula: "user_registration / clicks * 100", api_name: user_registration_rate}
+  - {name: value_per_user_registration, label: "Value per registration (website)", formula: "total_user_registration_value / user_registration", api_name: value_per_user_registration}
+  - {name: cost_per_page_content_view_event, label: "Cost per content view (website)", formula: "spend / page_content_view_events", api_name: cost_per_page_content_view_event}
+  - {name: page_content_view_event_rate, label: "Unique content view rate (website) (%)", formula: "page_content_view_events / clicks * 100", api_name: page_content_view_event_rate}
+  - {name: value_per_page_content_view_event, label: "Value per content view (website)", formula: "total_page_view_content_events_value / page_content_view_events", api_name: value_per_page_content_view_event}
+  - {name: cost_per_web_event_add_to_cart, label: "Cost per add to cart (website)", formula: "spend / web_event_add_to_cart", api_name: cost_per_web_event_add_to_cart}
+  - {name: web_event_add_to_cart_rate, label: "Unique add to cart rate (website) (%)", formula: "web_event_add_to_cart / clicks * 100", api_name: web_event_add_to_cart_rate}
+  - {name: value_per_web_event_add_to_cart, label: "Value per add to cart (website)", formula: "total_web_event_add_to_cart_value / web_event_add_to_cart", api_name: value_per_web_event_add_to_cart}
+  - {name: cost_per_on_web_order, label: "Cost per order placed (website)", formula: "spend / on_web_order", api_name: cost_per_on_web_order}
+  - {name: on_web_order_rate, label: "Unique orders placed rate (website) (%)", formula: "on_web_order / clicks * 100", api_name: on_web_order_rate}
+  - {name: value_per_on_web_order, label: "Value per order placed (website)", formula: "total_on_web_order_value / on_web_order", api_name: value_per_on_web_order}
+  - {name: cost_per_initiate_checkout, label: "Cost per checkout initiated (website)", formula: "spend / initiate_checkout", api_name: cost_per_initiate_checkout}
+  - {name: initiate_checkout_rate, label: "Unique checkout initiation rate (website) (%)", formula: "initiate_checkout / clicks * 100", api_name: initiate_checkout_rate}
+  - {name: cost_per_add_billing, label: "Cost per payment info added (website)", formula: "spend / add_billing", api_name: cost_per_add_billing}
+  - {name: add_billing_rate, label: "Unique payment info added rate (%) (website)", formula: "add_billing / clicks * 100", api_name: add_billing_rate}
+  - {name: page_event_search_rate, label: "Unique search rate (website) (%)", formula: "page_event_search / clicks * 100", api_name: page_event_search_rate}
+  - {name: form_rate, label: "Unique form submission rate (website) (%)", formula: "form / clicks * 100", api_name: form_rate}
+  - {name: cost_per_download_start, label: "Cost per download (website)", formula: "spend / download_start", api_name: cost_per_download_start}
+  - {name: download_start_rate, label: "Unique download rate (website) (%)", formula: "download_start / clicks * 100", api_name: download_start_rate}
+  - {name: value_per_download_start, label: "Value per download (website)", formula: "total_download_start_value / download_start", api_name: value_per_download_start}
+  - {name: cost_per_on_web_add_to_wishlist, label: "Cost per add to wishlist (website)", formula: "spend / on_web_add_to_wishlist", api_name: cost_per_on_web_add_to_wishlist}
+  - {name: on_web_add_to_wishlist_per_click, label: "Unique add to wishlist rate (website) (%)", formula: "on_web_add_to_wishlist / clicks * 100", api_name: on_web_add_to_wishlist_per_click}
+  - {name: value_per_on_web_add_to_wishlist, label: "Value per add to wishlist (website)", formula: "total_on_web_add_to_wishlist_value / on_web_add_to_wishlist", api_name: value_per_on_web_add_to_wishlist}
+  - {name: cost_per_on_web_subscribe, label: "Cost per subscription (website)", formula: "spend / on_web_subscribe", api_name: cost_per_on_web_subscribe}
+  - {name: on_web_subscribe_per_click, label: "Unique subscription rate (website) (%)", formula: "on_web_subscribe / clicks * 100", api_name: on_web_subscribe_per_click}
+  - {name: value_per_on_web_subscribe, label: "Value per subscription (website)", formula: "total_on_web_subscribe_value / on_web_subscribe", api_name: value_per_on_web_subscribe}
+  - {name: website_cost_per_find_location, label: "Cost per find location", formula: "spend / website_total_find_location", api_name: website_cost_per_find_location}
+  - {name: website_find_location_rate, label: "Find location rate", formula: "website_total_find_location / clicks * 100", api_name: website_find_location_rate}
+  - {name: website_value_per_find_location, label: "Value per find location", formula: "website_total_find_location_value / website_total_find_location", api_name: website_value_per_find_location}
+  - {name: website_cost_per_schedule, label: "Cost per schedule", formula: "spend / website_total_schedule", api_name: website_cost_per_schedule}
+  - {name: website_schedule_rate, label: "Schedule rate", formula: "website_total_schedule / clicks * 100", api_name: website_schedule_rate}
+  - {name: website_value_per_schedule, label: "Value per schedule", formula: "website_total_schedule_value / website_total_schedule", api_name: website_value_per_schedule}
+  - {name: website_cost_per_customize_product, label: "Cost per customize product", formula: "spend / website_total_customize_product", api_name: website_cost_per_customize_product}
+  - {name: website_customize_product_rate, label: "Customize product rate", formula: "website_total_customize_product / clicks * 100", api_name: website_customize_product_rate}
+  - {name: website_value_per_customize_product, label: "Value per customize product", formula: "website_total_customize_product_value / website_total_customize_product", api_name: website_value_per_customize_product}
+  - {name: cost_per_custom_page_event, label: "Cost per custom event (website)", formula: "spend / custom_page_events", api_name: cost_per_custom_page_event}
+  - {name: custom_page_event_rate, label: "Custom event rate (website) (%)", formula: "custom_page_events / clicks * 100", api_name: custom_page_event_rate}
+  - {name: value_per_custom_page_event, label: "Value per custom event (website)", formula: "custom_page_events_value / custom_page_events", api_name: value_per_custom_page_event}
+  - {name: onsite_purchases_roas, label: "Purchases ROAS (TikTok)", formula: "onsite_total_purchase_value / spend", api_name: onsite_purchases_roas}
+  - {name: onsite_cost_per_purchase, label: "Cost per purchase (TikTok) (onsite)", formula: "spend / onsite_total_purchase", api_name: onsite_cost_per_purchase}
+  - {name: onsite_purchase_rate, label: "Purchase rate (TikTok) (%) (onsite)", formula: "onsite_total_purchase / clicks * 100", api_name: onsite_purchase_rate}
+  - {name: onsite_value_per_purchase, label: "Value per purchase (TikTok)", formula: "onsite_total_purchase_value / onsite_total_purchase", api_name: onsite_value_per_purchase}
+  - {name: onsite_checkout_initiation_rate, label: "Checkout initiation rate (TikTok) (%)", formula: "onsite_total_checkout_initiation / clicks * 100", api_name: onsite_checkout_initiation_rate}
+  - {name: onsite_cost_per_add_to_cart, label: "Cost per add to cart (TikTok)", formula: "spend / onsite_total_add_to_cart", api_name: onsite_cost_per_add_to_cart}
+  - {name: onsite_add_to_cart_rate, label: "Add to cart rate (TikTok) (%)", formula: "onsite_total_add_to_cart / clicks * 100", api_name: onsite_add_to_cart_rate}
+  - {name: onsite_value_per_add_to_cart, label: "Value per add to cart (TikTok)", formula: "onsite_total_add_to_cart_value / onsite_total_add_to_cart", api_name: onsite_value_per_add_to_cart}
+  - {name: onsite_cost_per_product_details_page_view, label: "Cost per product details page view (TikTok)", formula: "spend / onsite_total_product_details_page_view", api_name: onsite_cost_per_product_details_page_view}
+  - {name: onsite_product_details_page_view_rate, label: "Product details page view rate (TikTok) (%)", formula: "onsite_total_product_details_page_view / clicks * 100", api_name: onsite_product_details_page_view_rate}
+  - {name: onsite_value_per_product_details_page_view, label: "Value per product details page view (TikTok)", formula: "onsite_total_product_details_page_view_value / onsite_total_product_details_page_view", api_name: onsite_value_per_product_details_page_view}
+  - {name: onsite_launch_rate, label: "Launch rate (%)", formula: "onsite_total_non_first_launch / clicks * 100", api_name: onsite_launch_rate}
+  - {name: onsite_cost_per_non_first_launch, label: "Cost per launch", formula: "spend / onsite_total_non_first_launch", api_name: onsite_cost_per_non_first_launch}
+  - {name: onsite_registration_rate, label: "Registration rate (%)", formula: "onsite_total_registration / clicks * 100", api_name: onsite_registration_rate}
+  - {name: onsite_cost_per_registration, label: "Cost per registration", formula: "spend / onsite_total_registration", api_name: onsite_cost_per_registration}
+  - {name: onsite_ad_impression_rate, label: "Ad impression event rate", formula: "onsite_total_ad_impression / clicks * 100", api_name: onsite_ad_impression_rate}
+  - {name: onsite_cost_per_ad_impression, label: "Cost per ad impression event", formula: "spend / onsite_total_ad_impression", api_name: onsite_cost_per_ad_impression}
+  - {name: cost_per_onsite_add_to_wishlist, label: "Cost per add to wishlist (TikTok)", formula: "spend / onsite_add_to_wishlist", api_name: cost_per_onsite_add_to_wishlist}
+  - {name: onsite_add_to_wishlist_rate, label: "Unique add to wishlist rate (TikTok)", formula: "onsite_add_to_wishlist / clicks * 100", api_name: onsite_add_to_wishlist_rate}
+  - {name: value_per_onsite_add_to_wishlist, label: "Value per add to wishlist (TikTok)", formula: "total_onsite_add_to_wishlist_value / onsite_add_to_wishlist", api_name: value_per_onsite_add_to_wishlist}
+  - {name: cost_per_onsite_add_billing, label: "Cost per billing add (TikTok)", formula: "spend / onsite_add_billing", api_name: cost_per_onsite_add_billing}
+  - {name: onsite_add_billing_rate, label: "Billing add rate (TikTok) (%)", formula: "onsite_add_billing / clicks * 100", api_name: onsite_add_billing_rate}
+  - {name: value_per_onsite_add_billing, label: "Value per billing add (TikTok)", formula: "total_onsite_add_billing_value / onsite_add_billing", api_name: value_per_onsite_add_billing}
+  - {name: onsite_form_rate, label: "Unique form submission rate (TikTok)", formula: "onsite_form / clicks * 100", api_name: onsite_form_rate}
+  - {name: cost_per_onsite_download_start, label: "Cost per app store click (TikTok)", formula: "spend / onsite_download_start", api_name: cost_per_onsite_download_start}
+  - {name: onsite_download_start_rate, label: "App store click rate (TikTok) (%)", formula: "onsite_download_start / clicks * 100", api_name: onsite_download_start_rate}
+  - {name: cost_per_onsite_destination_visit, label: "Cost per destination visit (TikTok)", formula: "spend / onsite_destination_visits", api_name: cost_per_onsite_destination_visit}
+  - {name: onsite_destination_visit_rate, label: "Destination visit rate (TikTok) (%)", formula: "onsite_destination_visits / clicks * 100", api_name: onsite_destination_visit_rate}
+  - {name: cost_per_ix_page_view_count, label: "Cost per page view (TikTok)", formula: "spend / ix_page_view_count", api_name: cost_per_ix_page_view_count}
+  - {name: ix_page_view_count_rate, label: "Page view rate (TikTok) (%)", formula: "ix_page_view_count / clicks * 100", api_name: ix_page_view_count_rate}
+  - {name: cost_per_ix_button_click_count, label: "Cost per outbound click (TikTok)", formula: "spend / ix_button_click_count", api_name: cost_per_ix_button_click_count}
+  - {name: ix_button_click_count_rate, label: "Outbound click rate (TikTok) (%)", formula: "ix_button_click_count / clicks * 100", api_name: ix_button_click_count_rate}
+  - {name: cost_per_ix_product_click_count, label: "Cost per product clicks (TikTok)", formula: "spend / ix_product_click_count", api_name: cost_per_ix_product_click_count}
+  - {name: ix_product_click_count_rate, label: "Product clicks rate (TikTok) (%)", formula: "ix_product_click_count / clicks * 100", api_name: ix_product_click_count_rate}
+  - {name: onsite_subscribe_rate, label: "Subscription rate (TikTok) (%)", formula: "onsite_total_subscribe / clicks * 100", api_name: onsite_subscribe_rate}
+  - {name: onsite_cost_per_total_subscribe, label: "Cost per subscription (TikTok)", formula: "spend / onsite_total_subscribe", api_name: onsite_cost_per_total_subscribe}
+  - {name: onsite_value_per_subscribe, label: "Value per subscription (TikTok)", formula: "onsite_total_subscribe_value / onsite_total_subscribe", api_name: onsite_value_per_subscribe}
+  - {name: native_growth_purchase_roas, label: "Native Growth purchase ROAS (TikTok)", formula: "native_growth_total_purchase_value / spend", api_name: native_growth_purchase_roas}
+  - {name: native_growth_cost_per_purchase, label: "Native Growth cost per purchase (TikTok)", formula: "spend / native_growth_total_purchase_event_count", api_name: native_growth_cost_per_purchase}
+  - {name: native_growth_purchase_rate, label: "Native Growth purchase rate (TikTok)", formula: "native_growth_total_purchase_event_count / clicks * 100", api_name: native_growth_purchase_rate}
+  - {name: native_growth_value_per_purchase, label: "Native Growth value per purchase (TikTok)", formula: "native_growth_total_purchase_value / native_growth_total_purchase_event_count", api_name: native_growth_value_per_purchase}
+  - {name: native_growth_cost_per_active_by_conversion_time, label: "Native Growth cost per active by conversion time (TikTok)", formula: "spend / native_growth_active_by_conversion_time", api_name: native_growth_cost_per_active_by_conversion_time}
+  - {name: native_growth_cost_per_active, label: "Native Growth cost per active (TikTok)", formula: "spend / native_growth_active", api_name: native_growth_cost_per_active}
+  - {name: native_growth_launch_rate, label: "Native Growth launch Rate (%)", formula: "native_growth_total_launch_event_count / clicks * 100", api_name: native_growth_launch_rate}
+  - {name: native_growth_cost_per_launch_app, label: "Native Growth cost per launch", formula: "spend / native_growth_total_launch_event_count", api_name: native_growth_cost_per_launch_app}
+  - {name: native_growth_ad_impression_event_rate, label: "Native Growth ad impression event rate", formula: "native_growth_total_ad_impression_event_count / clicks * 100", api_name: native_growth_ad_impression_event_rate}
+  - {name: native_growth_cost_per_ad_impression_event, label: "Native Growth cost per ad impression event", formula: "spend / native_growth_total_ad_impression_event_count", api_name: native_growth_cost_per_ad_impression_event}
+  - {name: native_growth_subscribe_rate, label: "Native Growth subscribe rate (%)", formula: "native_growth_total_subscribe_event_count / clicks * 100", api_name: native_growth_subscribe_rate}
+  - {name: native_growth_cost_per_subscribe, label: "Native Growth cost per subscribe", formula: "spend / native_growth_total_subscribe_event_count", api_name: native_growth_cost_per_subscribe}
+  - {name: native_growth_value_per_subscribe, label: "Native Growth value per subscribe", formula: "native_growth_total_subscribe_value / native_growth_total_subscribe_event_count", api_name: native_growth_value_per_subscribe}
+  - {name: offline_cost_per_crm_event, label: "Cost per CRM Event", formula: "spend / offline_total_crm_events", api_name: offline_cost_per_crm_event}
+  - {name: offline_crm_event_rate, label: "CRM Event Rate (%)", formula: "offline_total_crm_events / clicks * 100", api_name: offline_crm_event_rate}
+  - {name: offline_value_per_crm_event, label: "Value per CRM Event", formula: "offline_crm_event_value / offline_total_crm_events", api_name: offline_value_per_crm_event}
+  - {name: cost_per_offline_shopping_event, label: "Cost per purchase (offline)", formula: "spend / offline_shopping_events", api_name: cost_per_offline_shopping_event}
+  - {name: offline_shopping_event_rate, label: "Unique purchase rate (offline) (%)", formula: "offline_shopping_events / clicks * 100", api_name: offline_shopping_event_rate}
+  - {name: value_per_offline_shopping_event, label: "Value per purchase (offline)", formula: "offline_shopping_events_value / offline_shopping_events", api_name: value_per_offline_shopping_event}
+  - {name: offline_shopping_events_roas, label: "Purchase ROAS (offline)", formula: "offline_shopping_events_value / spend", api_name: offline_shopping_events_roas}
+  - {name: cost_per_offline_contact_event, label: "Cost per contact (offline)", formula: "spend / offline_contact_events", api_name: cost_per_offline_contact_event}
+  - {name: offline_contact_event_rate, label: "Unique contact rate (offline) (%)", formula: "offline_contact_events / clicks * 100", api_name: offline_contact_event_rate}
+  - {name: value_per_offline_contact_event, label: "Value per contact (offline)", formula: "offline_contact_events_value / offline_contact_events", api_name: value_per_offline_contact_event}
+  - {name: cost_per_offline_subscribe_event, label: "Cost per subscription (offline)", formula: "spend / offline_subscribe_events", api_name: cost_per_offline_subscribe_event}
+  - {name: offline_subscribe_event_rate, label: "Unique subscription rate (offline) (%)", formula: "offline_subscribe_events / clicks * 100", api_name: offline_subscribe_event_rate}
+  - {name: value_per_offline_subscribe_event, label: "Value per subscription (offline)", formula: "offline_subscribe_events_value / offline_subscribe_events", api_name: value_per_offline_subscribe_event}
+  - {name: offline_form_event_rate, label: "Unique form submission rate (offline) (%)", formula: "offline_form_events / clicks * 100", api_name: offline_form_event_rate}
+  - {name: cost_per_offline_add_payment_info_event, label: "Cost per payment info add (offline)", formula: "spend / offline_add_payment_info_events", api_name: cost_per_offline_add_payment_info_event}
+  - {name: offline_add_payment_info_event_rate, label: "Unique payment info add rate (offline) (%)", formula: "offline_add_payment_info_events / clicks * 100", api_name: offline_add_payment_info_event_rate}
+  - {name: value_per_offline_add_payment_info_event, label: "Value per payment info add (offline)", formula: "offline_add_payment_info_events_value / offline_add_payment_info_events", api_name: value_per_offline_add_payment_info_event}
+  - {name: cost_per_offline_add_to_cart_event, label: "Cost per add to cart (offline)", formula: "spend / offline_add_to_cart_events", api_name: cost_per_offline_add_to_cart_event}
+  - {name: offline_add_to_cart_event_rate, label: "Unique add to cart rate (offline) (%)", formula: "offline_add_to_cart_events / clicks * 100", api_name: offline_add_to_cart_event_rate}
+  - {name: value_per_offline_add_to_cart_event, label: "Value per add to cart (offline)", formula: "offline_add_to_cart_events_value / offline_add_to_cart_events", api_name: value_per_offline_add_to_cart_event}
+  - {name: cost_per_offline_add_to_wishlist_event, label: "Cost per add to wishlist (offline)", formula: "spend / offline_add_to_wishlist_events", api_name: cost_per_offline_add_to_wishlist_event}
+  - {name: offline_add_to_wishlist_event_rate, label: "Unique add to wishlist rate (offline) (%)", formula: "offline_add_to_wishlist_events / clicks * 100", api_name: offline_add_to_wishlist_event_rate}
+  - {name: value_per_offline_add_to_wishlist_event, label: "Value per add to wishlist (offline)", formula: "offline_add_to_wishlist_events_value / offline_add_to_wishlist_events", api_name: value_per_offline_add_to_wishlist_event}
+  - {name: cost_per_offline_click_button_event, label: "Cost per button click (offline)", formula: "spend / offline_click_button_events", api_name: cost_per_offline_click_button_event}
+  - {name: offline_click_button_event_rate, label: "Unique button click rate (offline) (%)", formula: "offline_click_button_events / clicks * 100", api_name: offline_click_button_event_rate}
+  - {name: value_per_offline_click_button_event, label: "Value per button click (offline)", formula: "offline_click_button_events_value / offline_click_button_events", api_name: value_per_offline_click_button_event}
+  - {name: cost_per_offline_complete_registration_event, label: "Cost per registration (offline)", formula: "spend / offline_complete_registration_events", api_name: cost_per_offline_complete_registration_event}
+  - {name: offline_complete_registration_event_rate, label: "Unique registration rate (offline) (%)", formula: "offline_complete_registration_events / clicks * 100", api_name: offline_complete_registration_event_rate}
+  - {name: value_per_offline_complete_registration_event, label: "Value per registration (offline)", formula: "offline_complete_registration_events_value / offline_complete_registration_events", api_name: value_per_offline_complete_registration_event}
+  - {name: cost_per_offline_download_event, label: "Cost per download (offline)", formula: "spend / offline_download_events", api_name: cost_per_offline_download_event}
+  - {name: offline_download_event_rate, label: "Unique download rate (offline) (%)", formula: "offline_download_events / clicks * 100", api_name: offline_download_event_rate}
+  - {name: value_per_offline_download_event, label: "Value per download (offline)", formula: "offline_download_events_value / offline_download_events", api_name: value_per_offline_download_event}
+  - {name: cost_per_offline_initiate_checkout_event, label: "Cost per checkout initiated (offline)", formula: "spend / offline_initiate_checkout_events", api_name: cost_per_offline_initiate_checkout_event}
+  - {name: offline_initiate_checkout_event_rate, label: "Unique checkout initiation rate (offline) (%)", formula: "offline_initiate_checkout_events / clicks * 100", api_name: offline_initiate_checkout_event_rate}
+  - {name: cost_per_offline_place_order_event, label: "Cost per order placed (offline)", formula: "spend / offline_place_order_events", api_name: cost_per_offline_place_order_event}
+  - {name: offline_place_order_event_rate, label: "Unique orders placed rate (offline) (%)", formula: "offline_place_order_events / clicks * 100", api_name: offline_place_order_event_rate}
+  - {name: value_per_offline_place_order_event, label: "Value per order placed (offline)", formula: "offline_place_order_events_value / offline_place_order_events", api_name: value_per_offline_place_order_event}
+  - {name: offline_search_event_rate, label: "Unique search rate (offline) (%)", formula: "offline_search_events / clicks * 100", api_name: offline_search_event_rate}
+  - {name: cost_per_offline_view_content_event, label: "Cost per content view (offline)", formula: "spend / offline_view_content_events", api_name: cost_per_offline_view_content_event}
+  - {name: offline_view_content_event_rate, label: "Unique content view rate (offline) (%)", formula: "offline_view_content_events / clicks * 100", api_name: offline_view_content_event_rate}
+  - {name: value_per_offline_view_content_event, label: "Value per content view (offline)", formula: "offline_view_content_events_value / offline_view_content_events", api_name: value_per_offline_view_content_event}
+  - {name: offline_cost_per_preferred_lead, label: "Cost per preferred leads (offline)", formula: "spend / offline_preferred_leads", api_name: offline_cost_per_preferred_lead}
+  - {name: offline_preferred_lead_rate, label: "Preferred leads rate (offline) (%)", formula: "offline_preferred_leads / clicks * 100", api_name: offline_preferred_lead_rate}
+  - {name: offline_cost_per_find_location, label: "Cost per find location (offline)", formula: "spend / offline_total_find_location", api_name: offline_cost_per_find_location}
+  - {name: offline_find_location_rate, label: "Find location rate (offline)", formula: "offline_total_find_location / clicks * 100", api_name: offline_find_location_rate}
+  - {name: offline_value_per_find_location, label: "Value per find location (offline)", formula: "offline_total_find_location_value / offline_total_find_location", api_name: offline_value_per_find_location}
+  - {name: offline_cost_per_schedule, label: "Cost per schedule (offline)", formula: "spend / offline_total_schedule", api_name: offline_cost_per_schedule}
+  - {name: offline_schedule_rate, label: "Schedule rate (offline)", formula: "offline_total_schedule / clicks * 100", api_name: offline_schedule_rate}
+  - {name: offline_value_per_schedule, label: "Value per schedule (offline)", formula: "offline_total_schedule_value / offline_total_schedule", api_name: offline_value_per_schedule}
+  - {name: offline_cost_per_customize_product, label: "Cost per customize product (offline)", formula: "spend / offline_total_customize_product", api_name: offline_cost_per_customize_product}
+  - {name: offline_customize_product_rate, label: "Customize product rate (offline)", formula: "offline_total_customize_product / clicks * 100", api_name: offline_customize_product_rate}
+  - {name: offline_value_per_customize_product, label: "Value per customize product (offline)", formula: "offline_total_customize_product_value / offline_total_customize_product", api_name: offline_value_per_customize_product}
+  - {name: offline_cost_per_custom_event, label: "Cost per custom event (offline)", formula: "spend / offline_total_custom_events", api_name: offline_cost_per_custom_event}
+  - {name: offline_custom_event_rate, label: "Custom event rate (offline) (%)", formula: "offline_total_custom_events / clicks * 100", api_name: offline_custom_event_rate}
+  - {name: offline_value_per_custom_event, label: "Value per custom event (offline)", formula: "offline_total_custom_event_value / offline_total_custom_events", api_name: offline_value_per_custom_event}
+  - {name: messaging_cost_per_conversation_tiktok_direct_message, label: "Cost per conversation (TikTok direct message)", formula: "spend / messaging_total_conversation_tiktok_direct_message", api_name: messaging_cost_per_conversation_tiktok_direct_message}
+  - {name: messaging_conversation_rate_tiktok_direct_message, label: "Conversation rate (TikTok direct message) (%)", formula: "messaging_total_conversation_tiktok_direct_message / clicks * 100", api_name: messaging_conversation_rate_tiktok_direct_message}
+  - {name: messaging_cost_per_conversation_instant_messaging_app, label: "Cost per conversation (Instant messaging app)", formula: "spend / messaging_total_conversation_instant_messaging_app", api_name: messaging_cost_per_conversation_instant_messaging_app}
+  - {name: messaging_conversation_rate_instant_messaging_app, label: "Conversation rate (Instant messaging app) (%)", formula: "messaging_total_conversation_instant_messaging_app / clicks * 100", api_name: messaging_conversation_rate_instant_messaging_app}
+  - {name: cost_per_onsite_shopping, label: "Cost per purchase (Shop)", formula: "spend / onsite_shopping", api_name: cost_per_onsite_shopping}
+  - {name: onsite_shopping_rate, label: "Purchase rate (Shop)", formula: "onsite_shopping / clicks * 100", api_name: onsite_shopping_rate}
+  - {name: cost_per_onsite_initiate_checkout_count, label: "Cost per checkout initiated (Shop)", formula: "spend / onsite_initiate_checkout_count", api_name: cost_per_onsite_initiate_checkout_count}
+  - {name: onsite_initiate_checkout_count_rate, label: "Checkout initiation rate (Shop)", formula: "onsite_initiate_checkout_count / clicks * 100", api_name: onsite_initiate_checkout_count_rate}
+  - {name: cost_per_onsite_on_web_detail, label: "Cost per product page view (Shop)", formula: "spend / onsite_on_web_detail", api_name: cost_per_onsite_on_web_detail}
+  - {name: onsite_on_web_detail_rate, label: "Product page view rate (Shop) (%)", formula: "onsite_on_web_detail / clicks * 100", api_name: onsite_on_web_detail_rate}
+  - {name: value_per_onsite_on_web_detail, label: "Value per product page view (Shop)", formula: "total_onsite_on_web_detail_value / onsite_on_web_detail", api_name: value_per_onsite_on_web_detail}
+  - {name: cost_per_onsite_on_web_cart, label: "Cost per add to cart (Shop)", formula: "spend / onsite_on_web_cart", api_name: cost_per_onsite_on_web_cart}
+  - {name: onsite_on_web_cart_rate, label: "Add to cart rate (Shop) (%)", formula: "onsite_on_web_cart / clicks * 100", api_name: onsite_on_web_cart_rate}
+  - {name: value_per_onsite_on_web_cart, label: "Value per add to cart (Shop)", formula: "total_onsite_on_web_cart_value / onsite_on_web_cart", api_name: value_per_onsite_on_web_cart}
+  - {name: cost_per_vta_conversion, label: "Cost per VTA conversion", formula: "spend / vta_conversion", api_name: cost_per_vta_conversion}
+  - {name: cost_per_cta_conversion, label: "Cost per CTA conversion", formula: "spend / cta_conversion", api_name: cost_per_cta_conversion}
+  - {name: cost_per_engaged_view_through_conversion, label: "Cost per EVTA conversion", formula: "spend / engaged_view_through_conversions", api_name: cost_per_engaged_view_through_conversion}
+  - {name: cost_per_vta_app_install, label: "Cost per VTA app install", formula: "spend / vta_app_install", api_name: cost_per_vta_app_install}
+  - {name: cost_per_cta_app_install, label: "Cost per CTA app install", formula: "spend / cta_app_install", api_name: cost_per_cta_app_install}
+  - {name: cost_per_evta_app_install, label: "Cost per EVTA app install", formula: "spend / evta_app_install", api_name: cost_per_evta_app_install}
+  - {name: cost_per_vta_registration, label: "Cost per VTA registration", formula: "spend / vta_registration", api_name: cost_per_vta_registration}
+  - {name: cost_per_cta_registration, label: "Cost per CTA registration", formula: "spend / cta_registration", api_name: cost_per_cta_registration}
+  - {name: cost_per_evta_registration, label: "Cost per EVTA registration", formula: "spend / evta_registration", api_name: cost_per_evta_registration}
+  - {name: cost_per_vta_purchase, label: "Cost per VTA purchase (app)", formula: "spend / vta_purchase", api_name: cost_per_vta_purchase}
+  - {name: cost_per_cta_purchase, label: "Cost per CTA purchase (app)", formula: "spend / cta_purchase", api_name: cost_per_cta_purchase}
+  - {name: cost_per_evta_purchase, label: "Cost per EVTA purchase (app)", formula: "spend / evta_purchase", api_name: cost_per_evta_purchase}
+  - {name: cost_per_vta_payments_completed, label: "Cost per VTA purchase (website)", formula: "spend / vta_complete_payment", api_name: cost_per_vta_payments_completed}
+  - {name: cost_per_evta_payments_completed, label: "Cost per EVTA purchase (website)", formula: "spend / evta_payments_completed", api_name: cost_per_evta_payments_completed}
+  - {name: vta_complete_payment_roas, label: "VTA purchase ROAS", formula: "vta_complete_payment_value / spend", api_name: vta_complete_payment_roas}
+  - {name: skan_cost_per_result, label: "Cost per result (SKAN)", formula: "spend / skan_result", api_name: skan_cost_per_result, description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_result_rate, label: "Result rate (SKAN)", formula: "skan_result / impressions * 100", api_name: skan_result_rate, description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_cost_per_conversion, label: "Cost per conversion (SKAN)", formula: "spend / skan_conversion", api_name: skan_cost_per_conversion, description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_conversion_rate, label: "Conversion rate (SKAN, clicks)", formula: "skan_conversion / clicks * 100", api_name: skan_conversion_rate, description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_conversion_rate_v2, label: "Conversion rate (SKAN)", formula: "skan_conversion / impressions * 100", api_name: skan_conversion_rate_v2, description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_cost_per_app_install, label: "Cost per app install (SKAN)", formula: "spend / skan_app_install", api_name: skan_cost_per_app_install, description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_cost_per_total_registration, label: "Cost per registration (SKAN)", formula: "spend / skan_total_registration", api_name: skan_cost_per_total_registration, description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_cost_per_total_purchase, label: "Cost per purchase (SKAN)", formula: "spend / skan_total_purchase", api_name: skan_cost_per_total_purchase, description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_total_repetitive_active_pay_roas, label: "Purchase ROAS (SKAN)", formula: "skan_total_purchase_value / spend", api_name: skan_total_repetitive_active_pay_roas, description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_cost_per_total_add_to_cart, label: "Cost per add to cart (SKAN)", formula: "spend / skan_total_add_to_cart", api_name: skan_cost_per_total_add_to_cart, description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_cost_per_total_checkout, label: "Cost per checkout (SKAN)", formula: "spend / skan_total_checkout", api_name: skan_cost_per_total_checkout, description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_cost_per_total_view_content, label: "Cost per content view (SKAN)", formula: "spend / skan_total_view_content", api_name: skan_cost_per_total_view_content, description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_cost_per_total_add_to_wishlist, label: "Cost per add to wishlist (SKAN)", formula: "spend / skan_total_add_to_wishlist", api_name: skan_cost_per_total_add_to_wishlist, description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_cost_per_total_complete_tutorial, label: "Cost per tutorial completed (SKAN)", formula: "spend / skan_total_complete_tutorial", api_name: skan_cost_per_total_complete_tutorial, description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_cost_per_total_create_group, label: "Cost per group created (SKAN)", formula: "spend / skan_total_create_group", api_name: skan_cost_per_total_create_group, description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_cost_per_total_join_group, label: "Cost per group join (SKAN)", formula: "spend / skan_total_join_group", api_name: skan_cost_per_total_join_group, description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_cost_per_total_create_gamerole, label: "Cost per role created (SKAN)", formula: "spend / skan_total_create_gamerole", api_name: skan_cost_per_total_create_gamerole, description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_cost_per_total_spend_credits, label: "Cost per credit spend (SKAN)", formula: "spend / skan_total_spend_credits", api_name: skan_cost_per_total_spend_credits, description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_cost_per_total_achieve_level, label: "Cost per level achieved (SKAN)", formula: "spend / skan_total_achieve_level", api_name: skan_cost_per_total_achieve_level, description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_cost_per_total_unlock_achievement, label: "Cost per achievement unlocked (SKAN)", formula: "spend / skan_total_unlock_achievement", api_name: skan_cost_per_total_unlock_achievement, description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_cost_per_total_sales_lead, label: "Cost per lead generated (SKAN)", formula: "spend / skan_total_sales_lead", api_name: skan_cost_per_total_sales_lead, description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_cost_per_total_in_app_ad_click, label: "Cost per in-app ad click (SKAN)", formula: "spend / skan_total_in_app_ad_click", api_name: skan_cost_per_total_in_app_ad_click, description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_cost_per_total_in_app_ad_impr, label: "Cost per in-app ad impression (SKAN)", formula: "spend / skan_total_in_app_ad_impr", api_name: skan_cost_per_total_in_app_ad_impr, description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_cost_per_total_loan_apply, label: "Cost per loan application (SKAN)", formula: "spend / skan_total_loan_apply", api_name: skan_cost_per_total_loan_apply, description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_cost_per_total_loan_credit, label: "Cost per loan approval (SKAN)", formula: "spend / skan_total_loan_credit", api_name: skan_cost_per_total_loan_credit, description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_cost_per_total_loan_disbursement, label: "Cost per loan disbursal (SKAN)", formula: "spend / skan_total_loan_disbursement", api_name: skan_cost_per_total_loan_disbursement, description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_cost_per_total_login, label: "Cost per login (SKAN)", formula: "spend / skan_total_login", api_name: skan_cost_per_total_login, description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_cost_per_total_ratings, label: "Cost per rating (SKAN)", formula: "spend / skan_total_ratings", api_name: skan_cost_per_total_ratings, description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_cost_per_total_start_trial, label: "Cost per trial started (SKAN)", formula: "spend / skan_total_start_trial", api_name: skan_cost_per_total_start_trial, description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_cost_per_total_subscribe, label: "Cost per subscription (SKAN)", formula: "spend / skan_total_subscribe", api_name: skan_cost_per_total_subscribe, description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_cost_per_vta_conversion, label: "Cost per VTA conversion (SKAN)", formula: "spend / skan_vta_conversion", api_name: skan_cost_per_vta_conversion, description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_cost_per_vta_app_install, label: "Cost per VTA app install (SKAN)", formula: "spend / skan_vta_app_install", api_name: skan_cost_per_vta_app_install, description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_cost_per_vta_registration, label: "Cost per VTA registration (SKAN)", formula: "spend / skan_vta_registration", api_name: skan_cost_per_vta_registration, description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_cost_per_vta_purchase, label: "Cost per VTA purchase (SKAN)", formula: "spend / skan_vta_purchase", api_name: skan_cost_per_vta_purchase, description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_cost_per_cta_conversion, label: "Cost per CTA conversion (SKAN)", formula: "spend / skan_cta_conversion", api_name: skan_cost_per_cta_conversion, description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_cost_per_cta_app_install, label: "Cost per CTA app install (SKAN)", formula: "spend / skan_cta_app_install", api_name: skan_cost_per_cta_app_install, description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_cost_per_cta_registration, label: "Cost per CTA registration (SKAN)", formula: "spend / skan_cta_registration", api_name: skan_cost_per_cta_registration, description: "SKAN Dedicated Campaigns only."}
+  - {name: skan_cost_per_cta_purchase, label: "Cost per CTA purchase (SKAN)", formula: "spend / skan_cta_purchase", api_name: skan_cost_per_cta_purchase, description: "SKAN Dedicated Campaigns only."}
+# Names TikTok lists that we deliberately don't offer.
+excluded:
+  - {name: stat_time_hour, why: "Rows are one per day; hourly rows break the day-based reload."}
+  - {name: ad_id_v2, why: "Alternative ad id; cannot combine with ad_id, which every ad row has."}
+  - {name: pricing_category, why: "TikTok marks it deprecated."}
+  - {name: cash_spend, why: "Advertiser level only; our levels are campaign, ad group, ad."}
+  - {name: voucher_spend, why: "Advertiser level only; our levels are campaign, ad group, ad."}
+  - {name: page_browse_view, why: "TikTok marks it deprecated."}
+  - {name: cost_per_page_browse_view, why: "TikTok marks it deprecated."}
+  - {name: page_browse_view_rate, why: "TikTok marks it deprecated."}
+  - {name: total_page_browse_view_value, why: "TikTok marks it deprecated."}
+  - {name: value_per_page_browse_view, why: "TikTok marks it deprecated."}
+  - {name: product_details_page_browse, why: "TikTok marks it deprecated."}
+  - {name: cost_per_product_details_page_browse, why: "TikTok marks it deprecated."}
+  - {name: product_details_page_browse_rate, why: "TikTok marks it deprecated."}
+  - {name: value_per_product_details_page_browse, why: "TikTok marks it deprecated."}
+  - {name: total_product_details_page_browse_value, why: "TikTok marks it deprecated."}
+  - {name: rf_campaign_type, why: "Reach & Frequency campaign type; reach-frequency reports."}
+  - {name: bucket_id, why: "Reach and Frequency bucket: an allowlist-only dimension TikTok gives only to accounts it enables (refused, 2026-11-21)"}
+  - {name: skan_click_time_cost_per_conversionn, why: "Misspelled in TikTok's docs; the API refuses it (\"Invalid metric fields: CPA (SKAN click time)\", 2026-11-21)"}
+  - {name: cost, why: "Valid only beside bucket_id (Reach and Frequency buckets of audience reports); spend is every row's cost."}
+# The wizard's presets: Basic Data is production's data_schemas/schemas[tiktok_ads] (copied
+# 2026-11-12); the Audience presets are new (2026-11-13). `fields` is stored as the pipeline's
+# schema_fields.
+presets:
+  - name: Basic Data
+    fields:
+      dimensions: [campaign_id]
+      metrics: [campaign_name, clicks, conversion, currency, impressions, spend]
+  - name: Audience by Age and Gender
+    fields:
+      dimensions: [campaign_id, age, gender]
+      metrics: [campaign_name, currency, impressions, clicks, spend, conversion]
+  - name: Audience by Country
+    fields:
+      dimensions: [campaign_id, country_code]
+      metrics: [campaign_name, currency, impressions, clicks, spend, conversion]
+  - name: Video Performance
+    fields:
+      dimensions: [campaign_id]
+      metrics: [campaign_name, currency, impressions, spend, video_play_actions, video_watched_2s, video_watched_6s, video_views_p25, video_views_p50, video_views_p75, video_views_p100]
+  - name: Engagement
+    fields:
+      dimensions: [campaign_id]
+      metrics: [campaign_name, currency, impressions, reach, likes, comments, shares, follows, profile_visits]
+  # The first preset of a level is what the wizard starts from, and the probe adds each field to
+  # it: it stays the broad performance report.
+  - name: Ad Group Performance
+    level: ad_group
+    fields:
+      dimensions: [campaign_id, adgroup_id]
+      metrics: [campaign_name, adgroup_name, currency, impressions, clicks, spend, conversion]
+  - name: Ad Group Video
+    level: ad_group
+    fields:
+      dimensions: [campaign_id, adgroup_id]
+      metrics: [campaign_name, adgroup_name, currency, impressions, spend, video_play_actions, video_watched_2s, video_watched_6s, video_views_p25, video_views_p50, video_views_p75, video_views_p100]
+  - name: Ad Group by Age and Gender
+    level: ad_group
+    fields:
+      dimensions: [campaign_id, adgroup_id, age, gender]
+      metrics: [campaign_name, adgroup_name, currency, impressions, clicks, spend, conversion]
+  - name: Ad Performance
+    level: ad
+    fields:
+      dimensions: [campaign_id, adgroup_id, ad_id]
+      metrics: [campaign_name, adgroup_name, ad_name, currency, impressions, clicks, spend, conversion]
+  - name: Ad Video
+    level: ad
+    fields:
+      dimensions: [campaign_id, adgroup_id, ad_id]
+      metrics: [campaign_name, adgroup_name, ad_name, currency, impressions, spend, video_play_actions, video_watched_2s, video_watched_6s, video_views_p25, video_views_p50, video_views_p75, video_views_p100]
+  - name: Ad Engagement
+    level: ad
+    fields:
+      dimensions: [campaign_id, adgroup_id, ad_id]
+      metrics: [campaign_name, adgroup_name, ad_name, currency, impressions, reach, likes, comments, shares, follows, profile_visits]
+  - name: Ad by Age and Gender
+    level: ad
+    fields:
+      dimensions: [campaign_id, adgroup_id, ad_id, age, gender]
+      metrics: [campaign_name, adgroup_name, ad_name, currency, impressions, clicks, spend, conversion]

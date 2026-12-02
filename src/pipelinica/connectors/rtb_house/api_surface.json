@@ -1,0 +1,600 @@
+{
+ "source": "https://api.panel.rtbhouse.com/api/docs/openapi.yaml (RTB House's public OpenAPI description of the Client's panel API, v5)",
+ "reviewed": "2026-11-27, by hand from the file above (20 GET operations); edit by hand, not generated",
+ "operations": [
+  {
+   "name": "GetHealthcheck",
+   "kind": "read",
+   "method": "GET",
+   "path": "/healthcheck",
+   "summary": "Whether the RTB House API is up",
+   "doc": "https://api.panel.rtbhouse.com/api/docs/openapi.yaml#/paths/~1healthcheck/get",
+   "query": []
+  },
+  {
+   "name": "GetUserInfo",
+   "kind": "read",
+   "method": "GET",
+   "path": "/user/info",
+   "summary": "The connection's permissions (nothing else of the user is shown)",
+   "doc": "https://api.panel.rtbhouse.com/api/docs/openapi.yaml#/paths/~1user~1info/get",
+   "query": []
+  },
+  {
+   "name": "ListAdvertisers",
+   "kind": "read",
+   "method": "GET",
+   "path": "/advertisers",
+   "summary": "The granted advertiser (the login may reach others; they are not shown)",
+   "doc": "https://api.panel.rtbhouse.com/api/docs/openapi.yaml#/paths/~1advertisers/get",
+   "query": [
+    {
+     "name": "isArchived",
+     "type": "bool"
+    }
+   ]
+  },
+  {
+   "name": "GetAdvertiser",
+   "kind": "read",
+   "method": "GET",
+   "path": "/advertisers/{hash}",
+   "summary": "The granted advertiser's details (status, currency, rate card, budget limits when permitted)",
+   "doc": "https://api.panel.rtbhouse.com/api/docs/openapi.yaml#/paths/~1advertisers~1{hash}/get",
+   "query": []
+  },
+  {
+   "name": "GetAdvertiserClient",
+   "kind": "read",
+   "method": "GET",
+   "path": "/advertisers/{hash}/client",
+   "summary": "The advertiser's client (company name only; address, VAT number and e-mail are left out)",
+   "doc": "https://api.panel.rtbhouse.com/api/docs/openapi.yaml#/paths/~1advertisers~1{hash}~1client/get",
+   "query": []
+  },
+  {
+   "name": "ListOfferCategories",
+   "kind": "read",
+   "method": "GET",
+   "path": "/advertisers/{hash}/offer-categories",
+   "summary": "The advertiser's offer categories",
+   "doc": "https://api.panel.rtbhouse.com/api/docs/openapi.yaml#/paths/~1advertisers~1{hash}~1offer-categories/get",
+   "query": []
+  },
+  {
+   "name": "ListOffers",
+   "kind": "read",
+   "method": "GET",
+   "path": "/advertisers/{hash}/offers",
+   "summary": "The advertiser's offers (custom properties are left out)",
+   "doc": "https://api.panel.rtbhouse.com/api/docs/openapi.yaml#/paths/~1advertisers~1{hash}~1offers/get",
+   "query": [
+    {
+     "name": "name",
+     "type": "text"
+    },
+    {
+     "name": "categoryIds",
+     "type": "text",
+     "join": ","
+    },
+    {
+     "name": "identifiers",
+     "type": "text",
+     "join": ","
+    },
+    {
+     "name": "limit",
+     "type": "int"
+    }
+   ]
+  },
+  {
+   "name": "ListCampaigns",
+   "kind": "read",
+   "method": "GET",
+   "path": "/advertisers/{hash}/campaigns",
+   "summary": "The advertiser's campaigns, with status",
+   "doc": "https://api.panel.rtbhouse.com/api/docs/openapi.yaml#/paths/~1advertisers~1{hash}~1campaigns/get",
+   "query": [
+    {
+     "name": "excludeArchived",
+     "type": "bool"
+    }
+   ]
+  },
+  {
+   "name": "ListBills",
+   "kind": "read",
+   "method": "GET",
+   "path": "/advertisers/{hash}/billing",
+   "summary": "The advertiser's billing records (balance, credits and debits per day)",
+   "doc": "https://api.panel.rtbhouse.com/api/docs/openapi.yaml#/paths/~1advertisers~1{hash}~1billing/get",
+   "query": [
+    {
+     "name": "dayFrom",
+     "type": "date"
+    },
+    {
+     "name": "dayTo",
+     "type": "date"
+    }
+   ]
+  },
+  {
+   "name": "ListCreatives",
+   "kind": "read",
+   "method": "GET",
+   "path": "/advertisers/{hash}/rtb-creatives",
+   "summary": "The advertiser's RTB creatives",
+   "doc": "https://api.panel.rtbhouse.com/api/docs/openapi.yaml#/paths/~1advertisers~1{hash}~1rtb-creatives/get",
+   "query": [
+    {
+     "name": "subcampaigns",
+     "type": "text"
+    },
+    {
+     "name": "activeOnly",
+     "type": "bool"
+    }
+   ]
+  },
+  {
+   "name": "ListConversions",
+   "kind": "read",
+   "method": "GET",
+   "path": "/advertisers/{hash}/conversions",
+   "summary": "The advertiser's conversions (cookie hashes and conversion identifiers are left out); paged with a cursor",
+   "doc": "https://api.panel.rtbhouse.com/api/docs/openapi.yaml#/paths/~1advertisers~1{hash}~1conversions/get",
+   "query": [
+    {
+     "name": "cursor",
+     "type": "text"
+    },
+    {
+     "name": "limit",
+     "type": "int"
+    },
+    {
+     "name": "dayFrom",
+     "type": "date",
+     "required": true
+    },
+    {
+     "name": "dayTo",
+     "type": "date",
+     "required": true
+    },
+    {
+     "name": "countConvention",
+     "type": "text",
+     "enum": [
+      "ATTRIBUTED",
+      "POST_VIEW",
+      "ALL_POST_CLICK",
+      "ALL_CONVERSIONS"
+     ],
+     "required": true
+    },
+    {
+     "name": "subcampaigns",
+     "type": "text",
+     "join": "-"
+    },
+    {
+     "name": "sortBy",
+     "type": "text",
+     "enum": [
+      "conversionTime",
+      "conversionValue",
+      "commissionValue",
+      "lastClickTime",
+      "lastImpressionTime"
+     ]
+    },
+    {
+     "name": "sortDirection",
+     "type": "text",
+     "enum": [
+      "DESC",
+      "ASC"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "GetRtbStats",
+   "kind": "read",
+   "method": "GET",
+   "path": "/advertisers/{hash}/rtb-stats",
+   "summary": "RTB stats grouped by days, subcampaigns and more (the report run_report also gives)",
+   "doc": "https://api.panel.rtbhouse.com/api/docs/openapi.yaml#/paths/~1advertisers~1{hash}~1rtb-stats/get",
+   "query": [
+    {
+     "name": "dayFrom",
+     "type": "date",
+     "required": true
+    },
+    {
+     "name": "dayTo",
+     "type": "date",
+     "required": true
+    },
+    {
+     "name": "groupBy",
+     "type": "text",
+     "join": "-",
+     "required": true
+    },
+    {
+     "name": "metrics",
+     "type": "text",
+     "join": "-",
+     "required": true
+    },
+    {
+     "name": "countConvention",
+     "type": "text",
+     "enum": [
+      "ATTRIBUTED",
+      "POST_VIEW",
+      "ALL_POST_CLICK",
+      "ALL_CONVERSIONS"
+     ]
+    },
+    {
+     "name": "utcOffsetHours",
+     "type": "int"
+    },
+    {
+     "name": "subcampaigns",
+     "type": "text",
+     "join": "-"
+    },
+    {
+     "name": "userSegments",
+     "type": "text",
+     "join": "-"
+    },
+    {
+     "name": "deviceTypes",
+     "type": "text",
+     "enum": [
+      "PC",
+      "MOBILE",
+      "PHONE",
+      "TABLET",
+      "TV",
+      "GAME_CONSOLE",
+      "OTHER",
+      "UNKNOWN"
+     ]
+    },
+    {
+     "name": "creativeNamesFamilies",
+     "type": "text",
+     "join": "-"
+    }
+   ]
+  },
+  {
+   "name": "GetSummaryStats",
+   "kind": "read",
+   "method": "GET",
+   "path": "/advertisers/{hash}/summary-stats",
+   "summary": "The advertiser's summary stats",
+   "doc": "https://api.panel.rtbhouse.com/api/docs/openapi.yaml#/paths/~1advertisers~1{hash}~1summary-stats/get",
+   "query": [
+    {
+     "name": "dayFrom",
+     "type": "date",
+     "required": true
+    },
+    {
+     "name": "dayTo",
+     "type": "date",
+     "required": true
+    },
+    {
+     "name": "groupBy",
+     "type": "text",
+     "join": "-",
+     "required": true
+    },
+    {
+     "name": "metrics",
+     "type": "text",
+     "join": "-",
+     "required": true
+    },
+    {
+     "name": "countConvention",
+     "type": "text",
+     "enum": [
+      "ATTRIBUTED",
+      "POST_VIEW",
+      "ALL_POST_CLICK",
+      "ALL_CONVERSIONS"
+     ]
+    },
+    {
+     "name": "utcOffsetHours",
+     "type": "int"
+    },
+    {
+     "name": "subcampaigns",
+     "type": "text",
+     "join": "-"
+    },
+    {
+     "name": "deviceTypes",
+     "type": "text",
+     "enum": [
+      "PC",
+      "MOBILE",
+      "PHONE",
+      "TABLET",
+      "TV",
+      "GAME_CONSOLE",
+      "OTHER",
+      "UNKNOWN"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "GetAdvertisersSummaryStats",
+   "kind": "read",
+   "method": "GET",
+   "path": "/advertisers-summary-stats",
+   "summary": "Summary stats, for the granted advertiser only",
+   "doc": "https://api.panel.rtbhouse.com/api/docs/openapi.yaml#/paths/~1advertisers-summary-stats/get",
+   "query": [
+    {
+     "name": "campaignType",
+     "type": "text",
+     "enum": [
+      "PERFORMANCE",
+      "BRANDING"
+     ],
+     "required": true
+    },
+    {
+     "name": "dayFrom",
+     "type": "date",
+     "required": true
+    },
+    {
+     "name": "dayTo",
+     "type": "date",
+     "required": true
+    },
+    {
+     "name": "groupBy",
+     "type": "text",
+     "join": "-",
+     "required": true
+    },
+    {
+     "name": "metrics",
+     "type": "text",
+     "join": "-",
+     "required": true
+    },
+    {
+     "name": "countConvention",
+     "type": "text",
+     "enum": [
+      "ATTRIBUTED",
+      "POST_VIEW",
+      "ALL_POST_CLICK",
+      "ALL_CONVERSIONS"
+     ]
+    },
+    {
+     "name": "utcOffsetHours",
+     "type": "int"
+    },
+    {
+     "name": "currency",
+     "type": "text"
+    },
+    {
+     "name": "subcampaigns",
+     "type": "text",
+     "join": "-"
+    },
+    {
+     "name": "userSegments",
+     "type": "text",
+     "join": "-"
+    },
+    {
+     "name": "deviceTypes",
+     "type": "text",
+     "enum": [
+      "PC",
+      "MOBILE",
+      "PHONE",
+      "TABLET",
+      "TV",
+      "GAME_CONSOLE",
+      "OTHER",
+      "UNKNOWN"
+     ]
+    }
+   ],
+   "forced": {
+    "advertisers": "granted"
+   }
+  },
+  {
+   "name": "ListRateCards",
+   "kind": "read",
+   "method": "GET",
+   "path": "/advertisers/{hash}/rate-cards",
+   "summary": "The advertiser's rate cards",
+   "doc": "https://api.panel.rtbhouse.com/api/docs/openapi.yaml#/paths/~1advertisers~1{hash}~1rate-cards/get",
+   "query": []
+  },
+  {
+   "name": "GetLastSeenTagsStats",
+   "kind": "read",
+   "method": "GET",
+   "path": "/advertisers/{hash}/last-seen-tags-stats",
+   "summary": "When the advertiser's tags were last seen",
+   "doc": "https://api.panel.rtbhouse.com/api/docs/openapi.yaml#/paths/~1advertisers~1{hash}~1last-seen-tags-stats/get",
+   "query": [
+    {
+     "name": "dayFrom",
+     "type": "date",
+     "required": true
+    },
+    {
+     "name": "dayTo",
+     "type": "date",
+     "required": true
+    },
+    {
+     "name": "subcampaigns",
+     "type": "text",
+     "join": "-"
+    }
+   ]
+  },
+  {
+   "name": "GetWinRateStats",
+   "kind": "read",
+   "method": "GET",
+   "path": "/advertisers/{hash}/win-rate-stats",
+   "summary": "Auction win rate",
+   "doc": "https://api.panel.rtbhouse.com/api/docs/openapi.yaml#/paths/~1advertisers~1{hash}~1win-rate-stats/get",
+   "query": [
+    {
+     "name": "dayFrom",
+     "type": "date",
+     "required": true
+    },
+    {
+     "name": "dayTo",
+     "type": "date",
+     "required": true
+    },
+    {
+     "name": "subcampaigns",
+     "type": "text",
+     "join": "-"
+    }
+   ]
+  },
+  {
+   "name": "GetTopHostsStats",
+   "kind": "read",
+   "method": "GET",
+   "path": "/advertisers/{hash}/top-hosts-stats",
+   "summary": "Top hosts by impressions or clicks",
+   "doc": "https://api.panel.rtbhouse.com/api/docs/openapi.yaml#/paths/~1advertisers~1{hash}~1top-hosts-stats/get",
+   "query": [
+    {
+     "name": "dayFrom",
+     "type": "date",
+     "required": true
+    },
+    {
+     "name": "dayTo",
+     "type": "date",
+     "required": true
+    },
+    {
+     "name": "subcampaigns",
+     "type": "text",
+     "join": "-"
+    },
+    {
+     "name": "rankedBy",
+     "type": "text",
+     "enum": [
+      "IMPS",
+      "CLICKS"
+     ],
+     "required": true
+    }
+   ]
+  },
+  {
+   "name": "GetTopInAppsStats",
+   "kind": "read",
+   "method": "GET",
+   "path": "/advertisers/{hash}/top-in-apps-stats",
+   "summary": "Top in-apps by impressions or clicks",
+   "doc": "https://api.panel.rtbhouse.com/api/docs/openapi.yaml#/paths/~1advertisers~1{hash}~1top-in-apps-stats/get",
+   "query": [
+    {
+     "name": "dayFrom",
+     "type": "date",
+     "required": true
+    },
+    {
+     "name": "dayTo",
+     "type": "date",
+     "required": true
+    },
+    {
+     "name": "subcampaigns",
+     "type": "text",
+     "join": "-"
+    },
+    {
+     "name": "rankedBy",
+     "type": "text",
+     "enum": [
+      "IMPS",
+      "CLICKS"
+     ],
+     "required": true
+    }
+   ]
+  },
+  {
+   "name": "GetRtbDeduplicationStats",
+   "kind": "read",
+   "method": "GET",
+   "path": "/advertisers/{hash}/rtb-deduplication-stats",
+   "summary": "RTB deduplication stats",
+   "doc": "https://api.panel.rtbhouse.com/api/docs/openapi.yaml#/paths/~1advertisers~1{hash}~1rtb-deduplication-stats/get",
+   "query": [
+    {
+     "name": "dayFrom",
+     "type": "date",
+     "required": true
+    },
+    {
+     "name": "dayTo",
+     "type": "date",
+     "required": true
+    },
+    {
+     "name": "subcampaigns",
+     "type": "text",
+     "join": "-"
+    },
+    {
+     "name": "groupBy",
+     "type": "text",
+     "join": "-",
+     "required": true
+    },
+    {
+     "name": "userSegments",
+     "type": "text",
+     "join": "-"
+    }
+   ]
+  }
+ ],
+ "denied": {
+  "RotateCurrentToken": "POST /tokens/current/rotate replaces the connection's API token, which would break the stored login",
+  "UpdateAdvertiserStatus": "not a generic call: only the typed action set_advertiser_status makes it",
+  "UpdateCampaignStatus": "not a generic call: only the typed action set_campaign_status makes it"
+ }
+}

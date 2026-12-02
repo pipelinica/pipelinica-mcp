@@ -1,0 +1,518 @@
+# Every dimension and metric of the GA4 Data API (v1beta) that a daily report can hold, named
+# after Google's apiName in snake case; `api_name` is Google's name, `label` the GA4 UI's. The
+# list is Google's API schema page (developers.google.com/analytics/devguides/reporting/data/v1/
+# api-schema, read 2026-11-19); metric types are the metadata endpoint's (properties/0/
+# metadata). Every row carries `date`, the day in the property's time zone.
+# Google checks which fields combine (`check()` runs the report for one day).
+# GA4 takes at most 10 metrics in one report ("Requests are limited to 10 metrics", seen
+# 2026-11-22) and 9 dimensions, the date (or the week, month or year of a longer row) among them
+# (8 picked beside the date taken, 9 refused: "Requests are limited to 9 dimensions within a
+# nested request", staging 2026-11-22): the picker stops there (owner, 2026-11-22).
+max_metrics: 10
+max_dimensions: 9
+fields:
+  - {name: date, type: date, description: "The day, in the property's time zone", always: true}
+  - {name: achievement_id, type: string, label: "Achievement ID", api_name: achievementId, description: "The achievement ID in a game for an event.", category: "Event"}
+  - {name: ad_format, type: string, label: "Ad format", api_name: adFormat, description: "Describes the way ads looked and where they were located.", category: "Publisher ads"}
+  - {name: ad_source_name, type: string, label: "Ad source", api_name: adSourceName, description: "The source network that served the ad.", category: "Publisher ads"}
+  - {name: ad_unit_name, type: string, label: "Ad unit", api_name: adUnitName, description: "The name you chose to describe this Ad unit.", category: "Publisher ads"}
+  - {name: app_version, type: string, label: "App version", api_name: appVersion, description: "The app's versionName (Android) or short bundle version (iOS).", category: "Platform / device"}
+  - {name: audience_id, type: string, label: "Audience ID", api_name: audienceId, description: "The numeric identifier of an Audience.", category: "User"}
+  - {name: audience_name, type: string, label: "Audience name", api_name: audienceName, description: "The given name of an Audience.", category: "User"}
+  - {name: audience_resource_name, type: string, label: "Audience resource name", api_name: audienceResourceName, description: "The resource name of this audience.", category: "User"}
+  - {name: branding_interest, type: string, label: "Interests", api_name: brandingInterest, description: "Interests demonstrated by users who are higher in the shopping funnel.", category: "User"}
+  - {name: browser, type: string, label: "Browser", description: "The browsers used to view your website.", popular: true}
+  - {name: browser_version, type: string, label: "Browser version", api_name: browserVersion, description: "The version of the browser from which the user activity originated.", category: "Platform / device"}
+  - {name: campaign_id, type: string, label: "Campaign ID", api_name: campaignId, description: "The identifier of the marketing campaign.", category: "Traffic source (key event)"}
+  - {name: campaign_name, type: string, label: "Campaign", api_name: campaignName, description: "The name of the marketing campaign.", category: "Traffic source (key event)"}
+  - {name: character, type: string, label: "Character", description: "The player character in a game for an event.", category: "Event"}
+  - {name: city, type: string, label: "City", description: "The city from which the user activity originated.", popular: true}
+  - {name: city_id, type: string, label: "City ID", api_name: cityId, description: "The geographic ID of the city from which the user activity originated, derived from their IP address.", category: "Geography"}
+  - {name: cm360_account_id, type: string, label: "CM360 account ID", api_name: cm360AccountId, description: "The CM360 Account ID that led to the key event.", category: "Campaign Manager 360"}
+  - {name: cm360_account_name, type: string, label: "CM360 account name", api_name: cm360AccountName, description: "The CM360 Account Name that led to the key event.", category: "Campaign Manager 360"}
+  - {name: cm360_advertiser_id, type: string, label: "CM360 advertiser ID", api_name: cm360AdvertiserId, description: "The CM360 Advertiser ID that led to the key event.", category: "Campaign Manager 360"}
+  - {name: cm360_advertiser_name, type: string, label: "CM360 advertiser name", api_name: cm360AdvertiserName, description: "The CM360 Advertiser Name that led to the key event.", category: "Campaign Manager 360"}
+  - {name: cm360_campaign_id, type: string, label: "CM360 campaign ID", api_name: cm360CampaignId, description: "The CM360 Campaign ID that led to the key event.", category: "Campaign Manager 360"}
+  - {name: cm360_campaign_name, type: string, label: "CM360 campaign name", api_name: cm360CampaignName, description: "The CM360 Campaign Name that led to the key event.", category: "Campaign Manager 360"}
+  - {name: cm360_creative_format, type: string, label: "CM360 creative format", api_name: cm360CreativeFormat, description: "The CM360 Creative Format that led to the key event.", category: "Campaign Manager 360"}
+  - {name: cm360_creative_id, type: string, label: "CM360 creative ID", api_name: cm360CreativeId, description: "The CM360 Creative ID that led to the key event.", category: "Campaign Manager 360"}
+  - {name: cm360_creative_name, type: string, label: "CM360 creative name", api_name: cm360CreativeName, description: "The CM360 Creative Name that led to the key event.", category: "Campaign Manager 360"}
+  - {name: cm360_creative_type, type: string, label: "CM360 creative type", api_name: cm360CreativeType, description: "The CM360 Creative Type that led to the key event.", category: "Campaign Manager 360"}
+  - {name: cm360_creative_type_id, type: string, label: "CM360 creative type ID", api_name: cm360CreativeTypeId, description: "The CM360 Creative Type ID that led to the key event.", category: "Campaign Manager 360"}
+  - {name: cm360_creative_version, type: string, label: "CM360 creative version", api_name: cm360CreativeVersion, description: "The CM360 Creative Version that led to the key event.", category: "Campaign Manager 360"}
+  - {name: cm360_medium, type: string, label: "CM360 medium", api_name: cm360Medium, description: "The CM360 Medium that led to the key event.", category: "Campaign Manager 360"}
+  - {name: cm360_placement_cost_structure, type: string, label: "CM360 placement cost structure", api_name: cm360PlacementCostStructure, description: "The CM360 Placement Cost Structure that led to the key event.", category: "Campaign Manager 360"}
+  - {name: cm360_placement_id, type: string, label: "CM360 placement ID", api_name: cm360PlacementId, description: "The CM360 Placement ID that led to the key event.", category: "Campaign Manager 360"}
+  - {name: cm360_placement_name, type: string, label: "CM360 placement name", api_name: cm360PlacementName, description: "The CM360 Placement Name that led to the key event.", category: "Campaign Manager 360"}
+  - {name: cm360_rendering_id, type: string, label: "CM360 rendering ID", api_name: cm360RenderingId, description: "The CM360 Rendering ID that led to the key event.", category: "Campaign Manager 360"}
+  - {name: cm360_site_id, type: string, label: "CM360 site ID", api_name: cm360SiteId, description: "The CM360 Site ID that led to the key event.", category: "Campaign Manager 360"}
+  - {name: cm360_site_name, type: string, label: "CM360 site name", api_name: cm360SiteName, description: "The CM360 Site Name that led to the key event.", category: "Campaign Manager 360"}
+  - {name: cm360_source, type: string, label: "CM360 source", api_name: cm360Source, description: "The CM360 Source that led to the key event.", category: "Campaign Manager 360"}
+  - {name: cm360_source_medium, type: string, label: "CM360 source / medium", api_name: cm360SourceMedium, description: "The CM360 Source Medium that led to the key event.", category: "Campaign Manager 360"}
+  - {name: content_group, type: string, label: "Content group", api_name: contentGroup, description: "A category that applies to items of published content.", category: "Page / screen"}
+  - {name: content_id, type: string, label: "Content ID", api_name: contentId, description: "The identifier of the selected content.", category: "Page / screen"}
+  - {name: content_type, type: string, label: "Content type", api_name: contentType, description: "The category of the selected content.", category: "Page / screen"}
+  - {name: continent, type: string, label: "Continent", description: "The continent from which the user activity originated.", category: "Geography"}
+  - {name: continent_id, type: string, label: "Continent ID", api_name: continentId, description: "The geographic ID of the continent from which the user activity originated, derived from their IP address.", category: "Geography"}
+  - {name: country, type: string, label: "Country", description: "The country from which the user activity originated.", popular: true}
+  - {name: country_id, type: string, label: "Country ID", api_name: countryId, description: "The geographic ID of the country from which the user activity originated, derived from their IP address.", category: "Geography"}
+  - {name: currency_code, type: string, label: "Currency", api_name: currencyCode, description: "The local currency code (based on ISO 4217 standard) of the eCommerce event.", category: "Ecommerce"}
+  - {name: day, type: string, label: "Day", description: "The day of the month, a two-digit number from 01 to 31.", category: "Time"}
+  - {name: day_of_week, type: string, label: "Day of week", api_name: dayOfWeek, description: "The day of the week as a number.", category: "Time"}
+  - {name: day_of_week_name, type: string, label: "Day of week name", api_name: dayOfWeekName, description: "The day of the week in English.", category: "Time"}
+  - {name: default_channel_group, type: string, label: "Default channel group", api_name: defaultChannelGroup, description: "The default channel group (such as Organic Search or Paid Social) of the key event, based mostly on source and medium.", category: "Traffic source (key event)"}
+  - {name: device_category, type: string, label: "Device category", api_name: deviceCategory, description: "The type of device: Desktop, Tablet, or Mobile.", popular: true}
+  - {name: device_model, type: string, label: "Device model", api_name: deviceModel, description: "The mobile device model (example: iPhone 10,6).", category: "Platform / device"}
+  - {name: dv360_advertiser_id, type: string, label: "DV360 advertiser ID", api_name: dv360AdvertiserId, description: "The DV360 Advertiser ID that led to the key event.", category: "Display & Video 360"}
+  - {name: dv360_advertiser_name, type: string, label: "DV360 advertiser name", api_name: dv360AdvertiserName, description: "The DV360 Advertiser Name that led to the key event.", category: "Display & Video 360"}
+  - {name: dv360_campaign_id, type: string, label: "DV360 campaign ID", api_name: dv360CampaignId, description: "The DV360 Campaign ID that led to the key event.", category: "Display & Video 360"}
+  - {name: dv360_campaign_name, type: string, label: "DV360 campaign name", api_name: dv360CampaignName, description: "The DV360 Campaign Name that led to the key event.", category: "Display & Video 360"}
+  - {name: dv360_creative_format, type: string, label: "DV360 creative format", api_name: dv360CreativeFormat, description: "The DV360 Creative Format that led to the key event.", category: "Display & Video 360"}
+  - {name: dv360_creative_id, type: string, label: "DV360 creative ID", api_name: dv360CreativeId, description: "The DV360 Creative ID that led to the key event.", category: "Display & Video 360"}
+  - {name: dv360_creative_name, type: string, label: "DV360 creative name", api_name: dv360CreativeName, description: "The DV360 Creative Name that led to the key event.", category: "Display & Video 360"}
+  - {name: dv360_exchange_id, type: string, label: "DV360 exchange ID", api_name: dv360ExchangeId, description: "The DV360 Exchange ID that led to the key event.", category: "Display & Video 360"}
+  - {name: dv360_exchange_name, type: string, label: "DV360 exchange name", api_name: dv360ExchangeName, description: "The DV360 Exchange Name that led to the key event.", category: "Display & Video 360"}
+  - {name: dv360_insertion_order_id, type: string, label: "DV360 insertion order ID", api_name: dv360InsertionOrderId, description: "The DV360 Insertion Order ID that led to the key event.", category: "Display & Video 360"}
+  - {name: dv360_insertion_order_name, type: string, label: "DV360 insertion order name", api_name: dv360InsertionOrderName, description: "The DV360 Insertion Order Name that led to the key event.", category: "Display & Video 360"}
+  - {name: dv360_line_item_id, type: string, label: "DV360 line item ID", api_name: dv360LineItemId, description: "The DV360 Line Item ID that led to the key event.", category: "Display & Video 360"}
+  - {name: dv360_line_item_name, type: string, label: "DV360 line item name", api_name: dv360LineItemName, description: "The DV360 Line Item Name that led to the key event.", category: "Display & Video 360"}
+  - {name: dv360_medium, type: string, label: "DV360 medium", api_name: dv360Medium, description: "The DV360 Medium that led to the key event.", category: "Display & Video 360"}
+  - {name: dv360_partner_id, type: string, label: "DV360 partner ID", api_name: dv360PartnerId, description: "The DV360 Partner ID that led to the key event.", category: "Display & Video 360"}
+  - {name: dv360_partner_name, type: string, label: "DV360 partner name", api_name: dv360PartnerName, description: "The DV360 Partner Name that led to the key event.", category: "Display & Video 360"}
+  - {name: dv360_source, type: string, label: "DV360 source", api_name: dv360Source, description: "The DV360 Source that led to the key event.", category: "Display & Video 360"}
+  - {name: dv360_source_medium, type: string, label: "DV360 source / medium", api_name: dv360SourceMedium, description: "The DV360 Source Medium that led to the key event.", category: "Display & Video 360"}
+  - {name: event_name, type: string, label: "Event name", api_name: eventName, description: "The name of the event.", popular: true}
+  - {name: file_extension, type: string, label: "File extension", api_name: fileExtension, description: "The extension of the downloaded file (for example, pdf or txt).", category: "Event"}
+  - {name: file_name, type: string, label: "File name", api_name: fileName, description: "The page path of the downloaded file (for example, /menus/dinner-menu.pdf).", category: "Event"}
+  - {name: first_session_date, type: date, label: "First session date", api_name: firstSessionDate, description: "The date the user's first session occurred, formatted as YYYYMMDD.", category: "Time"}
+  - {name: first_user_campaign_id, type: string, label: "First user campaign ID", api_name: firstUserCampaignId, description: "Identifier of the marketing campaign that first acquired the user.", category: "Traffic source (first user)"}
+  - {name: first_user_campaign_name, type: string, label: "First user campaign", api_name: firstUserCampaignName, description: "Name of the marketing campaign that first acquired the user.", category: "Traffic source (first user)"}
+  - {name: first_user_cm360_account_id, type: string, label: "First user CM360 account ID", api_name: firstUserCm360AccountId, description: "The CM360 Account ID that originally acquired the user.", category: "Campaign Manager 360"}
+  - {name: first_user_cm360_account_name, type: string, label: "First user CM360 account name", api_name: firstUserCm360AccountName, description: "The CM360 Account Name that originally acquired the user.", category: "Campaign Manager 360"}
+  - {name: first_user_cm360_advertiser_id, type: string, label: "First user CM360 advertiser ID", api_name: firstUserCm360AdvertiserId, description: "The CM360 Advertiser ID that originally acquired the user.", category: "Campaign Manager 360"}
+  - {name: first_user_cm360_advertiser_name, type: string, label: "First user CM360 advertiser name", api_name: firstUserCm360AdvertiserName, description: "The CM360 Advertiser Name that originally acquired the user.", category: "Campaign Manager 360"}
+  - {name: first_user_cm360_campaign_id, type: string, label: "First user CM360 campaign ID", api_name: firstUserCm360CampaignId, description: "The CM360 Campaign ID that originally acquired the user.", category: "Campaign Manager 360"}
+  - {name: first_user_cm360_campaign_name, type: string, label: "First user CM360 campaign name", api_name: firstUserCm360CampaignName, description: "The CM360 Campaign Name that originally acquired the user.", category: "Campaign Manager 360"}
+  - {name: first_user_cm360_creative_format, type: string, label: "First user CM360 creative format", api_name: firstUserCm360CreativeFormat, description: "The CM360 Creative Format that originally acquired the user.", category: "Campaign Manager 360"}
+  - {name: first_user_cm360_creative_id, type: string, label: "First user CM360 creative ID", api_name: firstUserCm360CreativeId, description: "The CM360 Creative ID that originally acquired the user.", category: "Campaign Manager 360"}
+  - {name: first_user_cm360_creative_name, type: string, label: "First user CM360 creative name", api_name: firstUserCm360CreativeName, description: "The CM360 Creative Name that originally acquired the user.", category: "Campaign Manager 360"}
+  - {name: first_user_cm360_creative_type, type: string, label: "First user CM360 creative type", api_name: firstUserCm360CreativeType, description: "The CM360 Creative Type that originally acquired the user.", category: "Campaign Manager 360"}
+  - {name: first_user_cm360_creative_type_id, type: string, label: "First user CM360 creative type ID", api_name: firstUserCm360CreativeTypeId, description: "The CM360 Creative Type ID that originally acquired the user.", category: "Campaign Manager 360"}
+  - {name: first_user_cm360_creative_version, type: string, label: "First user CM360 creative version", api_name: firstUserCm360CreativeVersion, description: "The CM360 Creative Version that originally acquired the user.", category: "Campaign Manager 360"}
+  - {name: first_user_cm360_medium, type: string, label: "First user CM360 medium", api_name: firstUserCm360Medium, description: "The CM360 Medium that originally acquired the user.", category: "Campaign Manager 360"}
+  - {name: first_user_cm360_placement_cost_structure, type: string, label: "First user CM360 placement cost structure", api_name: firstUserCm360PlacementCostStructure, description: "The CM360 Placement Cost Structure that originally acquired the user.", category: "Campaign Manager 360"}
+  - {name: first_user_cm360_placement_id, type: string, label: "First user CM360 placement ID", api_name: firstUserCm360PlacementId, description: "The CM360 Placement ID that originally acquired the user.", category: "Campaign Manager 360"}
+  - {name: first_user_cm360_placement_name, type: string, label: "First user CM360 placement name", api_name: firstUserCm360PlacementName, description: "The CM360 Placement Name that originally acquired the user.", category: "Campaign Manager 360"}
+  - {name: first_user_cm360_rendering_id, type: string, label: "First user CM360 rendering ID", api_name: firstUserCm360RenderingId, description: "The CM360 Rendering ID that originally acquired the user.", category: "Campaign Manager 360"}
+  - {name: first_user_cm360_site_id, type: string, label: "First user CM360 site ID", api_name: firstUserCm360SiteId, description: "The CM360 Site ID that originally acquired the user.", category: "Campaign Manager 360"}
+  - {name: first_user_cm360_site_name, type: string, label: "First user CM360 site name", api_name: firstUserCm360SiteName, description: "The CM360 Site Name that originally acquired the user.", category: "Campaign Manager 360"}
+  - {name: first_user_cm360_source, type: string, label: "First user CM360 source", api_name: firstUserCm360Source, description: "The CM360 Source that originally acquired the user.", category: "Campaign Manager 360"}
+  - {name: first_user_cm360_source_medium, type: string, label: "First user CM360 source / medium", api_name: firstUserCm360SourceMedium, description: "The CM360 Source Medium that originally acquired the user.", category: "Campaign Manager 360"}
+  - {name: first_user_default_channel_group, type: string, label: "First user default channel group", api_name: firstUserDefaultChannelGroup, description: "The default channel group that first acquired the user.", popular: true}
+  - {name: first_user_dv360_advertiser_id, type: string, label: "First user DV360 advertiser ID", api_name: firstUserDv360AdvertiserId, description: "The DV360 Advertiser ID that originally acquired the user.", category: "Display & Video 360"}
+  - {name: first_user_dv360_advertiser_name, type: string, label: "First user DV360 advertiser name", api_name: firstUserDv360AdvertiserName, description: "The DV360 Advertiser Name that originally acquired the user.", category: "Display & Video 360"}
+  - {name: first_user_dv360_campaign_id, type: string, label: "First user DV360 campaign ID", api_name: firstUserDv360CampaignId, description: "The DV360 Campaign ID that originally acquired the user.", category: "Display & Video 360"}
+  - {name: first_user_dv360_campaign_name, type: string, label: "First user DV360 campaign name", api_name: firstUserDv360CampaignName, description: "The DV360 Campaign Name that originally acquired the user.", category: "Display & Video 360"}
+  - {name: first_user_dv360_creative_format, type: string, label: "First user DV360 creative format", api_name: firstUserDv360CreativeFormat, description: "The DV360 Creative Format that originally acquired the user.", category: "Display & Video 360"}
+  - {name: first_user_dv360_creative_id, type: string, label: "First user DV360 creative ID", api_name: firstUserDv360CreativeId, description: "The DV360 Creative ID that originally acquired the user.", category: "Display & Video 360"}
+  - {name: first_user_dv360_creative_name, type: string, label: "First user DV360 creative name", api_name: firstUserDv360CreativeName, description: "The DV360 Creative Name that originally acquired the user.", category: "Display & Video 360"}
+  - {name: first_user_dv360_exchange_id, type: string, label: "First user DV360 exchange ID", api_name: firstUserDv360ExchangeId, description: "The DV360 Exchange ID that originally acquired the user.", category: "Display & Video 360"}
+  - {name: first_user_dv360_exchange_name, type: string, label: "First user DV360 exchange name", api_name: firstUserDv360ExchangeName, description: "The DV360 Exchange Name that originally acquired the user.", category: "Display & Video 360"}
+  - {name: first_user_dv360_insertion_order_id, type: string, label: "First user DV360 insertion order ID", api_name: firstUserDv360InsertionOrderId, description: "The DV360 Insertion Order ID that originally acquired the user.", category: "Display & Video 360"}
+  - {name: first_user_dv360_insertion_order_name, type: string, label: "First user DV360 insertion order name", api_name: firstUserDv360InsertionOrderName, description: "The DV360 Insertion Order Name that originally acquired the user.", category: "Display & Video 360"}
+  - {name: first_user_dv360_line_item_id, type: string, label: "First user DV360 line item ID", api_name: firstUserDv360LineItemId, description: "The DV360 Line Item ID that originally acquired the user.", category: "Display & Video 360"}
+  - {name: first_user_dv360_line_item_name, type: string, label: "First user DV360 line item name", api_name: firstUserDv360LineItemName, description: "The DV360 Line Item Name that originally acquired the user.", category: "Display & Video 360"}
+  - {name: first_user_dv360_medium, type: string, label: "First user DV360 medium", api_name: firstUserDv360Medium, description: "The DV360 Medium that originally acquired the user.", category: "Display & Video 360"}
+  - {name: first_user_dv360_partner_id, type: string, label: "First user DV360 partner ID", api_name: firstUserDv360PartnerId, description: "The DV360 Partner ID that originally acquired the user.", category: "Display & Video 360"}
+  - {name: first_user_dv360_partner_name, type: string, label: "First user DV360 partner name", api_name: firstUserDv360PartnerName, description: "The DV360 Partner Name that originally acquired the user.", category: "Display & Video 360"}
+  - {name: first_user_dv360_source, type: string, label: "First user DV360 source", api_name: firstUserDv360Source, description: "The DV360 Source that originally acquired the user.", category: "Display & Video 360"}
+  - {name: first_user_dv360_source_medium, type: string, label: "First user DV360 source / medium", api_name: firstUserDv360SourceMedium, description: "The DV360 Source Medium that originally acquired the user.", category: "Display & Video 360"}
+  - {name: first_user_google_ads_account_name, type: string, label: "First user Google Ads account name", api_name: firstUserGoogleAdsAccountName, description: "The Account name from Google Ads that first acquired the user.", category: "Google Ads"}
+  - {name: first_user_google_ads_ad_group_id, type: string, label: "First user Google Ads ad group ID", api_name: firstUserGoogleAdsAdGroupId, description: "The Ad Group Id in Google Ads that first acquired the user.", category: "Google Ads"}
+  - {name: first_user_google_ads_ad_group_name, type: string, label: "First user Google Ads ad group name", api_name: firstUserGoogleAdsAdGroupName, description: "The Ad Group Name in Google Ads that first acquired the user.", category: "Google Ads"}
+  - {name: first_user_google_ads_ad_network_type, type: string, label: "First user Google Ads ad network type", api_name: firstUserGoogleAdsAdNetworkType, description: "The advertising network that first acquired the user.", category: "Google Ads"}
+  - {name: first_user_google_ads_campaign_id, type: string, label: "First user Google Ads campaign ID", api_name: firstUserGoogleAdsCampaignId, description: "Identifier of the Google Ads marketing campaign that first acquired the user.", category: "Google Ads"}
+  - {name: first_user_google_ads_campaign_name, type: string, label: "First user Google Ads campaign", api_name: firstUserGoogleAdsCampaignName, description: "Name of the Google Ads marketing campaign that first acquired the user.", category: "Google Ads"}
+  - {name: first_user_google_ads_campaign_type, type: string, label: "First user Google Ads campaign type", api_name: firstUserGoogleAdsCampaignType, description: "The campaign type of the Google Ads campaign that first acquired the user.", category: "Google Ads"}
+  - {name: first_user_google_ads_creative_id, type: string, label: "First user Google Ads creative ID", api_name: firstUserGoogleAdsCreativeId, description: "The ID of the Google Ads creative that first acquired the user.", category: "Google Ads"}
+  - {name: first_user_google_ads_customer_id, type: string, label: "First user Google Ads customer ID", api_name: firstUserGoogleAdsCustomerId, description: "The Customer ID from Google Ads that first acquired the user.", category: "Google Ads"}
+  - {name: first_user_google_ads_keyword, type: string, label: "First user Google Ads keyword text", api_name: firstUserGoogleAdsKeyword, description: "The Google Ads keyword text that first acquired the user.", category: "Google Ads"}
+  - {name: first_user_google_ads_query, type: string, label: "First user Google Ads query", api_name: firstUserGoogleAdsQuery, description: "The search query that first acquired the user.", category: "Google Ads"}
+  - {name: first_user_manual_ad_content, type: string, label: "First user manual ad content", api_name: firstUserManualAdContent, description: "The ad content that first acquired the user.", category: "Traffic source (first user)"}
+  - {name: first_user_manual_campaign_id, type: string, label: "First user manual campaign ID", api_name: firstUserManualCampaignId, description: "The manual Campaign ID that originally acquired the user.", category: "Traffic source (first user)"}
+  - {name: first_user_manual_campaign_name, type: string, label: "First user manual campaign name", api_name: firstUserManualCampaignName, description: "The manual Campaign Name that originally acquired the user.", category: "Traffic source (first user)"}
+  - {name: first_user_manual_creative_format, type: string, label: "First user manual creative format", api_name: firstUserManualCreativeFormat, description: "The manual Creative Format that originally acquired the user.", category: "Traffic source (first user)"}
+  - {name: first_user_manual_marketing_tactic, type: string, label: "First user manual marketing tactic", api_name: firstUserManualMarketingTactic, description: "The manual Marketing Tactic that originally acquired the user.", category: "Traffic source (first user)"}
+  - {name: first_user_manual_medium, type: string, label: "First user manual medium", api_name: firstUserManualMedium, description: "The manual Medium that originally acquired the user.", category: "Traffic source (first user)"}
+  - {name: first_user_manual_source, type: string, label: "First user manual source", api_name: firstUserManualSource, description: "The manual Source that originally acquired the user.", category: "Traffic source (first user)"}
+  - {name: first_user_manual_source_medium, type: string, label: "First user manual source / medium", api_name: firstUserManualSourceMedium, description: "The manual Source Medium that originally acquired the user.", category: "Traffic source (first user)"}
+  - {name: first_user_manual_source_platform, type: string, label: "First user manual source platform", api_name: firstUserManualSourcePlatform, description: "The manual Source Platform that originally acquired the user.", category: "Traffic source (first user)"}
+  - {name: first_user_manual_term, type: string, label: "First user manual term", api_name: firstUserManualTerm, description: "The term that first acquired the user.", category: "Traffic source (first user)"}
+  - {name: first_user_medium, type: string, label: "First user medium", api_name: firstUserMedium, description: "The medium that first acquired the user to your website or app.", category: "Traffic source (first user)"}
+  - {name: first_user_primary_channel_group, type: string, label: "First user primary channel group", api_name: firstUserPrimaryChannelGroup, description: "The primary channel group that originally acquired a user.", category: "Traffic source (first user)"}
+  - {name: first_user_sa360_ad_group_id, type: string, label: "First user SA360 ad group ID", api_name: firstUserSa360AdGroupId, description: "The SA360 Ad Group ID that originally acquired the user.", category: "Search Ads 360"}
+  - {name: first_user_sa360_ad_group_name, type: string, label: "First user SA360 ad group name", api_name: firstUserSa360AdGroupName, description: "The SA360 Ad Group Name that originally acquired the user.", category: "Search Ads 360"}
+  - {name: first_user_sa360_campaign_id, type: string, label: "First user SA360 campaign ID", api_name: firstUserSa360CampaignId, description: "The SA360 Campaign ID that originally acquired the user.", category: "Search Ads 360"}
+  - {name: first_user_sa360_campaign_name, type: string, label: "First user SA360 campaign", api_name: firstUserSa360CampaignName, description: "The SA360 Campaign Name that originally acquired the user.", category: "Search Ads 360"}
+  - {name: first_user_sa360_creative_format, type: string, label: "First user SA360 creative format", api_name: firstUserSa360CreativeFormat, description: "The SA360 Creative Format that originally acquired the user.", category: "Search Ads 360"}
+  - {name: first_user_sa360_engine_account_id, type: string, label: "First user SA360 engine account ID", api_name: firstUserSa360EngineAccountId, description: "The SA360 Engine Account ID that originally acquired the user.", category: "Search Ads 360"}
+  - {name: first_user_sa360_engine_account_name, type: string, label: "First user SA360 engine account name", api_name: firstUserSa360EngineAccountName, description: "The SA360 Engine Account Name that originally acquired the user.", category: "Search Ads 360"}
+  - {name: first_user_sa360_engine_account_type, type: string, label: "First user SA360 engine account type", api_name: firstUserSa360EngineAccountType, description: "The SA360 Engine Account Type that originally acquired the user.", category: "Search Ads 360"}
+  - {name: first_user_sa360_keyword_text, type: string, label: "First user SA360 keyword text", api_name: firstUserSa360KeywordText, description: "The SA360 Keyword Text that originally acquired the user.", category: "Search Ads 360"}
+  - {name: first_user_sa360_manager_account_id, type: string, label: "First user SA360 manager account ID", api_name: firstUserSa360ManagerAccountId, description: "The SA360 Manager Account ID that originally acquired the user.", category: "Search Ads 360"}
+  - {name: first_user_sa360_manager_account_name, type: string, label: "First user SA360 manager account name", api_name: firstUserSa360ManagerAccountName, description: "The SA360 Manager Account Name that originally acquired the user.", category: "Search Ads 360"}
+  - {name: first_user_sa360_medium, type: string, label: "First user SA360 medium", api_name: firstUserSa360Medium, description: "The SA360 Medium that originally acquired the user.", category: "Search Ads 360"}
+  - {name: first_user_sa360_query, type: string, label: "First user SA360 query", api_name: firstUserSa360Query, description: "The SA360 Query that originally acquired the user.", category: "Search Ads 360"}
+  - {name: first_user_sa360_source, type: string, label: "First user SA360 source", api_name: firstUserSa360Source, description: "The SA360 Source that originally acquired the user.", category: "Search Ads 360"}
+  - {name: first_user_sa360_source_medium, type: string, label: "First user SA360 source / medium", api_name: firstUserSa360SourceMedium, description: "The SA360 Source Medium that originally acquired the user.", category: "Search Ads 360"}
+  - {name: first_user_source, type: string, label: "First user source", api_name: firstUserSource, description: "The source that first acquired the user to your website or app.", category: "Traffic source (first user)"}
+  - {name: first_user_source_medium, type: string, label: "First user source / medium", api_name: firstUserSourceMedium, description: "The combined values of the dimensions firstUserSource and firstUserMedium.", category: "Traffic source (first user)"}
+  - {name: first_user_source_platform, type: string, label: "First user source platform", api_name: firstUserSourcePlatform, description: "The source platform that first acquired the user.", category: "Traffic source (first user)"}
+  - {name: full_page_url, type: string, label: "Full page URL", api_name: fullPageUrl, description: "The hostname, page path, and query string for web pages visited; for example, the fullPageUrl portion of https://www.example.com/store/contact-us?query_string=true is…", category: "Page / screen"}
+  - {name: google_ads_account_name, type: string, label: "Google Ads account name", api_name: googleAdsAccountName, description: "The Account name from Google Ads for the campaign that led to the key event.", category: "Google Ads"}
+  - {name: google_ads_ad_group_id, type: string, label: "Google Ads ad group ID", api_name: googleAdsAdGroupId, description: "The Google Ads ad group ID attributed to the key event.", category: "Google Ads"}
+  - {name: google_ads_ad_group_name, type: string, label: "Google Ads ad group name", api_name: googleAdsAdGroupName, description: "The ad group name attributed to the key event.", category: "Google Ads"}
+  - {name: google_ads_ad_network_type, type: string, label: "Google Ads ad network type", api_name: googleAdsAdNetworkType, description: "The advertising network type of the key event.", category: "Google Ads"}
+  - {name: google_ads_campaign_id, type: string, label: "Google Ads campaign ID", api_name: googleAdsCampaignId, description: "The campaign ID for the Google Ads campaign attributed to the key event.", category: "Google Ads"}
+  - {name: google_ads_campaign_name, type: string, label: "Google Ads campaign", api_name: googleAdsCampaignName, description: "The campaign name for the Google Ads campaign attributed to the key event.", category: "Google Ads"}
+  - {name: google_ads_campaign_type, type: string, label: "Google Ads campaign type", api_name: googleAdsCampaignType, description: "The campaign type for the Google Ads campaign attributed to the key event.", category: "Google Ads"}
+  - {name: google_ads_creative_id, type: string, label: "Google Ads creative ID", api_name: googleAdsCreativeId, description: "The ID of the Google Ads creative attributed to the key event.", category: "Google Ads"}
+  - {name: google_ads_customer_id, type: string, label: "Google Ads customer ID", api_name: googleAdsCustomerId, description: "The Customer ID from Google Ads for the campaign that led to key event.", category: "Google Ads"}
+  - {name: google_ads_keyword, type: string, label: "Google Ads keyword text", api_name: googleAdsKeyword, description: "The matched keyword that led to the key event.", category: "Google Ads"}
+  - {name: google_ads_query, type: string, label: "Google Ads query", api_name: googleAdsQuery, description: "The search query that led to the key event.", category: "Google Ads"}
+  - {name: group_id, type: string, label: "Group ID", api_name: groupId, description: "The player group ID in a game for an event.", category: "Event"}
+  - {name: host_name, type: string, label: "Hostname", api_name: hostName, description: "Includes the subdomain and domain names of a URL; for example, the Host Name of www.example.com/contact.html is www.example.com.", popular: true}
+  - {name: hour, type: string, label: "Hour", description: "The two-digit hour of the day that the event was logged.", category: "Time"}
+  - {name: is_key_event, type: string, label: "Is key event", api_name: isKeyEvent, description: "The string true if the event is a key event.", category: "Event"}
+  - {name: iso_week, type: string, label: "ISO week of the year", api_name: isoWeek, description: "ISO week number, where each week starts on Monday.", category: "Time"}
+  - {name: iso_year, type: string, label: "ISO year", api_name: isoYear, description: "The ISO year of the event.", category: "Time"}
+  - {name: iso_year_iso_week, type: string, label: "ISO week of ISO year", api_name: isoYearIsoWeek, description: "The combined values of isoWeek and isoYear.", category: "Time"}
+  - {name: item_affiliation, type: string, label: "Item affiliation", api_name: itemAffiliation, description: "The name or code of the affiliate (partner/vendor; if any) associated with an individual item.", category: "Ecommerce"}
+  - {name: item_brand, type: string, label: "Item brand", api_name: itemBrand, description: "Brand name of the item.", category: "Ecommerce"}
+  - {name: item_category, type: string, label: "Item category", api_name: itemCategory, description: "The hierarchical category in which the item is classified.", category: "Ecommerce"}
+  - {name: item_category_2, type: string, label: "Item category 2", api_name: itemCategory2, description: "The hierarchical category in which the item is classified.", category: "Ecommerce"}
+  - {name: item_category_3, type: string, label: "Item category 3", api_name: itemCategory3, description: "The hierarchical category in which the item is classified.", category: "Ecommerce"}
+  - {name: item_category_4, type: string, label: "Item category 4", api_name: itemCategory4, description: "The hierarchical category in which the item is classified.", category: "Ecommerce"}
+  - {name: item_category_5, type: string, label: "Item category 5", api_name: itemCategory5, description: "The hierarchical category in which the item is classified.", category: "Ecommerce"}
+  - {name: item_id, type: string, label: "Item ID", api_name: itemId, description: "The ID of the item.", category: "Ecommerce"}
+  - {name: item_list_id, type: string, label: "Item list ID", api_name: itemListId, description: "The ID of the item list.", category: "Ecommerce"}
+  - {name: item_list_name, type: string, label: "Item list name", api_name: itemListName, description: "The name of the item list.", category: "Ecommerce"}
+  - {name: item_list_position, type: string, label: "Item list position", api_name: itemListPosition, description: "The position of an item in a list.", category: "Ecommerce"}
+  - {name: item_location_id, type: string, label: "Item location ID", api_name: itemLocationID, description: "The physical location associated with the item.", category: "Ecommerce"}
+  - {name: item_name, type: string, label: "Item name", api_name: itemName, description: "The name of the item.", popular: true}
+  - {name: item_promotion_creative_name, type: string, label: "Item promotion creative name", api_name: itemPromotionCreativeName, description: "The name of the item-promotion creative.", category: "Ecommerce"}
+  - {name: item_promotion_creative_slot, type: string, label: "Item promotion creative slot", api_name: itemPromotionCreativeSlot, description: "The name of the promotional creative slot associated with the item.", category: "Ecommerce"}
+  - {name: item_promotion_id, type: string, label: "Item promotion ID", api_name: itemPromotionId, description: "The ID of the item promotion.", category: "Ecommerce"}
+  - {name: item_promotion_name, type: string, label: "Item promotion name", api_name: itemPromotionName, description: "The name of the promotion for the item.", category: "Ecommerce"}
+  - {name: item_variant, type: string, label: "Item variant", api_name: itemVariant, description: "The specific variation of a product.", category: "Ecommerce"}
+  - {name: landing_page, type: string, label: "Landing page", api_name: landingPage, description: "The page path associated with the first pageview in a session.", popular: true}
+  - {name: landing_page_plus_query_string, type: string, label: "Landing page + query string", api_name: landingPagePlusQueryString, description: "The page path plus the query string associated with the first pageview in a session.", category: "Page / screen"}
+  - {name: language, type: string, label: "Language", description: "The language setting of the user's browser or device.", popular: true}
+  - {name: language_code, type: string, label: "Language code", api_name: languageCode, description: "The language setting (ISO 639) of the user's browser or device.", category: "Geography"}
+  - {name: game_level, type: string, label: "Level", api_name: level, description: "The player's level in a game.", category: "Event"}
+  - {name: link_classes, type: string, label: "Link classes", api_name: linkClasses, description: "The HTML class attribute for an outbound link.", category: "Event"}
+  - {name: link_domain, type: string, label: "Link domain", api_name: linkDomain, description: "The destination domain of the outbound link.", category: "Event"}
+  - {name: link_id, type: string, label: "Link ID", api_name: linkId, description: "The HTML ID attribute for an outbound link or file download.", category: "Event"}
+  - {name: link_text, type: string, label: "Link text", api_name: linkText, description: "The link text of the file download.", category: "Event"}
+  - {name: link_url, type: string, label: "Link URL", api_name: linkUrl, description: "The full URL for an outbound link or file download.", category: "Event"}
+  - {name: manual_ad_content, type: string, label: "Manual ad content", api_name: manualAdContent, description: "The ad content attributed to the key event.", category: "Traffic source (key event)"}
+  - {name: manual_campaign_id, type: string, label: "Manual campaign ID", api_name: manualCampaignId, description: "The manual Campaign ID that led to the key event.", category: "Traffic source (key event)"}
+  - {name: manual_campaign_name, type: string, label: "Manual campaign name", api_name: manualCampaignName, description: "The manual Campaign Name that led to the key event.", category: "Traffic source (key event)"}
+  - {name: manual_creative_format, type: string, label: "Manual creative format", api_name: manualCreativeFormat, description: "The manual Creative Format that led to the key event.", category: "Traffic source (key event)"}
+  - {name: manual_marketing_tactic, type: string, label: "Manual marketing tactic", api_name: manualMarketingTactic, description: "The manual Marketing Tactic that led to the key event.", category: "Traffic source (key event)"}
+  - {name: manual_medium, type: string, label: "Manual medium", api_name: manualMedium, description: "The manual Medium that led to the key event.", category: "Traffic source (key event)"}
+  - {name: manual_source, type: string, label: "Manual source", api_name: manualSource, description: "The manual Source that led to the key event.", category: "Traffic source (key event)"}
+  - {name: manual_source_medium, type: string, label: "Manual source / medium", api_name: manualSourceMedium, description: "The manual Source Medium that led to the key event.", category: "Traffic source (key event)"}
+  - {name: manual_source_platform, type: string, label: "Manual source platform", api_name: manualSourcePlatform, description: "The manual Source Platform that led to the key event.", category: "Traffic source (key event)"}
+  - {name: manual_term, type: string, label: "Manual term", api_name: manualTerm, description: "The term attributed to the key event.", category: "Traffic source (key event)"}
+  - {name: medium, type: string, label: "Medium", description: "The medium attributed to the key event.", category: "Traffic source (key event)"}
+  - {name: method, type: string, label: "Method", description: "The method by which an event was triggered.", category: "Event"}
+  - {name: minute, type: string, label: "Minute", description: "The two-digit minute of the hour that the event was logged.", category: "Time"}
+  - {name: mobile_device_branding, type: string, label: "Device brand", api_name: mobileDeviceBranding, description: "Manufacturer or branded name (examples: Samsung, HTC, Verizon, T-Mobile).", category: "Platform / device"}
+  - {name: mobile_device_marketing_name, type: string, label: "Device", api_name: mobileDeviceMarketingName, description: "The branded device name (examples: Galaxy S10 or P30 Pro).", category: "Platform / device"}
+  - {name: mobile_device_model, type: string, label: "Mobile model", api_name: mobileDeviceModel, description: "The mobile device model name (examples: iPhone X or SM-G950F).", category: "Platform / device"}
+  - {name: month, type: string, label: "Month", description: "The month of the event, a two digit integer from 01 to 12.", category: "Time"}
+  - {name: new_vs_returning, type: string, label: "New / returning", api_name: newVsReturning, description: "New users have 0 previous sessions, and returning users have 1 or more previous sessions.", popular: true}
+  - {name: operating_system, type: string, label: "Operating system", api_name: operatingSystem, description: "The operating systems used by visitors to your app or website.", popular: true}
+  - {name: operating_system_version, type: string, label: "OS version", api_name: operatingSystemVersion, description: "The operating system versions used by visitors to your website or app.", category: "Platform / device"}
+  - {name: operating_system_with_version, type: string, label: "Operating system with version", api_name: operatingSystemWithVersion, description: "The operating system and version.", category: "Platform / device"}
+  - {name: order_coupon, type: string, label: "Order coupon", api_name: orderCoupon, description: "Code for the order-level coupon.", category: "Ecommerce"}
+  - {name: outbound, type: string, label: "Outbound", description: "True if the link led to a site that is not a part of the property's domain.", category: "Event"}
+  - {name: page_location, type: string, label: "Page location", api_name: pageLocation, description: "The protocol, hostname, page path, and query string for web pages visited; for example, the pageLocation portion of https://www.example.com/store/contact-us?query_string=true is…", category: "Page / screen"}
+  - {name: page_path, type: string, label: "Page path", api_name: pagePath, description: "The portion of the URL between the hostname and query string for web pages visited; for example, the pagePath portion of https://www.example.com/store/contact-us?query_string=true is…", popular: true}
+  - {name: page_path_plus_query_string, type: string, label: "Page path + query string", api_name: pagePathPlusQueryString, description: "The portion of the URL following the hostname for web pages visited; for example, the pagePathPlusQueryString portion of https://www.example.com/store/contact-us?query_string=true is…", category: "Page / screen"}
+  - {name: page_referrer, type: string, label: "Page referrer", api_name: pageReferrer, description: "The full referring URL including the hostname and path.", category: "Page / screen"}
+  - {name: page_title, type: string, label: "Page title", api_name: pageTitle, description: "The web page titles used on your site.", popular: true}
+  - {name: percent_scrolled, type: string, label: "Percent scrolled", api_name: percentScrolled, description: "The percentage down the page that the user has scrolled (for example, 90).", category: "Event"}
+  - {name: platform, type: string, label: "Platform", description: "The platform on which your app or website ran; for example, web, iOS, or Android.", category: "Platform / device"}
+  - {name: platform_device_category, type: string, label: "Platform / device category", api_name: platformDeviceCategory, description: "The platform and type of device on which your website or mobile app ran.", category: "Platform / device"}
+  - {name: primary_channel_group, type: string, label: "Primary channel group", api_name: primaryChannelGroup, description: "The primary channel group attributed to the key event.", category: "Traffic source (key event)"}
+  - {name: region, type: string, label: "Region", description: "The geographic region from which the user activity originated, derived from their IP address.", popular: true}
+  - {name: sa360_ad_group_id, type: string, label: "SA360 ad group ID", api_name: sa360AdGroupId, description: "The SA360 Ad Group ID that led to the key event.", category: "Search Ads 360"}
+  - {name: sa360_ad_group_name, type: string, label: "SA360 ad group name", api_name: sa360AdGroupName, description: "The SA360 Ad Group Name that led to the key event.", category: "Search Ads 360"}
+  - {name: sa360_campaign_id, type: string, label: "SA360 campaign ID", api_name: sa360CampaignId, description: "The SA360 Campaign ID that led to the key event.", category: "Search Ads 360"}
+  - {name: sa360_campaign_name, type: string, label: "SA360 campaign", api_name: sa360CampaignName, description: "The SA360 Campaign Name that led to the key event.", category: "Search Ads 360"}
+  - {name: sa360_creative_format, type: string, label: "SA360 creative format", api_name: sa360CreativeFormat, description: "The SA360 Creative Format that led to the key event.", category: "Search Ads 360"}
+  - {name: sa360_engine_account_id, type: string, label: "SA360 engine account ID", api_name: sa360EngineAccountId, description: "The SA360 Engine Account ID that led to the key event.", category: "Search Ads 360"}
+  - {name: sa360_engine_account_name, type: string, label: "SA360 engine account name", api_name: sa360EngineAccountName, description: "The SA360 Engine Account Name that led to the key event.", category: "Search Ads 360"}
+  - {name: sa360_engine_account_type, type: string, label: "SA360 engine account type", api_name: sa360EngineAccountType, description: "The SA360 Engine Account Type that led to the key event.", category: "Search Ads 360"}
+  - {name: sa360_keyword_text, type: string, label: "SA360 keyword text", api_name: sa360KeywordText, description: "The SA360 Keyword Text that led to the key event.", category: "Search Ads 360"}
+  - {name: sa360_manager_account_id, type: string, label: "SA360 manager account ID", api_name: sa360ManagerAccountId, description: "The SA360 Manager Account ID that led to the key event.", category: "Search Ads 360"}
+  - {name: sa360_manager_account_name, type: string, label: "SA360 manager account name", api_name: sa360ManagerAccountName, description: "The SA360 Manager Account Name that led to the key event.", category: "Search Ads 360"}
+  - {name: sa360_medium, type: string, label: "SA360 medium", api_name: sa360Medium, description: "The SA360 Medium that led to the key event.", category: "Search Ads 360"}
+  - {name: sa360_query, type: string, label: "SA360 query", api_name: sa360Query, description: "The SA360 Query that led to the key event.", category: "Search Ads 360"}
+  - {name: sa360_source, type: string, label: "SA360 source", api_name: sa360Source, description: "The SA360 Source that led to the key event.", category: "Search Ads 360"}
+  - {name: sa360_source_medium, type: string, label: "SA360 source / medium", api_name: sa360SourceMedium, description: "The SA360 Source Medium that led to the key event.", category: "Search Ads 360"}
+  - {name: screen_resolution, type: string, label: "Screen resolution", api_name: screenResolution, description: "The screen resolution of the user's monitor.", category: "Platform / device"}
+  - {name: search_term, type: string, label: "Search term", api_name: searchTerm, description: "The term searched by the user.", category: "Event"}
+  - {name: session_campaign_id, type: string, label: "Session campaign ID", api_name: sessionCampaignId, description: "The marketing campaign ID for a session.", category: "Traffic source (session)"}
+  - {name: session_campaign_name, type: string, label: "Session campaign", api_name: sessionCampaignName, description: "The marketing campaign name for a session.", popular: true}
+  - {name: session_cm360_account_id, type: string, label: "Session CM360 account ID", api_name: sessionCm360AccountId, description: "The CM360 Account ID that led to the session.", category: "Campaign Manager 360"}
+  - {name: session_cm360_account_name, type: string, label: "Session CM360 account name", api_name: sessionCm360AccountName, description: "The CM360 Account Name that led to the session.", category: "Campaign Manager 360"}
+  - {name: session_cm360_advertiser_id, type: string, label: "Session CM360 advertiser ID", api_name: sessionCm360AdvertiserId, description: "The CM360 Advertiser ID that led to the session.", category: "Campaign Manager 360"}
+  - {name: session_cm360_advertiser_name, type: string, label: "Session CM360 advertiser name", api_name: sessionCm360AdvertiserName, description: "The CM360 Advertiser Name that led to the session.", category: "Campaign Manager 360"}
+  - {name: session_cm360_campaign_id, type: string, label: "Session CM360 campaign ID", api_name: sessionCm360CampaignId, description: "The CM360 Campaign ID that led to the session.", category: "Campaign Manager 360"}
+  - {name: session_cm360_campaign_name, type: string, label: "Session CM360 campaign name", api_name: sessionCm360CampaignName, description: "The CM360 Campaign Name that led to the session.", category: "Campaign Manager 360"}
+  - {name: session_cm360_creative_format, type: string, label: "Session CM360 creative format", api_name: sessionCm360CreativeFormat, description: "The CM360 Creative Format that led to the session.", category: "Campaign Manager 360"}
+  - {name: session_cm360_creative_id, type: string, label: "Session CM360 creative ID", api_name: sessionCm360CreativeId, description: "The CM360 Creative ID that led to the session.", category: "Campaign Manager 360"}
+  - {name: session_cm360_creative_name, type: string, label: "Session CM360 creative name", api_name: sessionCm360CreativeName, description: "The CM360 Creative Name that led to the session.", category: "Campaign Manager 360"}
+  - {name: session_cm360_creative_type, type: string, label: "Session CM360 creative type", api_name: sessionCm360CreativeType, description: "The CM360 Creative Type that led to the session.", category: "Campaign Manager 360"}
+  - {name: session_cm360_creative_type_id, type: string, label: "Session CM360 creative type ID", api_name: sessionCm360CreativeTypeId, description: "The CM360 Creative Type ID that led to the session.", category: "Campaign Manager 360"}
+  - {name: session_cm360_creative_version, type: string, label: "Session CM360 creative version", api_name: sessionCm360CreativeVersion, description: "The CM360 Creative Version that led to the session.", category: "Campaign Manager 360"}
+  - {name: session_cm360_medium, type: string, label: "Session CM360 medium", api_name: sessionCm360Medium, description: "The CM360 Medium that led to the session.", category: "Campaign Manager 360"}
+  - {name: session_cm360_placement_cost_structure, type: string, label: "Session CM360 placement cost structure", api_name: sessionCm360PlacementCostStructure, description: "The CM360 Placement Cost Structure that led to the session.", category: "Campaign Manager 360"}
+  - {name: session_cm360_placement_id, type: string, label: "Session CM360 placement ID", api_name: sessionCm360PlacementId, description: "The CM360 Placement ID that led to the session.", category: "Campaign Manager 360"}
+  - {name: session_cm360_placement_name, type: string, label: "Session CM360 placement name", api_name: sessionCm360PlacementName, description: "The CM360 Placement Name that led to the session.", category: "Campaign Manager 360"}
+  - {name: session_cm360_rendering_id, type: string, label: "Session CM360 rendering ID", api_name: sessionCm360RenderingId, description: "The CM360 Rendering ID that led to the session.", category: "Campaign Manager 360"}
+  - {name: session_cm360_site_id, type: string, label: "Session CM360 site ID", api_name: sessionCm360SiteId, description: "The CM360 Site ID that led to the session.", category: "Campaign Manager 360"}
+  - {name: session_cm360_site_name, type: string, label: "Session CM360 site name", api_name: sessionCm360SiteName, description: "The CM360 Site Name that led to the session.", category: "Campaign Manager 360"}
+  - {name: session_cm360_source, type: string, label: "Session CM360 source", api_name: sessionCm360Source, description: "The CM360 Source that led to the session.", category: "Campaign Manager 360"}
+  - {name: session_cm360_source_medium, type: string, label: "Session CM360 source / medium", api_name: sessionCm360SourceMedium, description: "The CM360 Source Medium that led to the session.", category: "Campaign Manager 360"}
+  - {name: session_default_channel_group, type: string, label: "Session default channel group", api_name: sessionDefaultChannelGroup, description: "The default channel group (such as Organic Search or Paid Social) of the session, based mostly on source and medium.", popular: true}
+  - {name: session_dv360_advertiser_id, type: string, label: "Session DV360 advertiser ID", api_name: sessionDv360AdvertiserId, description: "The DV360 Advertiser ID that led to the session.", category: "Display & Video 360"}
+  - {name: session_dv360_advertiser_name, type: string, label: "Session DV360 advertiser name", api_name: sessionDv360AdvertiserName, description: "The DV360 Advertiser Name that led to the session.", category: "Display & Video 360"}
+  - {name: session_dv360_campaign_id, type: string, label: "Session DV360 campaign ID", api_name: sessionDv360CampaignId, description: "The DV360 Campaign ID that led to the session.", category: "Display & Video 360"}
+  - {name: session_dv360_campaign_name, type: string, label: "Session DV360 campaign name", api_name: sessionDv360CampaignName, description: "The DV360 Campaign Name that led to the session.", category: "Display & Video 360"}
+  - {name: session_dv360_creative_format, type: string, label: "Session DV360 creative format", api_name: sessionDv360CreativeFormat, description: "The DV360 Creative Format that led to the session.", category: "Display & Video 360"}
+  - {name: session_dv360_creative_id, type: string, label: "Session DV360 creative ID", api_name: sessionDv360CreativeId, description: "The DV360 Creative ID that led to the session.", category: "Display & Video 360"}
+  - {name: session_dv360_creative_name, type: string, label: "Session DV360 creative name", api_name: sessionDv360CreativeName, description: "The DV360 Creative Name that led to the session.", category: "Display & Video 360"}
+  - {name: session_dv360_exchange_id, type: string, label: "Session DV360 exchange ID", api_name: sessionDv360ExchangeId, description: "The DV360 Exchange ID that led to the session.", category: "Display & Video 360"}
+  - {name: session_dv360_exchange_name, type: string, label: "Session DV360 exchange name", api_name: sessionDv360ExchangeName, description: "The DV360 Exchange Name that led to the session.", category: "Display & Video 360"}
+  - {name: session_dv360_insertion_order_id, type: string, label: "Session DV360 insertion order ID", api_name: sessionDv360InsertionOrderId, description: "The DV360 Insertion Order ID that led to the session.", category: "Display & Video 360"}
+  - {name: session_dv360_insertion_order_name, type: string, label: "Session DV360 insertion order name", api_name: sessionDv360InsertionOrderName, description: "The DV360 Insertion Order Name that led to the session.", category: "Display & Video 360"}
+  - {name: session_dv360_line_item_id, type: string, label: "Session DV360 line item ID", api_name: sessionDv360LineItemId, description: "The DV360 Line Item ID that led to the session.", category: "Display & Video 360"}
+  - {name: session_dv360_line_item_name, type: string, label: "Session DV360 line item name", api_name: sessionDv360LineItemName, description: "The DV360 Line Item Name that led to the session.", category: "Display & Video 360"}
+  - {name: session_dv360_medium, type: string, label: "Session DV360 medium", api_name: sessionDv360Medium, description: "The DV360 Medium that led to the session.", category: "Display & Video 360"}
+  - {name: session_dv360_partner_id, type: string, label: "Session DV360 partner ID", api_name: sessionDv360PartnerId, description: "The DV360 Partner ID that led to the session.", category: "Display & Video 360"}
+  - {name: session_dv360_partner_name, type: string, label: "Session DV360 partner name", api_name: sessionDv360PartnerName, description: "The DV360 Partner Name that led to the session.", category: "Display & Video 360"}
+  - {name: session_dv360_source, type: string, label: "Session DV360 source", api_name: sessionDv360Source, description: "The DV360 Source that led to the session.", category: "Display & Video 360"}
+  - {name: session_dv360_source_medium, type: string, label: "Session DV360 source / medium", api_name: sessionDv360SourceMedium, description: "The DV360 Source Medium that led to the session.", category: "Display & Video 360"}
+  - {name: session_google_ads_account_name, type: string, label: "Session Google Ads account name", api_name: sessionGoogleAdsAccountName, description: "The Account name from Google Ads that led to the session.", category: "Google Ads"}
+  - {name: session_google_ads_ad_group_id, type: string, label: "Session Google Ads ad group ID", api_name: sessionGoogleAdsAdGroupId, description: "The Ad Group Id in Google Ads for a session.", category: "Google Ads"}
+  - {name: session_google_ads_ad_group_name, type: string, label: "Session Google Ads ad group name", api_name: sessionGoogleAdsAdGroupName, description: "The Ad Group Name in Google Ads for a session.", category: "Google Ads"}
+  - {name: session_google_ads_ad_network_type, type: string, label: "Session Google Ads ad network type", api_name: sessionGoogleAdsAdNetworkType, description: "The advertising network that led to the session.", category: "Google Ads"}
+  - {name: session_google_ads_campaign_id, type: string, label: "Session Google Ads campaign ID", api_name: sessionGoogleAdsCampaignId, description: "The Campaign ID for the Google Ads Campaign that led to this session.", category: "Google Ads"}
+  - {name: session_google_ads_campaign_name, type: string, label: "Session Google Ads campaign", api_name: sessionGoogleAdsCampaignName, description: "The Campaign name for the Google Ads Campaign that led to this session.", category: "Google Ads"}
+  - {name: session_google_ads_campaign_type, type: string, label: "Session Google Ads campaign type", api_name: sessionGoogleAdsCampaignType, description: "The campaign type for the Google Ads campaign that led to this session.", category: "Google Ads"}
+  - {name: session_google_ads_creative_id, type: string, label: "Session Google Ads creative ID", api_name: sessionGoogleAdsCreativeId, description: "The ID of the Google Ads creative that led to a session on your website or app.", category: "Google Ads"}
+  - {name: session_google_ads_customer_id, type: string, label: "Session Google Ads customer ID", api_name: sessionGoogleAdsCustomerId, description: "The Customer ID from Google Ads that led to the session.", category: "Google Ads"}
+  - {name: session_google_ads_keyword, type: string, label: "Session Google Ads keyword text", api_name: sessionGoogleAdsKeyword, description: "The matched keyword that led to the session.", category: "Google Ads"}
+  - {name: session_google_ads_query, type: string, label: "Session Google Ads query", api_name: sessionGoogleAdsQuery, description: "The search query that led to the session.", category: "Google Ads"}
+  - {name: session_manual_ad_content, type: string, label: "Session manual ad content", api_name: sessionManualAdContent, description: "The ad content that led to a session.", category: "Traffic source (session)"}
+  - {name: session_manual_campaign_id, type: string, label: "Session manual campaign ID", api_name: sessionManualCampaignId, description: "The manual Campaign ID that led to the session.", category: "Traffic source (session)"}
+  - {name: session_manual_campaign_name, type: string, label: "Session manual campaign name", api_name: sessionManualCampaignName, description: "The manual Campaign Name that led to the session.", category: "Traffic source (session)"}
+  - {name: session_manual_creative_format, type: string, label: "Session manual creative format", api_name: sessionManualCreativeFormat, description: "The manual Creative Format that led to the session.", category: "Traffic source (session)"}
+  - {name: session_manual_marketing_tactic, type: string, label: "Session manual marketing tactic", api_name: sessionManualMarketingTactic, description: "The manual Marketing Tactic that led to the session.", category: "Traffic source (session)"}
+  - {name: session_manual_medium, type: string, label: "Session manual medium", api_name: sessionManualMedium, description: "The manual Medium that led to the session.", category: "Traffic source (session)"}
+  - {name: session_manual_source, type: string, label: "Session manual source", api_name: sessionManualSource, description: "The manual Source that led to the session.", category: "Traffic source (session)"}
+  - {name: session_manual_source_medium, type: string, label: "Session manual source / medium", api_name: sessionManualSourceMedium, description: "The manual Source Medium that led to the session.", category: "Traffic source (session)"}
+  - {name: session_manual_source_platform, type: string, label: "Session manual source platform", api_name: sessionManualSourcePlatform, description: "The manual Source Platform that led to the session.", category: "Traffic source (session)"}
+  - {name: session_manual_term, type: string, label: "Session manual term", api_name: sessionManualTerm, description: "The term that led to a session.", category: "Traffic source (session)"}
+  - {name: session_medium, type: string, label: "Session medium", api_name: sessionMedium, description: "The medium that initiated a session on your website or app.", popular: true}
+  - {name: session_primary_channel_group, type: string, label: "Session primary channel group", api_name: sessionPrimaryChannelGroup, description: "The primary channel group that led to the session.", category: "Traffic source (session)"}
+  - {name: session_sa360_ad_group_id, type: string, label: "Session SA360 ad group ID", api_name: sessionSa360AdGroupId, description: "The SA360 Ad Group ID that led to the session.", category: "Search Ads 360"}
+  - {name: session_sa360_ad_group_name, type: string, label: "Session SA360 ad group name", api_name: sessionSa360AdGroupName, description: "The SA360 Ad Group Name that led to the session.", category: "Search Ads 360"}
+  - {name: session_sa360_campaign_id, type: string, label: "Session SA360 campaign ID", api_name: sessionSa360CampaignId, description: "The SA360 Campaign ID that led to the session.", category: "Search Ads 360"}
+  - {name: session_sa360_campaign_name, type: string, label: "Session SA360 campaign", api_name: sessionSa360CampaignName, description: "The SA360 Campaign Name that led to the session.", category: "Search Ads 360"}
+  - {name: session_sa360_creative_format, type: string, label: "Session SA360 creative format", api_name: sessionSa360CreativeFormat, description: "The SA360 Creative Format that led to the session.", category: "Search Ads 360"}
+  - {name: session_sa360_engine_account_id, type: string, label: "Session SA360 engine account ID", api_name: sessionSa360EngineAccountId, description: "The SA360 Engine Account ID that led to the session.", category: "Search Ads 360"}
+  - {name: session_sa360_engine_account_name, type: string, label: "Session SA360 engine account name", api_name: sessionSa360EngineAccountName, description: "The SA360 Engine Account Name that led to the session.", category: "Search Ads 360"}
+  - {name: session_sa360_engine_account_type, type: string, label: "Session SA360 engine account type", api_name: sessionSa360EngineAccountType, description: "The SA360 Engine Account Type that led to the session.", category: "Search Ads 360"}
+  - {name: session_sa360_keyword, type: string, label: "Session SA360 keyword text", api_name: sessionSa360Keyword, description: "The SA360 Keyword Text that led to the session.", category: "Search Ads 360"}
+  - {name: session_sa360_manager_account_id, type: string, label: "Session SA360 manager account ID", api_name: sessionSa360ManagerAccountId, description: "The SA360 Manager Account ID that led to the session.", category: "Search Ads 360"}
+  - {name: session_sa360_manager_account_name, type: string, label: "Session SA360 manager account name", api_name: sessionSa360ManagerAccountName, description: "The SA360 Manager Account Name that led to the session.", category: "Search Ads 360"}
+  - {name: session_sa360_medium, type: string, label: "Session SA360 medium", api_name: sessionSa360Medium, description: "The SA360 Medium that led to the session.", category: "Search Ads 360"}
+  - {name: session_sa360_query, type: string, label: "Session SA360 query", api_name: sessionSa360Query, description: "The SA360 Query that led to the session.", category: "Search Ads 360"}
+  - {name: session_sa360_source, type: string, label: "Session SA360 source", api_name: sessionSa360Source, description: "The SA360 Source that led to the session.", category: "Search Ads 360"}
+  - {name: session_sa360_source_medium, type: string, label: "Session SA360 source / medium", api_name: sessionSa360SourceMedium, description: "The SA360 Source Medium that led to the session.", category: "Search Ads 360"}
+  - {name: session_source, type: string, label: "Session source", api_name: sessionSource, description: "The source that initiated a session on your website or app.", popular: true}
+  - {name: session_source_medium, type: string, label: "Session source / medium", api_name: sessionSourceMedium, description: "The combined values of the dimensions sessionSource and sessionMedium.", popular: true}
+  - {name: session_source_platform, type: string, label: "Session source platform", api_name: sessionSourcePlatform, description: "The source platform of the session's campaign.", category: "Traffic source (session)"}
+  - {name: shipping_tier, type: string, label: "Shipping tier", api_name: shippingTier, description: "The shipping tier selected for delivery of the purchased item.", category: "Ecommerce"}
+  - {name: signed_in_with_user_id, type: string, label: "Signed in with user ID", api_name: signedInWithUserId, description: "The string yes if the user signed in with the User-ID feature.", category: "User"}
+  - {name: source, type: string, label: "Source", description: "The source attributed to the key event.", category: "Traffic source (key event)"}
+  - {name: source_medium, type: string, label: "Source / medium", api_name: sourceMedium, description: "The combined values of the dimensions source and medium.", category: "Traffic source (key event)"}
+  - {name: source_platform, type: string, label: "Source platform", api_name: sourcePlatform, description: "The source platform of the key event's campaign.", category: "Traffic source (key event)"}
+  - {name: stream_id, type: string, label: "Stream ID", api_name: streamId, description: "The numeric data stream identifier for your app or website.", category: "Platform / device"}
+  - {name: stream_name, type: string, label: "Stream name", api_name: streamName, description: "The data stream name for your app or website.", category: "Platform / device"}
+  - {name: test_data_filter_id, type: string, label: "Test data filter ID", api_name: testDataFilterId, description: "The numeric identifier of a data filter in testing state.", category: "Other"}
+  - {name: test_data_filter_name, type: string, label: "Test data filter name", api_name: testDataFilterName, description: "The name of data filters in testing state.", category: "Other"}
+  - {name: transaction_id, type: string, label: "Transaction ID", api_name: transactionId, description: "The ID of the ecommerce transaction.", category: "Ecommerce"}
+  - {name: unified_page_path_screen, type: string, label: "Page path and screen class", api_name: unifiedPagePathScreen, description: "The page path (web) or screen class (app) on which the event was logged.", category: "Page / screen"}
+  - {name: unified_page_screen, type: string, label: "Page path + query string and screen class", api_name: unifiedPageScreen, description: "The page path and query string (web) or screen class (app) on which the event was logged.", category: "Page / screen"}
+  - {name: unified_screen_class, type: string, label: "Page title and screen class", api_name: unifiedScreenClass, description: "The page title (web) or screen class (app) on which the event was logged.", category: "Page / screen"}
+  - {name: unified_screen_name, type: string, label: "Page title and screen name", api_name: unifiedScreenName, description: "The page title (web) or screen name (app) on which the event was logged.", category: "Page / screen"}
+  - {name: user_age_bracket, type: string, label: "Age", api_name: userAgeBracket, description: "The age bracket of the user.", category: "User"}
+  - {name: user_gender, type: string, label: "Gender", api_name: userGender, description: "The gender of the user.", category: "User"}
+  - {name: video_provider, type: string, label: "Video provider", api_name: videoProvider, description: "The source of the video (for example, youtube).", category: "Event"}
+  - {name: video_title, type: string, label: "Video title", api_name: videoTitle, description: "The title of the video.", category: "Event"}
+  - {name: video_url, type: string, label: "Video URL", api_name: videoUrl, description: "The URL of the video.", category: "Event"}
+  - {name: virtual_currency_name, type: string, label: "Virtual currency name", api_name: virtualCurrencyName, description: "The name of a virtual currency with which the user is interacting.", category: "Event"}
+  - {name: visible, type: string, label: "Visible", description: "True if the content is visible.", category: "Event"}
+  - {name: week, type: string, label: "Week", description: "The week of the event, a two-digit number from 01 to 53.", category: "Time"}
+  - {name: year, type: string, label: "Year", description: "The four-digit year of the event.", category: "Time"}
+  - {name: year_month, type: string, label: "Year month", api_name: yearMonth, description: "The combined values of year and month.", category: "Time"}
+  - {name: year_week, type: string, label: "Year week", api_name: yearWeek, description: "The combined values of year and week.", category: "Time"}
+  - {name: active_1_day_users, type: integer, label: "1-day active users", api_name: active1DayUsers, additive: false, description: "The number of distinct active users on your site or app within a 1 day period.", category: "Users"}
+  - {name: active_28_day_users, type: integer, label: "28-day active users", api_name: active28DayUsers, additive: false, description: "The number of distinct active users on your site or app within a 28 day period.", category: "Users"}
+  - {name: active_7_day_users, type: integer, label: "7-day active users", api_name: active7DayUsers, additive: false, description: "The number of distinct active users on your site or app within a 7 day period.", category: "Users"}
+  - {name: active_users, type: integer, label: "Active users", api_name: activeUsers, additive: false, description: "The number of distinct users who visited your site or app.", popular: true}
+  - {name: ad_unit_exposure, type: number, label: "Ad unit exposure", api_name: adUnitExposure, description: "How long an ad unit was shown, in milliseconds.", category: "Publisher ads"}
+  - {name: add_to_carts, type: integer, label: "Add to carts", api_name: addToCarts, description: "The number of times users added items to their shopping carts.", popular: true}
+  - {name: advertiser_ad_clicks, type: integer, label: "Ads clicks", api_name: advertiserAdClicks, description: "Total number of times users have clicked on an ad to reach the property.", category: "Advertising"}
+  - {name: advertiser_ad_cost, type: number, label: "Ads cost", api_name: advertiserAdCost, description: "The total amount you paid for your ads.", category: "Advertising"}
+  - {name: advertiser_ad_impressions, type: integer, label: "Ads impressions", api_name: advertiserAdImpressions, description: "The total number of impressions.", category: "Advertising"}
+  - {name: average_purchase_revenue, type: number, label: "Average purchase revenue", api_name: averagePurchaseRevenue, additive: false, description: "The average purchase revenue in the transaction group of events.", category: "Ecommerce"}
+  - {name: average_purchase_revenue_per_paying_user, type: number, label: "ARPPU", api_name: averagePurchaseRevenuePerPayingUser, additive: false, description: "Average revenue per paying user (ARPPU) is the total purchase revenue per active user that logged a purchase event.", category: "Ecommerce"}
+  - {name: average_purchase_revenue_per_user, type: number, label: "Average purchase revenue per user", api_name: averagePurchaseRevenuePerUser, additive: false, description: "The average purchase revenue per active user is the total purchase revenue per active user that logged any event.", category: "Ecommerce"}
+  - {name: average_revenue_per_user, type: number, label: "ARPU", api_name: averageRevenuePerUser, additive: false, description: "Average revenue per active user (ARPU).", category: "Ecommerce"}
+  - {name: average_session_duration, type: number, label: "Average session duration", api_name: averageSessionDuration, additive: false, description: "The average length of a session, in seconds.", popular: true}
+  - {name: bounce_rate, type: number, label: "Bounce rate", api_name: bounceRate, additive: false, description: "The share of sessions that were not engaged ((Sessions Minus Engaged sessions) divided by Sessions). GA4 gives it as a fraction (0.42 is 42%).", category: "Session"}
+  - {name: cart_to_view_rate, type: number, label: "Cart-to-view rate", api_name: cartToViewRate, additive: false, description: "The number of users who added a product(s) to their cart divided by the number of users who viewed the same product(s). GA4 gives it as a fraction (0.42 is 42%).", category: "Ecommerce"}
+  - {name: checkouts, type: integer, label: "Checkouts", description: "The number of times users started the checkout process.", popular: true}
+  - {name: crash_affected_users, type: integer, label: "Crash-affected users", api_name: crashAffectedUsers, additive: false, description: "The number of users that logged a crash in this row of the report.", category: "App stability"}
+  - {name: crash_free_users_rate, type: number, label: "Crash-free users rate", api_name: crashFreeUsersRate, additive: false, description: "The number of users without crash events (in this row of the report) divided by the total number of users. GA4 gives it as a fraction (0.42 is 42%).", category: "App stability"}
+  - {name: dau_per_mau, type: number, label: "DAU / MAU", api_name: dauPerMau, additive: false, description: "The rolling share of 30-day active users who are also 1-day active users. GA4 gives it as a fraction (0.42 is 42%).", category: "Users"}
+  - {name: dau_per_wau, type: number, label: "DAU / WAU", api_name: dauPerWau, additive: false, description: "The rolling share of 7-day active users who are also 1-day active users. GA4 gives it as a fraction (0.42 is 42%).", category: "Users"}
+  - {name: ecommerce_purchases, type: integer, label: "Ecommerce purchases", api_name: ecommercePurchases, description: "The number of times users completed a purchase.", popular: true}
+  - {name: engaged_sessions, type: integer, label: "Engaged sessions", api_name: engagedSessions, additive: false, description: "Sessions longer than 10 seconds, with a key event, or with 2 or more views. GA4 estimates the count (HyperLogLog++), so rows summed can differ from GA4's total by a few percent.", popular: true}
+  - {name: engagement_rate, type: number, label: "Engagement rate", api_name: engagementRate, additive: false, description: "The share of engaged sessions (Engaged sessions divided by Sessions). GA4 gives it as a fraction (0.42 is 42%).", popular: true}
+  - {name: event_count, type: integer, label: "Event count", api_name: eventCount, description: "The count of events.", popular: true}
+  - {name: event_count_per_user, type: number, label: "Event count per user", api_name: eventCountPerUser, additive: false, description: "The average number of events per user (Event count divided by Active users).", category: "Event"}
+  - {name: event_value, type: number, label: "Event value", api_name: eventValue, description: "The sum of the event parameter named value.", category: "Event"}
+  - {name: events_per_session, type: number, label: "Events per session", api_name: eventsPerSession, additive: false, description: "The average number of events per session (Event count divided by Sessions).", category: "Event"}
+  - {name: first_time_purchaser_rate, type: number, label: "First-time purchaser rate", api_name: firstTimePurchaserRate, additive: false, description: "The share of active users who made their first purchase. GA4 gives it as a fraction (0.42 is 42%).", category: "Ecommerce"}
+  - {name: first_time_purchasers, type: integer, label: "First time purchasers", api_name: firstTimePurchasers, description: "The number of users that completed their first purchase event.", category: "Ecommerce"}
+  - {name: gross_item_revenue, type: number, label: "Gross item revenue", api_name: grossItemRevenue, description: "The total revenue from items only.", category: "Ecommerce"}
+  - {name: gross_purchase_revenue, type: number, label: "Gross purchase revenue", api_name: grossPurchaseRevenue, description: "The sum of revenue from purchases made in your app or site.", category: "Ecommerce"}
+  - {name: item_discount_amount, type: number, label: "Item discount amount", api_name: itemDiscountAmount, description: "The monetary value of item discounts in eCommerce events.", category: "Ecommerce"}
+  - {name: item_list_click_events, type: integer, label: "Item-list click events", api_name: itemListClickEvents, description: "The number of times users clicked an item when it appeared in a list.", category: "Ecommerce"}
+  - {name: item_list_click_through_rate, type: number, label: "Item list click through rate", api_name: itemListClickThroughRate, additive: false, description: "The number of users who selected a list(s) divided by the number of users who viewed the same list(s). GA4 gives it as a fraction (0.42 is 42%).", category: "Ecommerce"}
+  - {name: item_list_view_events, type: integer, label: "Item-list view events", api_name: itemListViewEvents, description: "The number of times the item list was viewed.", category: "Ecommerce"}
+  - {name: item_promotion_click_through_rate, type: number, label: "Item promotion click through rate", api_name: itemPromotionClickThroughRate, additive: false, description: "The number of users who selected a promotion(s) divided by the number of users who viewed the same promotion(s). GA4 gives it as a fraction (0.42 is 42%).", category: "Ecommerce"}
+  - {name: item_refund_amount, type: number, label: "Item refund amount", api_name: itemRefundAmount, description: "Item refund amount is the total refunded transaction revenue from items only.", category: "Ecommerce"}
+  - {name: item_revenue, type: number, label: "Item revenue", api_name: itemRevenue, description: "The total revenue from purchases minus refunded transaction revenue from items only.", popular: true}
+  - {name: item_view_events, type: integer, label: "Item view events", api_name: itemViewEvents, description: "The number of times the item details were viewed.", category: "Ecommerce"}
+  - {name: items_added_to_cart, type: integer, label: "Items added to cart", api_name: itemsAddedToCart, description: "The number of units of a single item that were added to a cart.", category: "Ecommerce"}
+  - {name: items_checked_out, type: integer, label: "Items checked out", api_name: itemsCheckedOut, description: "The number of units of a single item that were checked out.", category: "Ecommerce"}
+  - {name: items_clicked_in_list, type: integer, label: "Items clicked in list", api_name: itemsClickedInList, description: "The number of units of a single item that were clicked in a list.", category: "Ecommerce"}
+  - {name: items_clicked_in_promotion, type: integer, label: "Items clicked in promotion", api_name: itemsClickedInPromotion, description: "The number of units of a single item that were clicked in a promotion.", category: "Ecommerce"}
+  - {name: items_purchased, type: integer, label: "Items purchased", api_name: itemsPurchased, description: "The number of units for a single item included in purchase events.", popular: true}
+  - {name: items_viewed, type: integer, label: "Items viewed", api_name: itemsViewed, description: "The number of units of a single item that were viewed.", category: "Ecommerce"}
+  - {name: items_viewed_in_list, type: integer, label: "Items viewed in list", api_name: itemsViewedInList, description: "The number of units of a single item that were viewed in a list.", category: "Ecommerce"}
+  - {name: items_viewed_in_promotion, type: integer, label: "Items viewed in promotion", api_name: itemsViewedInPromotion, description: "The number of units of a single item that were viewed in a promotion.", category: "Ecommerce"}
+  - {name: key_events, type: number, label: "Key events", api_name: keyEvents, description: "The count of key events.", popular: true}
+  - {name: new_users, type: integer, label: "New users", api_name: newUsers, description: "The number of users who interacted with your site or launched your app for the first time (event triggered: first_open or first_visit).", popular: true}
+  - {name: organic_google_search_average_position, type: number, label: "Organic Google Search average position", api_name: organicGoogleSearchAveragePosition, additive: false, description: "The average ranking of your website URLs for the query reported from Search Console.", category: "Search Console"}
+  - {name: organic_google_search_clicks, type: integer, label: "Organic Google Search clicks", api_name: organicGoogleSearchClicks, description: "The number of organic Google Search clicks reported from Search Console.", category: "Search Console"}
+  - {name: organic_google_search_impressions, type: integer, label: "Organic Google Search impressions", api_name: organicGoogleSearchImpressions, description: "The number of organic Google Search impressions reported from Search Console.", category: "Search Console"}
+  - {name: promotion_clicks, type: integer, label: "Promotion clicks", api_name: promotionClicks, description: "The number of times an item promotion was clicked.", category: "Ecommerce"}
+  - {name: promotion_views, type: integer, label: "Promotion views", api_name: promotionViews, description: "The number of times an item promotion was viewed.", category: "Ecommerce"}
+  - {name: publisher_ad_clicks, type: integer, label: "Publisher ad clicks", api_name: publisherAdClicks, description: "The number of ad_click events.", category: "Publisher ads"}
+  - {name: publisher_ad_impressions, type: integer, label: "Publisher ad impressions", api_name: publisherAdImpressions, description: "The number of ad_impression events.", category: "Publisher ads"}
+  - {name: purchase_revenue, type: number, label: "Purchase revenue", api_name: purchaseRevenue, description: "The sum of revenue from purchases minus refunded transaction revenue made in your app or site.", popular: true}
+  - {name: purchase_to_view_rate, type: number, label: "Purchase-to-view rate", api_name: purchaseToViewRate, additive: false, description: "The number of users who purchased a product(s) divided by the number of users who viewed the same product(s). GA4 gives it as a fraction (0.42 is 42%).", category: "Ecommerce"}
+  - {name: purchaser_rate, type: number, label: "Purchaser rate", api_name: purchaserRate, additive: false, description: "The share of active users who made 1 or more purchase transactions. GA4 gives it as a fraction (0.42 is 42%).", category: "Ecommerce"}
+  - {name: refund_amount, type: number, label: "Refund amount", api_name: refundAmount, description: "The total refunded transaction revenues.", category: "Ecommerce"}
+  - {name: screen_page_views, type: integer, label: "Views", api_name: screenPageViews, description: "The number of app screens or web pages your users viewed.", popular: true}
+  - {name: screen_page_views_per_session, type: number, label: "Views per session", api_name: screenPageViewsPerSession, additive: false, description: "The number of app screens or web pages your users viewed per session.", category: "Page / screen"}
+  - {name: screen_page_views_per_user, type: number, label: "Views per user", api_name: screenPageViewsPerUser, additive: false, description: "The number of app screens or web pages your users viewed per active user.", category: "Page / screen"}
+  - {name: scrolled_users, type: integer, label: "Scrolled users", api_name: scrolledUsers, additive: false, description: "The number of unique users who scrolled down at least 90% of the page.", category: "Users"}
+  - {name: session_key_event_rate, type: number, label: "Session key event rate", api_name: sessionKeyEventRate, additive: false, description: "The share of sessions in which any key event was triggered. GA4 gives it as a fraction (0.42 is 42%).", category: "Session"}
+  - {name: sessions, type: integer, label: "Sessions", additive: false, description: "The number of sessions that began. GA4 estimates the count (HyperLogLog++), so rows summed can differ from GA4's total by a few percent.", popular: true}
+  - {name: sessions_per_user, type: number, label: "Sessions per user", api_name: sessionsPerUser, additive: false, description: "The average number of sessions per user (Sessions divided by Active Users).", category: "Users"}
+  - {name: shipping_amount, type: number, label: "Shipping amount", api_name: shippingAmount, description: "Shipping amount associated with a transaction.", category: "Ecommerce"}
+  - {name: tax_amount, type: number, label: "Tax amount", api_name: taxAmount, description: "Tax amount associated with a transaction.", category: "Ecommerce"}
+  - {name: total_ad_revenue, type: number, label: "Total ad revenue", api_name: totalAdRevenue, description: "The total advertising revenue from both Admob and third-party sources.", category: "Publisher ads"}
+  - {name: total_purchasers, type: integer, label: "Total purchasers", api_name: totalPurchasers, additive: false, description: "The number of users that logged purchase events for the time period selected.", category: "Ecommerce"}
+  - {name: total_revenue, type: number, label: "Total revenue", api_name: totalRevenue, description: "The sum of revenue from purchases, subscriptions, and advertising (Purchase revenue plus Subscription revenue plus Ad revenue) minus refunded transaction revenue.", popular: true}
+  - {name: total_users, type: integer, label: "Total users", api_name: totalUsers, additive: false, description: "The number of distinct users who have logged at least one event, regardless of whether the site or app was in use when that event was logged.", popular: true}
+  - {name: transactions, type: integer, label: "Transactions", description: "The count of transaction events with purchase revenue.", popular: true}
+  - {name: transactions_per_purchaser, type: number, label: "Transactions per purchaser", api_name: transactionsPerPurchaser, additive: false, description: "The average number of transactions per purchaser.", category: "Ecommerce"}
+  - {name: user_engagement_duration, type: number, label: "User engagement", api_name: userEngagementDuration, description: "How long the site or app was in the foreground, in seconds.", popular: true}
+  - {name: user_key_event_rate, type: number, label: "User key event rate", api_name: userKeyEventRate, additive: false, description: "The share of users who triggered any key event. GA4 gives it as a fraction (0.42 is 42%).", category: "Event"}
+  - {name: wau_per_mau, type: number, label: "WAU / MAU", api_name: wauPerMau, additive: false, description: "The rolling share of 30-day active users who are also 7-day active users. GA4 gives it as a fraction (0.42 is 42%).", category: "Users"}
+# Ratios GA4 computes from the metrics above, named as in GA4. The picker shows each with its
+# formula and never exports it: a ratio of rows can't be added up. GA4 gives rates as fractions
+# (0.42 is 42%). `api_name` is GA4's own metric the formula must give, as `pipelinica fields
+# probe` checks (docs/field-selection.md). The other rates and averages divide by users or
+# sessions, which GA4 estimates (HyperLogLog++) and which don't add up exactly, so they are
+# exported as GA4's value per row (`additive: false`; owner, 2026-11-19).
+derived:
+  - {name: ads_cost_per_click, label: "Ads cost per click", formula: "advertiser_ad_cost / advertiser_ad_clicks", api_name: advertiserAdCostPerClick}
+  - {name: cost_per_key_event, label: "Cost per key event", formula: "advertiser_ad_cost / key_events", api_name: advertiserAdCostPerKeyEvent}
+  - {name: return_on_ad_spend, label: "Return on ad spend", formula: "total_revenue / advertiser_ad_cost", api_name: returnOnAdSpend}
+  - {name: organic_google_search_ctr, label: "Organic Google Search click through rate", formula: "organic_google_search_clicks / organic_google_search_impressions", api_name: organicGoogleSearchClickThroughRate}
+  - {name: first_time_purchasers_per_new_user, label: "First-time purchasers per new user", formula: "first_time_purchasers / new_users", api_name: firstTimePurchasersPerNewUser}
+# The wizard's presets: the 10 reports small businesses and agencies build most (traffic, campaigns,
+# landing pages, pages, shop items and more); the customer edits or replaces them. A report
+# takes at most 9 dimensions (with `date`) and 10 metrics.
+presets:
+  - name: Traffic acquisition
+    fields:
+      fields: [session_default_channel_group, active_users, sessions, engaged_sessions, user_engagement_duration, event_count, key_events, total_revenue]
+  - name: User acquisition
+    fields:
+      fields: [first_user_default_channel_group, total_users, new_users, engaged_sessions, event_count, key_events, total_revenue]
+  - name: Source / medium
+    fields:
+      fields: [session_source, session_medium, session_campaign_name, active_users, sessions, engaged_sessions, key_events, total_revenue]
+  # Only properties linked to Google Ads have these figures; ROAS and cost per click are formulas.
+  - name: Google Ads campaigns
+    fields:
+      fields: [session_google_ads_campaign_name, advertiser_ad_impressions, advertiser_ad_clicks, advertiser_ad_cost, sessions, key_events, total_revenue]
+  - name: Pages and screens
+    fields:
+      fields: [page_path, page_title, screen_page_views, active_users, user_engagement_duration, event_count, key_events]
+  - name: Landing pages
+    fields:
+      fields: [landing_page, sessions, active_users, new_users, user_engagement_duration, key_events, total_revenue]
+  - name: Events
+    fields:
+      fields: [event_name, event_count, total_users]
+  - name: Ecommerce items
+    fields:
+      fields: [item_name, items_viewed, items_added_to_cart, items_purchased, item_revenue]
+  - name: Devices
+    fields:
+      fields: [device_category, operating_system, browser, active_users, sessions, engaged_sessions, key_events]
+  - name: Countries
+    fields:
+      fields: [country, active_users, new_users, sessions, engaged_sessions, key_events]
+# What the API offers that this catalog doesn't (globs over Google's names), so the weekly API
+# check doesn't report it as new.
+excluded:
+  - {name: "cohort*", why: "cohort reports need a cohort spec, not daily rows"}
+  - {name: "nth*", why: "counted from the report's first day, so the value moves with every reload window"}
+  - {name: "dateHour", why: "the date and `hour` say the same"}
+  - {name: "dateHourMinute", why: "the date, `hour` and `minute` say the same"}
+  - {name: "customEvent:*", why: "custom definitions differ per property: not in a fixed catalog yet"}
+  - {name: "customUser:*", why: "custom definitions differ per property: not in a fixed catalog yet"}
+  - {name: "customItem:*", why: "custom definitions differ per property: not in a fixed catalog yet"}
+  - {name: "averageCustomEvent:*", why: "custom definitions differ per property: not in a fixed catalog yet"}
+  - {name: "countCustomEvent:*", why: "custom definitions differ per property: not in a fixed catalog yet"}
+  - {name: "*CustomChannelGroup:*", why: "custom channel groups differ per property: not in a fixed catalog yet"}
+  - {name: "customChannelGroup:*", why: "custom channel groups differ per property: not in a fixed catalog yet"}
+  - {name: "sessionKeyEventRate:*", why: "a rate per key event, named per property"}
+  - {name: "userKeyEventRate:*", why: "a rate per key event, named per property"}
+  - {name: "keyEvents:*", why: "key events per event name, named per property"}

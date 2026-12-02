@@ -1,0 +1,91 @@
+# Output columns of the RTB House source: the advertiser's RTB stats (`/v5/advertisers/{hash}/
+# rtb-stats`), one row per day (UTC: the API refuses `utcOffsetHours` here, seen 2026-11-15),
+# split by the breakdowns picked. Names are RTB House's, as legacy wrote them; legacy's
+# `schema_fields` keys are `group_by` and `metrics`. Which breakdowns combine, and which metrics
+# an advertiser offers (a performance advertiser: the 5 metrics below and the 3 ratios), is RTB
+# House's to say: the wizard's check and `pipelinica fields probe` ask it.
+fields:
+  - name: date
+    type: date
+    api_name: day
+    description: Day the row belongs to (UTC)
+    always: true
+  - {name: subcampaign, type: string, label: Subcampaign, group: group_by}
+  - {name: deviceType, type: string, label: Device type, group: group_by, description: "PC, MOBILE, PHONE, TABLET, TV, ..."}
+  - {name: userSegment, type: string, label: User segment, group: group_by, description: "VISITORS, SHOPPERS, BUYERS, NEW"}
+  - {name: country, type: string, label: Country, group: group_by, description: "ISO country code"}
+  # The rest of rtb-stats' groupBy values (RTB House's OpenAPI file, 2026-11-21). Each is beside the
+  # day: week to year label the row's day. RTB House refuses those an advertiser doesn't offer
+  # (hour and the business creative names, for the staging advertiser).
+  - {name: hour, type: string, label: Hour, group: group_by, category: Time, description: "Splits each day by hour"}
+  - {name: week, type: string, label: Week, group: group_by, category: Time, description: "The day's week, as RTB House writes it: 45 (2026)"}
+  - {name: month, type: string, label: Month, group: group_by, category: Time, description: "The day's month: 2026-11"}
+  - {name: quarter, type: string, label: Quarter, group: group_by, category: Time, description: "The day's quarter, as RTB House writes it: 04 (2026)"}
+  - {name: year, type: string, label: Year, group: group_by, category: Time}
+  - {name: advertiser, type: string, label: Advertiser ID, group: group_by, category: Advertiser, description: "The advertiser's hash, the same in every row"}
+  - {name: creative, type: string, label: Creative ID, group: group_by, category: Creatives}
+  - {name: creativeType, type: string, label: Creative type, group: group_by, category: Creatives}
+  - {name: creativePack, type: string, label: Creative pack ID, group: group_by, category: Creatives}
+  - {name: creativeNamesFamily, type: string, label: Creative family, group: group_by, category: Creatives}
+  - {name: creativeNamesBusiness, type: string, label: Creative name (business), group: group_by, category: Creatives}
+  - {name: creativeNamesPackBusiness, type: string, label: Creative pack name (business), group: group_by, category: Creatives}
+  - {name: category, type: string, label: Product category ID, group: group_by, category: Products}
+  # RTB House sends every number as a float (counts too); types follow legacy data_types.
+  - {name: impsCount, type: integer, label: Impressions, group: metrics}
+  - {name: clicksCount, type: integer, label: Clicks, group: metrics}
+  - {name: campaignCost, type: number, label: Cost, group: metrics, description: "In the advertiser's currency"}
+  - {name: conversionsCount, type: integer, label: Conversions, group: metrics, description: "Attributed (RTB House's last click within 30 days)"}
+  - {name: conversionsValue, type: number, label: Conversion value, group: metrics, description: "Attributed (RTB House's last click within 30 days)"}
+  # Metrics of other advertiser types (video, audio, branding): RTB House refuses those an advertiser
+  # doesn't offer (all of these, for the staging performance advertiser, 2026-11-21).
+  - {name: videoCompleteViews, type: integer, label: Video complete views, group: metrics, category: Video}
+  - {name: audioCompleteListens, type: integer, label: Audio complete listens, group: metrics, category: Audio}
+  - {name: visitsCount, type: integer, label: Visits, group: metrics, category: Traffic}
+  - {name: userReach, type: integer, label: User reach, group: metrics, category: Reach, additive: false, description: "Unique users reached in the row's days"}
+  - {name: userFrequency, type: number, label: User frequency, group: metrics, category: Reach, additive: false, description: "Average impressions per user in the row's days"}
+  - {name: viewabilityMeasurability, type: number, label: "Measurability (%)", group: metrics, category: Viewability, additive: false, description: "Share of impressions measured for viewability"}
+  - {name: viewabilityViewability, type: number, label: "Viewability (%)", group: metrics, category: Viewability, additive: false, description: "Share of measured impressions that were viewable"}
+  - {name: viewabilityCustomViewability, type: number, label: "Custom viewability (%)", group: metrics, category: Viewability, additive: false}
+  - {name: sspViewability, type: number, label: "SSP viewability (%)", group: metrics, category: Viewability, additive: false, description: "Viewability as the ad exchange reports it"}
+  - {name: evcpm, type: number, label: eVCPM, group: metrics, category: Viewability, additive: false, description: "Cost per 1,000 viewable impressions"}
+  - {name: evccpm, type: number, label: eVCCPM, group: metrics, category: Viewability, additive: false, description: "Cost per 1,000 impressions viewable by the custom rule"}
+# Ratios RTB House reports, named as in its panel: shown with their formula, never exported.
+# `api_name` is RTB House's own metric the formula must give, as `pipelinica fields probe`
+# checks (docs/field-selection.md).
+derived:
+  - {name: ctr, label: "CTR (%)", formula: "clicksCount / impsCount * 100", api_name: ctr}
+  - {name: cr, label: "Conversion rate (CR %)", formula: "conversionsCount / clicksCount * 100", api_name: cr}
+  - {name: ecps, label: "Cost of sale (ECPS %)", formula: "campaignCost / conversionsValue * 100", api_name: ecps}
+  - {name: ecpm, label: "eCPM (cost per 1,000 impressions)", formula: "campaignCost / impsCount * 1000", api_name: ecpm}
+  - {name: ecpc, label: "eCPC (cost per click)", formula: "campaignCost / clicksCount", api_name: ecpc}
+  - {name: ecpa, label: "eCPA (cost per conversion)", formula: "campaignCost / conversionsCount", api_name: ecpa}
+  - {name: roas, label: ROAS, formula: "conversionsValue / campaignCost", api_name: roas}
+  - {name: ecpv, label: "eCPV (cost per complete video view)", formula: "campaignCost / videoCompleteViews", api_name: ecpv}
+  - {name: vcr, label: "Video completion rate (VCR %)", formula: "videoCompleteViews / impsCount * 100", api_name: vcr}
+  - {name: ecpl, label: "eCPL (cost per complete listen)", formula: "campaignCost / audioCompleteListens", api_name: ecpl}
+  - {name: acr, label: "Audio completion rate (ACR %)", formula: "audioCompleteListens / impsCount * 100", api_name: acr}
+  - {name: cpvisit, label: Cost per visit, formula: "campaignCost / visitsCount", api_name: cpvisit}
+# The wizard's presets: RTB House Basic Stats is production's data_schemas/schemas[rtb_house]
+# (read 2026-11-15; its `day` is the always-present `date` here). `fields` is stored as the
+# pipeline's schema_fields.
+presets:
+  - name: RTB House Basic Stats
+    fields:
+      group_by: [subcampaign]
+      metrics: [impsCount, clicksCount, campaignCost, conversionsCount, conversionsValue]
+  - name: By device type
+    fields:
+      group_by: [subcampaign, deviceType]
+      metrics: [impsCount, clicksCount, campaignCost, conversionsCount, conversionsValue]
+  - name: By user segment
+    fields:
+      group_by: [subcampaign, userSegment]
+      metrics: [impsCount, clicksCount, campaignCost, conversionsCount, conversionsValue]
+  - name: By country
+    fields:
+      group_by: [subcampaign, country]
+      metrics: [impsCount, clicksCount, campaignCost, conversionsCount, conversionsValue]
+  - name: Daily totals
+    fields:
+      group_by: []
+      metrics: [impsCount, clicksCount, campaignCost, conversionsCount, conversionsValue]

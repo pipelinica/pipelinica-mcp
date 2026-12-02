@@ -1,0 +1,30 @@
+id: google_analytics
+name: Google Analytics 4
+roles: [source]
+auth:
+  kind: oauth2
+  provider: google
+  # Read-only: the Data API's reports and the Admin API's property list both take it. Legacy's
+  # Universal Analytics connector asked for the wider `analytics` (docs/connectors.md).
+  scopes:
+    - https://www.googleapis.com/auth/userinfo.email
+    - https://www.googleapis.com/auth/analytics.readonly
+  # AI clients' changes to a property's settings (connector `_admin.py`): asked only when the
+  # person allows changes on the connection (docs/mcp.md, section 11).
+  edit_scopes:
+    - https://www.googleapis.com/auth/analytics.edit
+# GA4 Data API v1beta (reports) and Admin API v1beta (the property list). Google lists no v1 and
+# no end date for v1beta (changelog read 2026-11-19).
+api_version: v1beta
+# Google's API schema page lists every dimension and metric (connector `_schema_page.py`).
+api_watch:
+  signal: public
+# Secret Manager: {"client_id": ..., "client_secret": ...} of the Google OAuth client.
+app_config_secret: google-oauth-client
+incremental:
+  date_column: date
+  # GA4 changes past days for a while: processing takes 24-48 hours, events may arrive up to 7
+  # days late, and key-event credit shifts for up to 12 days (support.google.com/analytics/
+  # answer/11198161). 14 days covers them with a margin.
+  restatement_days: 14
+  periods: [week, month, year, range]

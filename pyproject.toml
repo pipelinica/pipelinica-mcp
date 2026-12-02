@@ -1,0 +1,55 @@
+[project]
+name = "pipelinica-mcp"
+version = "0.1.0"
+description = "Pipelinica MCP: read reports and make previewed changes on your ad platforms from an AI client"
+readme = "README.md"
+license = "LicenseRef-FSL-1.1-ALv2"
+license-files = ["LICENSE.md"]
+requires-python = ">=3.13"
+dependencies = [
+    "facebook-business>=26.0.4,<27",
+    "google-auth[requests]>=2.62.2",
+    "mcp==2.3.0",
+    "pyarrow>=26.0.1",
+    "pydantic>=2.14.3",
+    "pyyaml>=6.0.3",
+    "requests>=2.34.2",
+    "tzdata>=2026.6",
+    "uvicorn>=0.54.0",
+]
+
+[project.urls]
+Homepage = "https://pipelinica.com/mcp/"
+
+[project.scripts]
+pipelinica-mcp = "pipelinica.mcp.selfhost:main"
+
+[build-system]
+requires = ["uv_build>=0.11.26,<0.12.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "pipelinica"
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28.1",
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "responses>=0.26.3",
+    "types-pyyaml>=6.0.12.20261111",
+    "types-requests>=2.33.0.20261030",
+]
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+files = ["src"]
+
+[[tool.mypy.overrides]]
+module = ["pyarrow", "pyarrow.*", "facebook_business.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["--import-mode=importlib", "--strict-markers", "-ra"]

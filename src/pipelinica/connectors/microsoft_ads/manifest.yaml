@@ -1,0 +1,33 @@
+id: microsoft_ads
+name: Microsoft Advertising
+roles: [source]
+auth:
+  kind: oauth2
+  provider: microsoft
+  # Microsoft identity platform, `common` tenant: Microsoft Advertising's scope (MFA required;
+  # `bingads.manage` tokens are no longer accepted) and offline_access for a refresh token.
+  scopes:
+    - https://ads.microsoft.com/msads.manage
+    - offline_access
+# Microsoft Advertising API v13 over REST (JSON). Its SOAP endpoints end on 2027-01-31; no sunset
+# is announced for v13 REST (checked 2026-11-20).
+api_version: v13
+# How `pipelinica fields watch` learns of API changes (docs/adding-a-connector.md): the report
+# column enums of Microsoft's REST SDK on GitHub (BingAds/BingAds-Python-SDK, branch main).
+api_watch:
+  signal: public
+# Secret Manager: {"client_id": ..., "client_secret": ..., "developer_token": ...}: the Microsoft
+# Entra app customers connect to, and the universal developer token of Pipelinica's Microsoft
+# Advertising account (every API call sends it).
+app_config_secret: microsoft-ads-app
+incremental:
+  date_column: date
+  # Conversions are credited to the click's day; a goal's conversion window is up to 90 days
+  # (owner, 2026-11-20).
+  restatement_days: 90
+  # Daily data goes back 36 months.
+  max_history_days: 1095
+  # Rows per week (Monday to Sunday), calendar month or year: the report's own Aggregation, which
+  # counts the whole period. Range: one row per object for the whole range (Aggregation
+  # Summary, no TimePeriod column).
+  periods: [week, month, year, range]

@@ -1,0 +1,17 @@
+# Every field this source can export: all that the platform's API offers (docs/field-selection.md).
+# type: string, integer, number, boolean, date or datetime. The fields step shows the
+# `popular: true` fields first, then a heading per `category` (owner, 2026-11-21).
+fields:
+  - name: date
+    type: date
+    description: Day the row belongs to
+  # - {name: impressions, type: integer, label: Impressions, popular: true}
+  # - {name: video_plays, type: integer, label: Video plays, category: Video}
+# Fields named at run time (for example one column per conversion type), matched by a regex:
+# dynamic:
+#   - pattern: '.+\.actions'
+#     type: integer
+# Names the API offers that we deliberately don't, as globs over the platform's names, each with
+# its reason; the weekly API check then doesn't report them as new:
+# excluded:
+#   - {name: '*_histogram', why: no column type for a histogram}

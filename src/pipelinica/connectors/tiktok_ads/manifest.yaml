@@ -1,0 +1,29 @@
+id: tiktok_ads
+name: TikTok Ads
+roles: [source]
+auth:
+  kind: oauth2
+  provider: tiktok
+  # TikTok's authorize URL takes no scopes: the developer app's settings grant them.
+  scopes: []
+api_version: v1.3
+# How `pipelinica fields watch` learns of API changes (docs/adding-a-connector.md).
+# The developer portal's four report pages (slugs basic-reports-supported-metrics, -dimensions and
+# audience-reports-supported-metrics, -dimensions; version 1.3) at
+# https://business-api.tiktok.com/gateway/api/doc/client/node/get/v2/, read by `api_watch()`:
+# Markdown tables of every name, served as JSON without a login (WatchSpec has no `sources` key).
+api_watch:
+  signal: public
+# Secret Manager: {"app_id": ..., "secret": ...} of the TikTok developer app customers connected
+# to. Listing advertisers needs it; reports need only the token.
+app_config_secret: tiktok-app
+# Rows are reloaded by date (owner, 2026-11-12: legacy reloaded everything from start_date).
+incremental:
+  date_column: date
+  restatement_days: 30
+  # A report without stat_time_day spans at most 366 days counting both ends ("max time span must
+  # be less than 365 days" for 367; probed 2026-11-21). A calendar year (365 or 366 days) fits
+  # that limit, so a year is one request, never split. A range is one request of at most 366 days
+  # (reach is TikTok's own for exactly that range).
+  periods: [week, month, year, range]
+  max_range_days: 366

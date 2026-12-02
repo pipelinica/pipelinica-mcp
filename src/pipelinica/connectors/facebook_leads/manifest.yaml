@@ -1,0 +1,33 @@
+id: facebook_leads
+name: Facebook Lead Ads  # display name (owner, 2026-11-15; docs/decision.md); the id stays legacy's key
+roles: [source]
+auth:
+  kind: oauth2
+  provider: meta
+  # Legacy's (pipeline_web/app/routes/facebook_login.py), on the same Facebook app as Facebook Ads.
+  scopes: [email, pages_show_list, pages_manage_ads, pages_read_engagement, leads_retrieval, ads_management]
+# Offered from the switch to the new app without the real-data proof (owner, 2026-11-15): no
+# reachable account had a lead yet; the proof follows on a test campaign.
+api_version: v27.0
+# Not for AI clients (owner, 2026-11-25): a report holds the leads' names, e-mails and phone
+# numbers, which the MCP would pass to the AI provider (docs/mcp.md).
+mcp: false
+# Legacy reloaded every lead from the start date on every run. Meta serves leads for about 90
+# days only (probed 2026-11-15: leads of February and March 2026 no longer come back), so a full
+# replace would drop older leads from the destination. Every run still reloads all Meta serves
+# (90 days, never more: Meta has nothing older), but merged by day, so older days stay. A shorter
+# window would fail every quiet run: the engine reports 0 rows as "No new data found", which here
+# happens, as legacy's "No data found", only after 90 days without a lead. The window's length
+# costs no requests (one per ad either way).
+incremental:
+  date_column: date
+  restatement_days: 90
+  max_history_days: 90
+# How `pipelinica fields watch` learns of API changes (docs/adding-a-connector.md): public or
+# live once the connector's reader, `api_watch()`, is built.
+api_watch:
+  signal: probe_only
+  why: reader not built yet
+# Secret Manager: {"app_id": ..., "app_secret": ...} of the Facebook app customers connected to
+# (shared with Facebook Ads).
+app_config_secret: facebook-app

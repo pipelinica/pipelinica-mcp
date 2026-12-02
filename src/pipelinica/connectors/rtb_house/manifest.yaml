@@ -1,0 +1,21 @@
+id: rtb_house
+name: RTB House
+roles: [source]
+auth:
+  # Legacy's login form: stored as users/{email}.accesses.rtb_house.{login}.access, the login as
+  # the access id. Sent as HTTP Basic auth.
+  kind: credentials
+  fields:
+    - {key: login, label: Login}
+    - {key: password, label: Password, secret: true}
+  access_id: login
+api_version: v5
+# How `pipelinica fields watch` learns of API changes (docs/adding-a-connector.md): RTB House's
+# public OpenAPI file, read by `api_watch()`.
+api_watch:
+  signal: public
+# Rows are reloaded by date. RTB House's default conversion convention is "Last Click 30d".
+incremental:
+  date_column: date
+  restatement_days: 30
+  periods: [week, month, year, range]

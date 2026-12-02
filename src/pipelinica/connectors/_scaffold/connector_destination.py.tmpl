@@ -1,0 +1,31 @@
+
+
+class ${class_name}DestinationConfig(ConnectorConfig):
+    """Destination settings stored in the pipeline document, under the legacy step_data keys."""
+
+    # TODO: add the fields the wizard stores, for example: spreadsheet_id: str
+
+
+class ${class_name}Destination(Destination[${class_name}DestinationConfig]):
+    config_model = ${class_name}DestinationConfig
+
+    def last_loaded_date(
+        self,
+        config: ${class_name}DestinationConfig,
+        date_column: str,
+        ctx: Ctx,
+    ) -> dt.date | None:
+        # TODO: return the latest date_column value already stored, or None if there is none.
+        raise NotImplementedError
+
+    def begin(
+        self,
+        config: ${class_name}DestinationConfig,
+        mode: WriteMode,
+        ctx: Ctx,
+    ) -> WriteTransaction:
+        # TODO: return a transaction that stages the rows and shows them all at once on commit.
+        raise NotImplementedError
+
+
+destination = ${class_name}Destination()

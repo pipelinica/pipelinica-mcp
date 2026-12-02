@@ -1,0 +1,27 @@
+id: google_tag_manager
+name: Google Tag Manager
+# The MCP only (docs/mcp.md, decision 13): AI clients read and change containers through its
+# reads and actions; pipelines never offer it.
+roles: [tools]
+auth:
+  kind: oauth2
+  provider: google
+  # Reporting reads every container part. Changes ask the rest when the person allows them on
+  # the connection (incremental authorization): edit.containers (workspaces, tags, triggers,
+  # variables, folders, templates, zones, clients, transformations, environments, containers),
+  # edit.containerversions (versions, quick preview), publish (publish, reauthorize an
+  # environment). Never asked: manage.users, manage.accounts, delete.containers.
+  scopes:
+    - https://www.googleapis.com/auth/userinfo.email
+    - https://www.googleapis.com/auth/tagmanager.readonly
+  edit_scopes:
+    - https://www.googleapis.com/auth/tagmanager.edit.containers
+    - https://www.googleapis.com/auth/tagmanager.edit.containerversions
+    - https://www.googleapis.com/auth/tagmanager.publish
+# Tag Manager API v2 (REST). Google lists no end date for v2 (discovery revision 20261119).
+api_version: v2
+# The API's discovery document lists every method and resource field (`api_watch()`).
+api_watch:
+  signal: public
+# Secret Manager: {"client_id": ..., "client_secret": ...} of the Google OAuth client.
+app_config_secret: google-oauth-client

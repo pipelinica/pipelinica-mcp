@@ -1,0 +1,757 @@
+# Output columns of the Facebook Ads source. Types follow legacy data_schemas/data_types
+# (2026-11-11); ids not listed there were left as text by legacy. `levels`: the Insights `level`
+# a field can be picked at; Facebook leaves out, without an error, a field of a lower level
+# (`ad_name` at campaign level, probed 2026-11-12), so the menu must not offer it.
+levels:
+  - {id: ad, name: Ads}  # legacy's only level
+  - {id: adset, name: Ad sets}
+  - {id: campaign, name: Campaigns}
+  - {id: account, name: Account}
+fields:
+  - name: date
+    type: date
+    description: Day the row belongs to (Insights date_start)
+    always: true
+  - {name: account_id, type: string, label: Account ID, popular: true}
+  - {name: account_name, type: string, label: Account name, popular: true}
+  - {name: account_currency, type: string, label: Account currency, popular: true}
+  - {name: objective, type: string, label: Objective, levels: [ad, adset, campaign], popular: true}
+  - {name: campaign_id, type: string, label: Campaign ID, levels: [ad, adset, campaign], popular: true}
+  - {name: campaign_name, type: string, label: Campaign name, levels: [ad, adset, campaign], popular: true}
+  - {name: adset_id, type: string, label: Ad set ID, levels: [ad, adset], popular: true}
+  - {name: adset_name, type: string, label: Ad set name, levels: [ad, adset], popular: true}
+  - {name: ad_id, type: string, label: Ad ID, levels: [ad], popular: true}
+  - {name: ad_name, type: string, label: Ad name, levels: [ad], popular: true}
+  - {name: impressions, type: integer, label: Impressions, popular: true}
+  - {name: clicks, type: integer, label: Clicks (all), popular: true}
+  - {name: inline_link_clicks, type: integer, label: Link clicks, popular: true}
+  - {name: spend, type: number, label: Amount spent, popular: true}
+  # Unique people: a day's reach can't be added to another's. With a breakdown, Facebook leaves
+  # reach and frequency out for days more than 13 months back (probed 2026-11-12): empty, not 0.
+  - name: reach
+    type: integer
+    label: Reach
+    additive: false
+    description: People who saw the ads in the row's day. With a breakdown, empty for days more than 13 months back.
+    popular: true
+  - name: frequency
+    type: number
+    label: Frequency
+    additive: false
+    description: Average times each person saw the ads in the row's day. With a breakdown, empty for days more than 13 months back.
+    popular: true
+  # Facebook answers each of these as a list of {action_type, value} entries; the export is one
+  # column, the entries' sum (_rows.LIST_FIELDS). Video counts are of video views.
+  - {name: outbound_clicks, type: integer, label: Outbound clicks, description: "Clicks on links that take people off Facebook"}
+  - {name: video_play_actions, type: integer, label: Video plays, category: Video}
+  - {name: video_p25_watched_actions, type: integer, label: Video plays at 25%, category: Video}
+  - {name: video_p50_watched_actions, type: integer, label: Video plays at 50%, category: Video}
+  - {name: video_p75_watched_actions, type: integer, label: Video plays at 75%, category: Video}
+  - {name: video_p95_watched_actions, type: integer, label: Video plays at 95%, category: Video}
+  - {name: video_p100_watched_actions, type: integer, label: Video plays at 100%, category: Video}
+  - {name: video_thruplay_watched_actions, type: integer, label: ThruPlays, category: Video, description: "Video plays to the end, or for at least 15 seconds"}
+  - {name: video_30_sec_watched_actions, type: integer, label: 30-second video plays, category: Video}
+  - name: video_avg_time_watched_actions
+    type: number
+    label: Video average play time
+    category: Video
+    additive: false
+    description: Average seconds each video play lasted, in the row's day. Empty where Facebook gives none.
+  # Added 2026-11-21 (every field Insights offers). Its list fields (video counts, unique
+  # outbound clicks) come as one entry each, exported as one column like those above.
+  - {name: buying_type, type: string, label: "Buying type", levels: [ad, adset, campaign], category: "Settings", description: "Whether the campaign is bought by auction or by reservation"}
+  - {name: optimization_goal, type: string, label: "Optimization goal", levels: [ad, adset], category: "Settings", description: "What the ad set's delivery optimizes for"}
+  - {name: attribution_setting, type: string, label: "Attribution setting", category: "Settings", description: "The attribution window of the row's conversions; \"multiple\" where they differ"}
+  - {name: anchor_event_attribution_setting, type: string, label: "Anchor event attribution setting", category: "Settings"}
+  - {name: multi_event_conversion_attribution_setting, type: string, label: "Multi-event conversion attribution setting", category: "Settings"}
+  - {name: created_time, type: string, label: "Created time", levels: [ad, adset, campaign], category: "Settings", description: "When the row's ad, ad set or campaign was created"}
+  - {name: updated_time, type: string, label: "Updated time", levels: [ad, adset, campaign], category: "Settings", description: "When the row's ad, ad set or campaign was last changed"}
+  - {name: adset_start, type: string, label: "Ad set start", levels: [ad, adset], category: "Settings"}
+  - {name: adset_end, type: string, label: "Ad set end", levels: [ad, adset], category: "Settings"}
+  - {name: quality_ranking, type: string, label: "Quality ranking", levels: [ad], category: "Ad relevance", description: "The ad's perceived quality, against ads competing for the same audience"}
+  - {name: engagement_rate_ranking, type: string, label: "Engagement rate ranking", levels: [ad], category: "Ad relevance", description: "The ad's expected engagement rate, against ads competing for the same audience"}
+  - {name: conversion_rate_ranking, type: string, label: "Conversion rate ranking", levels: [ad], category: "Ad relevance", description: "The ad's expected conversion rate, against ads with the same optimization goal"}
+  - {name: creative_media_type, type: string, label: "Creative media type", category: "Creative"}
+  - {name: creative_diversity_label, type: string, label: "Creative diversity label", category: "Creative"}
+  - {name: creative_diversity_score, type: string, label: "Creative diversity score", category: "Creative"}
+  - {name: anchor_events_performance_indicator, type: string, label: "Anchor events performance indicator", category: "Results"}
+  - {name: result_values_performance_indicator, type: string, label: "Result values performance indicator", levels: [ad, adset, campaign], category: "Results"}
+  - {name: place_page_name, type: string, label: "Place page name"}
+  - {name: product_retailer_id, type: string, label: "Product retailer ID", category: "Catalog and products"}
+  - {name: product_group_retailer_id, type: string, label: "Product group retailer ID", category: "Catalog and products"}
+  - {name: auction_bid, type: string, label: "Auction bid", category: "Auction"}
+  - {name: auction_competitiveness, type: string, label: "Auction competitiveness", category: "Auction"}
+  - {name: auction_max_competitor_bid, type: string, label: "Auction max competitor bid", category: "Auction"}
+  - {name: wish_bid, type: number, label: "Wish bid", additive: false, category: "Auction"}
+  - {name: msa_seller_budget, type: integer, label: "MSA seller budget", additive: false}
+  - {name: inline_post_engagement, type: integer, label: "Post engagements", category: "Engagement", description: "Actions on the ad's post: reactions, comments, shares, clicks, video plays"}
+  - {name: unique_clicks, type: integer, label: "Unique clicks (all)", additive: false, category: "Engagement", description: "People who clicked, in the row's day"}
+  - {name: unique_inline_link_clicks, type: integer, label: "Unique link clicks", additive: false, category: "Engagement", description: "People who clicked a link, in the row's day"}
+  - {name: unique_outbound_clicks, type: integer, label: "Unique outbound clicks", additive: false, category: "Engagement", description: "People who clicked a link that leaves Facebook, in the row's day"}
+  - {name: instagram_profile_follow, type: integer, label: "Instagram follows", category: "Engagement"}
+  - {name: instagram_profile_visits, type: integer, label: "Instagram profile visits", levels: [ad, adset, campaign], category: "Engagement"}
+  - {name: instagram_upcoming_event_reminders_set, type: integer, label: "Instagram event reminders set", category: "Engagement"}
+  - {name: unique_ctr, type: number, label: "Unique CTR (all), %", additive: false, category: "Engagement", description: "Facebook's own value for the row: don't add it up."}
+  - {name: unique_inline_link_click_ctr, type: number, label: "Unique CTR (link click-through rate), %", additive: false, category: "Engagement", description: "Facebook's own value for the row: don't add it up."}
+  - {name: unique_link_clicks_ctr, type: number, label: "Unique link clicks CTR, %", additive: false, category: "Engagement", description: "Facebook's own value for the row: don't add it up."}
+  - {name: unique_outbound_clicks_ctr, type: number, label: "Unique outbound CTR, %", additive: false, category: "Engagement", description: "Facebook's own value for the row: don't add it up."}
+  - {name: cost_per_unique_click, type: number, label: "Cost per unique click (all)", additive: false, category: "Engagement", description: "Facebook's own value for the row: don't add it up."}
+  # Not spend / inline_post_engagement, nor any ratio of exported columns (staging 2026-11-21).
+  - {name: cost_per_inline_post_engagement, type: number, label: "Cost per post engagement", additive: false, category: "Engagement", description: "Facebook's own value for the row: don't add it up."}
+  - {name: cost_per_unique_inline_link_click, type: number, label: "Cost per unique link click", additive: false, category: "Engagement", description: "Facebook's own value for the row: don't add it up."}
+  - {name: cost_per_unique_outbound_click, type: number, label: "Cost per unique outbound click", additive: false, category: "Engagement", description: "Facebook's own value for the row: don't add it up."}
+  - {name: video_continuous_2_sec_watched_actions, type: integer, label: "2-second continuous video plays", category: "Video"}
+  - {name: video_6_sec_watched_actions, type: integer, label: "6-second video plays", category: "Video"}
+  - {name: video_15_sec_watched_actions, type: integer, label: "15-second video plays", category: "Video"}
+  - {name: unique_video_continuous_2_sec_watched_actions, type: integer, label: "Unique 2-second continuous video plays", additive: false, levels: [ad, adset, campaign], category: "Video", description: "People, in the row's day"}
+  - {name: unique_video_view_15_sec, type: integer, label: "Unique 15-second video plays", additive: false, category: "Video", description: "People, in the row's day"}
+  - {name: video_time_watched_actions, type: number, label: "Video time watched", category: "Video"}
+  - {name: full_view_impressions, type: integer, label: "Full view impressions", category: "Reach and awareness"}
+  - {name: full_view_reach, type: integer, label: "Full view reach", additive: false, category: "Reach and awareness", description: "People, in the row's day"}
+  - {name: advanced_reach_1d_lookback, type: integer, label: "Reach (1-day lookback)", additive: false, category: "Reach and awareness"}
+  - {name: advanced_reach_7d_lookback, type: integer, label: "Reach (7-day lookback)", additive: false, category: "Reach and awareness"}
+  - {name: advanced_reach_28d_lookback, type: integer, label: "Reach (28-day lookback)", additive: false, category: "Reach and awareness"}
+  - {name: estimated_ad_recallers, type: integer, label: "Estimated ad recall lift (people)", additive: false, levels: [ad, adset, campaign], category: "Reach and awareness", description: "An estimate of people, in the row's day"}
+  - {name: estimated_ad_recall_rate, type: number, label: "Estimated ad recall lift rate, %", additive: false, levels: [ad, adset, campaign], category: "Reach and awareness", description: "Facebook's own value for the row: don't add it up."}
+  - {name: cost_per_estimated_ad_recallers, type: number, label: "Cost per estimated ad recall lift (people)", additive: false, levels: [ad, adset, campaign], category: "Reach and awareness", description: "Facebook's own value for the row: don't add it up."}
+  - {name: cpp, type: number, label: "CPP (cost per 1,000 people reached)", additive: false, category: "Reach and awareness", description: "Facebook's own value for the row: don't add it up."}
+  - {name: social_spend, type: number, label: "Social spend", description: "Amount spent on impressions shown with social information, such as a friend who liked the Page"}
+  - {name: dda_countby_convs, type: number, label: "Data-driven attribution conversions", category: "Conversions"}
+  - {name: product_views, type: integer, label: "Product views", category: "Catalog and products"}
+  - {name: shop_clicks, type: integer, label: "Shop clicks", category: "Shops"}
+  - {name: shops_assisted_purchases, type: integer, label: "Shops assisted purchases", category: "Shops"}
+  - {name: qualifying_question_qualify_answer_rate, type: number, label: "Qualifying answer rate, %", additive: false, category: "Leads", description: "Facebook's own value for the row: don't add it up."}
+  - {name: messages_delivered, type: integer, label: "Messages delivered", category: "Messaging"}
+  - {name: messages_delivered_ctr, type: number, label: "Messages delivered CTR, %", additive: false, category: "Messaging", description: "Facebook's own value for the row: don't add it up."}
+  - {name: read_rate, type: number, label: "Read rate, %", additive: false, category: "Messaging", description: "Facebook's own value for the row: don't add it up."}
+  - {name: marketing_messages_sent, type: integer, label: "Marketing messages sent", category: "Messaging"}
+  - {name: marketing_messages_delivered, type: integer, label: "Marketing messages delivered", category: "Messaging"}
+  - {name: marketing_messages_read, type: integer, label: "Marketing messages read", category: "Messaging"}
+  - {name: marketing_messages_link_btn_click, type: integer, label: "Marketing messages link button clicks", category: "Messaging"}
+  - {name: marketing_messages_quick_reply_btn_click, type: integer, label: "Marketing messages quick reply button clicks", category: "Messaging"}
+  - {name: marketing_messages_spend, type: number, label: "Marketing messages amount spent", category: "Messaging"}
+  - {name: marketing_messages_spend_currency, type: string, label: "Marketing messages spend currency", category: "Messaging"}
+  - {name: marketing_messages_delivery_rate, type: number, label: "Marketing messages delivery rate, %", additive: false, category: "Messaging", description: "Facebook's own value for the row: don't add it up."}
+  - {name: marketing_messages_read_rate, type: number, label: "Marketing messages read rate, %", additive: false, category: "Messaging", description: "Facebook's own value for the row: don't add it up."}
+  - {name: marketing_messages_link_btn_click_rate, type: number, label: "Marketing messages link button click rate, %", additive: false, category: "Messaging", description: "Facebook's own value for the row: don't add it up."}
+  - {name: marketing_messages_quick_reply_btn_click_rate, type: number, label: "Marketing messages quick reply button click rate, %", additive: false, category: "Messaging", description: "Facebook's own value for the row: don't add it up."}
+  - {name: marketing_messages_media_view_rate, type: number, label: "Marketing messages media view rate, %", additive: false, category: "Messaging", description: "Facebook's own value for the row: don't add it up."}
+  - {name: marketing_messages_phone_call_btn_click_rate, type: number, label: "Marketing messages phone call button click rate, %", additive: false, category: "Messaging", description: "Facebook's own value for the row: don't add it up."}
+  - {name: marketing_messages_click_rate_benchmark, type: number, levels: [ad], label: "Marketing messages click rate benchmark, %", additive: false, category: "Messaging", description: "Facebook's own value for the row: don't add it up."}
+  - {name: marketing_messages_read_rate_benchmark, type: number, levels: [ad], label: "Marketing messages read rate benchmark, %", additive: false, category: "Messaging", description: "Facebook's own value for the row: don't add it up."}
+  - {name: instant_experience_clicks_to_open, type: integer, label: "Instant Experience clicks to open", category: "Instant Experience"}
+  - {name: instant_experience_clicks_to_start, type: integer, label: "Instant Experience clicks to start", category: "Instant Experience"}
+  - {name: instant_experience_outbound_clicks, type: integer, label: "Instant Experience outbound clicks", category: "Instant Experience"}
+  - {name: canvas_avg_view_percent, type: number, label: "Instant Experience view percentage", additive: false, category: "Instant Experience", description: "Facebook's own value for the row: don't add it up."}
+  - {name: canvas_avg_view_time, type: number, label: "Instant Experience view time", additive: false, category: "Instant Experience", description: "Facebook's own value for the row: don't add it up."}
+  - {name: playable_average_game_length, type: number, label: "Playable average game length", additive: false, category: "Playables", description: "Facebook's own value for the row: don't add it up."}
+  - {name: playable_game_start_rate, type: number, label: "Playable game start rate, %", additive: false, category: "Playables", description: "Facebook's own value for the row: don't add it up."}
+  - {name: total_postbacks, type: integer, label: "SKAN postbacks", category: "iOS app installs (SKAN)", description: "Apple's SKAdNetwork postbacks"}
+  # Breakdowns split each row. Which ones combine is Facebook's to say (the connector's check).
+  - {name: age, type: string, label: Age, group: breakdowns, popular: true}
+  - {name: gender, type: string, label: Gender, group: breakdowns, popular: true}
+  - {name: country, type: string, label: Country, group: breakdowns, popular: true}
+  - {name: region, type: string, label: Region, group: breakdowns, popular: true}
+  - {name: device_platform, type: string, label: Device platform, group: breakdowns, popular: true}
+  # Ads Manager's delivery breakdowns: where the ad was shown, and on which device.
+  - name: publisher_platform
+    type: string
+    label: Platform
+    description: Facebook, Instagram, Audience Network, Messenger or Threads
+    group: breakdowns
+    popular: true
+  - name: platform_position
+    type: string
+    label: Placement
+    description: Where on the platform the ad was shown, such as feed, stories or reels. Facebook gives it only with Platform
+    group: breakdowns
+    popular: true
+  - name: impression_device
+    type: string
+    label: Impression device
+    description: The device the ad was seen on, such as iPhone, Android smartphone or desktop
+    group: breakdowns
+    popular: true
+  - {name: product_id, type: string, label: "Product ID", group: breakdowns, category: "Catalog and products", description: "The catalog product of the impression, click or action"}
+  - {name: hourly_stats_aggregated_by_advertiser_time_zone, type: string, label: "Hour (account time zone)", group: breakdowns, category: "Time", description: "The hour of delivery in the ad account's time zone. Facebook gives reach and frequency as 0 with it"}
+  - {name: hourly_stats_aggregated_by_audience_time_zone, type: string, label: "Hour (viewer's time zone)", group: breakdowns, category: "Time", description: "The hour of delivery in the viewer's time zone. Facebook gives reach and frequency as 0 with it"}
+  - {name: frequency_value, type: string, label: "Frequency (times shown)", group: breakdowns, category: "Delivery", description: "Only for reservation campaigns: how many times each person was shown the ad, with reach"}
+  - {name: comscore_market, type: string, label: "Comscore market", group: breakdowns, category: "Delivery", description: "Needs Comscore enabled on the ad account"}
+  - {name: place_page_id, type: string, label: "Place page ID", group: breakdowns, levels: [ad, adset, campaign], category: "Delivery"}
+  - {name: conversion_destination, type: string, label: "Conversion destination", group: breakdowns, category: "Delivery"}
+  - {name: landing_destination, type: string, label: "Landing destination", group: breakdowns, category: "Delivery"}
+  - {name: placement_path, type: string, label: "Placement path", group: breakdowns, category: "Delivery"}
+  - {name: is_auto_advance, type: string, label: "Auto advance", group: breakdowns, category: "Delivery"}
+  - {name: reels_trending_topic, type: string, label: "Reels trending topic", group: breakdowns, category: "Delivery"}
+  - {name: signal_source, type: string, label: "Signal source", group: breakdowns, category: "Without action types", description: "Facebook gives it only without the columns per action type"}
+  - {name: signal_source_bucket, type: string, label: "Signal source bucket", group: breakdowns, category: "Delivery"}
+  - {name: overlap_segment, type: string, label: "Overlap segment", group: breakdowns, category: "Delivery"}
+  - {name: user_persona_id, type: string, label: "User persona ID", group: breakdowns, category: "Delivery"}
+  - {name: user_persona_name, type: string, label: "User persona name", group: breakdowns, category: "Delivery"}
+  - {name: rule_set_id, type: string, label: "Rule set ID", group: breakdowns, category: "Delivery"}
+  - {name: rule_set_name, type: string, label: "Rule set name", group: breakdowns, category: "Delivery"}
+  - {name: internal_campaign_id, type: string, label: "Internal campaign ID", group: breakdowns, category: "Delivery"}
+  - {name: marketing_messages_btn_name, type: string, label: "Marketing messages button", group: breakdowns, category: "Delivery"}
+  - {name: pa_creator_ig_handle, type: string, label: "Partnership ad creator (Instagram handle)", group: breakdowns, category: "Delivery", description: "Facebook gives it as the only breakdown"}
+  - {name: ad_format_asset, type: string, label: "Ad format asset", group: breakdowns, levels: [ad, adset, campaign], category: "Creative assets", description: "Dynamic Creative: the asset of the impression, click or action"}
+  - {name: body_asset, type: string, label: "Body asset (primary text)", group: breakdowns, levels: [ad, adset, campaign], category: "Creative assets", description: "Dynamic Creative: the asset of the impression, click or action"}
+  - {name: title_asset, type: string, label: "Title asset (headline)", group: breakdowns, levels: [ad, adset, campaign], category: "Creative assets", description: "Dynamic Creative: the asset of the impression, click or action"}
+  - {name: description_asset, type: string, label: "Description asset", group: breakdowns, levels: [ad, adset, campaign], category: "Creative assets", description: "Dynamic Creative: the asset of the impression, click or action"}
+  - {name: call_to_action_asset, type: string, label: "Call to action asset", group: breakdowns, levels: [ad, adset, campaign], category: "Creative assets", description: "Dynamic Creative: the asset of the impression, click or action"}
+  - {name: image_asset, type: string, label: "Image asset", group: breakdowns, levels: [ad, adset, campaign], category: "Creative assets", description: "Dynamic Creative: the asset of the impression, click or action"}
+  - {name: video_asset, type: string, label: "Video asset", group: breakdowns, levels: [ad, adset, campaign], category: "Creative assets", description: "Dynamic Creative: the asset of the impression, click or action"}
+  - {name: link_url_asset, type: string, label: "Link URL asset", group: breakdowns, levels: [ad, adset, campaign], category: "Creative assets", description: "Dynamic Creative: the asset of the impression, click or action"}
+  - {name: creative_automation_asset_id, type: string, label: "Creative automation asset ID", group: breakdowns, category: "Creative assets", description: "The media asset delivered in the ad"}
+  - {name: creative_format_classification, type: string, label: "Creative format classification", group: breakdowns, category: "Creative assets"}
+  - {name: flexible_format_asset_type, type: string, label: "Flexible format asset type", group: breakdowns, category: "Creative assets"}
+  - {name: gen_ai_asset_type, type: string, label: "Generative AI asset type", group: breakdowns, category: "Creative assets", description: "Whether the asset is generated or original"}
+  - {name: app_id, type: string, label: "App ID (SKAN)", group: breakdowns, category: "iOS app installs (SKAN)", description: "Facebook gives it with SKAN postbacks"}
+  - {name: skan_conversion_id, type: string, label: "SKAN conversion ID", group: breakdowns, category: "iOS app installs (SKAN)", description: "Facebook gives it with SKAN postbacks"}
+  - {name: skan_campaign_id, type: string, label: "SKAN campaign ID", group: breakdowns, category: "iOS app installs (SKAN)", description: "Facebook gives it with detailed SKAN postbacks"}
+  - {name: is_conversion_id_modeled, type: string, label: "SKAN conversion ID modeled", group: breakdowns, category: "iOS app installs (SKAN)", description: "Facebook gives it with detailed SKAN postbacks"}
+  - {name: skan_version, type: string, label: "SKAN version", group: breakdowns, category: "iOS app installs (SKAN)"}
+  - {name: postback_sequence_index, type: string, label: "SKAN postback sequence", group: breakdowns, category: "iOS app installs (SKAN)"}
+  - {name: coarse_conversion_value, type: string, label: "SKAN coarse conversion value", group: breakdowns, category: "iOS app installs (SKAN)"}
+  - {name: fidelity_type, type: string, label: "SKAN fidelity type", group: breakdowns, category: "iOS app installs (SKAN)"}
+  - {name: hsid, type: string, label: "SKAN hierarchical source ID", group: breakdowns, category: "iOS app installs (SKAN)"}
+  - {name: redownload, type: string, label: "SKAN redownload", group: breakdowns, category: "iOS app installs (SKAN)"}
+  - {name: breakdown_ad_objective, type: string, label: "Ad objective", group: breakdowns, category: "Without action types", description: "Facebook gives it only without the columns per action type"}
+  - {name: existing_post_id, type: string, label: "Existing post ID", group: breakdowns, category: "Without action types", description: "Facebook gives it only without the columns per action type"}
+  - {name: is_rendered_as_delayed_skip_ad, type: string, label: "Rendered as delayed skip ad", group: breakdowns, category: "Without action types", description: "Facebook gives it only without the columns per action type"}
+  - {name: standard_event_content_type, type: string, label: "Standard event content type", group: breakdowns, category: "Without action types", description: "Facebook gives it only without the columns per action type"}
+  - {name: affiliate_click_region, type: string, label: "Affiliate click region", group: breakdowns, category: "Without action types", description: "Facebook gives it only without the columns per action type"}
+  - {name: affiliate_link_url, type: string, label: "Affiliate link URL", group: breakdowns, category: "Without action types", description: "Facebook gives it only without the columns per action type"}
+  - {name: instagram_ads_follow_type, type: string, label: "Instagram follow type", group: breakdowns, category: "Without action types", description: "Facebook gives it only without the columns per action type"}
+  - {name: instagram_ads_instagram_media_product_type, type: string, label: "Instagram media product type", group: breakdowns, category: "Without action types", description: "Facebook gives it only without the columns per action type"}
+  - {name: instagram_ads_time_since_creation_bucket, type: string, label: "Instagram time since creation", group: breakdowns, category: "Without action types", description: "Facebook gives it only without the columns per action type"}
+  - {name: sot_attribution_model_type, type: string, label: "Source of truth: attribution model", group: breakdowns, category: "Without action types", description: "Facebook gives it only without the columns per action type"}
+  - {name: sot_attribution_window, type: string, label: "Source of truth: attribution window", group: breakdowns, category: "Without action types", description: "Facebook gives it only without the columns per action type"}
+  - {name: sot_channel, type: string, label: "Source of truth: channel", group: breakdowns, category: "Without action types", description: "Facebook gives it only without the columns per action type"}
+  - {name: sot_event_type, type: string, label: "Source of truth: event type", group: breakdowns, category: "Without action types", description: "Facebook gives it only without the columns per action type"}
+  - {name: sot_source, type: string, label: "Source of truth: source", group: breakdowns, category: "Without action types", description: "Facebook gives it only without the columns per action type"}
+  - {name: crm_advertiser_l12_territory_ids, type: string, label: "CRM advertiser territory IDs", group: breakdowns, category: "Without action types", description: "Facebook gives it only without the columns per action type"}
+  - {name: crm_ult_advertiser_id, type: string, label: "CRM ultimate advertiser ID", group: breakdowns, category: "Without action types", description: "Facebook gives it only without the columns per action type"}
+dynamic:
+  - pattern: '.+\.actions'
+    type: integer
+    requested_as: actions
+    label: Actions (a column per action type)
+    description: Count of one action type (from the Insights `actions` field)
+    popular: true
+  - pattern: '.+\.values'
+    type: number
+    requested_as: action_values
+    label: Action values (a column per action type)
+    description: Value of one action type (from the Insights `action_values` field)
+    popular: true
+  - pattern: '.+\.conversions'
+    type: integer
+    requested_as: conversions
+    label: "Conversions (a column per conversion type)"
+    category: "Conversions"
+    description: "Count of one conversion type (from the Insights `conversions` field)"
+  - pattern: '.+\.conversion_values'
+    type: number
+    requested_as: conversion_values
+    label: "Conversion values (a column per conversion type)"
+    category: "Conversions"
+    description: "Value of one conversion type (from the Insights `conversion_values` field)"
+  - pattern: '.+\.unique_actions'
+    type: integer
+    requested_as: unique_actions
+    label: "Unique actions (a column per action type)"
+    additive: false
+    category: "Conversions"
+    description: "People who took one action type, in the row's day"
+  - pattern: '.+\.unique_conversions'
+    type: integer
+    requested_as: unique_conversions
+    label: "Unique conversions (a column per conversion type)"
+    additive: false
+    category: "Conversions"
+    description: "People who converted, per conversion type, in the row's day"
+  - pattern: '.+\.cost_per_conversion'
+    type: number
+    requested_as: cost_per_conversion
+    label: "Cost per conversion (a column per conversion type)"
+    additive: false
+    category: "Conversions"
+    description: "Facebook's own value for the row: don't add it up."
+  - pattern: '.+\.cost_per_unique_action_type'
+    type: number
+    requested_as: cost_per_unique_action_type
+    label: "Cost per unique action (a column per action type)"
+    additive: false
+    category: "Conversions"
+    description: "Facebook's own value for the row: don't add it up."
+  - pattern: '.+\.cost_per_unique_conversion'
+    type: number
+    requested_as: cost_per_unique_conversion
+    label: "Cost per unique conversion (a column per conversion type)"
+    additive: false
+    category: "Conversions"
+    description: "Facebook's own value for the row: don't add it up."
+  - pattern: '.+\.website_ctr'
+    type: number
+    requested_as: website_ctr
+    label: "Website CTR (a column per action type), %"
+    additive: false
+    category: "Conversions"
+    description: "Facebook's own value for the row: don't add it up."
+  - pattern: '.+\.mobile_app_purchase_roas'
+    type: number
+    requested_as: mobile_app_purchase_roas
+    label: "Mobile app purchase ROAS (a column per action type)"
+    additive: false
+    category: "Conversions"
+    description: "Facebook's own value for the row: don't add it up."
+  - pattern: '.+\.ad_click_actions'
+    type: integer
+    requested_as: ad_click_actions
+    label: "Ad click actions (a column per action type)"
+    category: "Conversions"
+  - pattern: '.+\.ad_impression_actions'
+    type: integer
+    requested_as: ad_impression_actions
+    label: "Ad impression actions (a column per action type)"
+    category: "Conversions"
+  - pattern: '.+\.cost_per_ad_click'
+    type: number
+    requested_as: cost_per_ad_click
+    label: "Cost per ad click (a column per action type)"
+    additive: false
+    category: "Conversions"
+    description: "Facebook's own value for the row: don't add it up."
+  - pattern: '.+\.cost_per_one_thousand_ad_impression'
+    type: number
+    requested_as: cost_per_one_thousand_ad_impression
+    label: "Cost per 1,000 ad impressions (a column per action type)"
+    additive: false
+    category: "Conversions"
+    description: "Facebook's own value for the row: don't add it up."
+  - pattern: '.+\.advanced_actions_28d_view'
+    type: integer
+    requested_as: advanced_actions_28d_view
+    label: "Actions, 28-day view (a column per action type)"
+    category: "Conversions"
+  - pattern: '.+\.onsite_conversion_messaging_detected_purchase_deduped'
+    type: integer
+    requested_as: onsite_conversion_messaging_detected_purchase_deduped
+    label: "Messaging purchases, deduplicated (a column per action type)"
+    category: "Messaging"
+  - pattern: '.+\.interactive_component_tap'
+    type: integer
+    requested_as: interactive_component_tap
+    label: "Interactive component taps (a column per action type)"
+    levels: [ad, adset, campaign]
+    category: "Engagement"
+  - pattern: '.+\.aggregated_play_time_per_reach'
+    type: number
+    requested_as: aggregated_play_time_per_reach
+    label: "Play time per person reached (a column per action type)"
+    additive: false
+    category: "Video"
+    description: "Facebook's own value for the row: don't add it up."
+  - pattern: '.+\.conversion_leads'
+    type: integer
+    requested_as: conversion_leads
+    label: "Conversion leads (a column per action type)"
+    category: "Leads"
+  - pattern: '.+\.conversion_lead_rate'
+    type: number
+    requested_as: conversion_lead_rate
+    label: "Conversion lead rate (a column per action type), %"
+    additive: false
+    category: "Leads"
+    description: "Facebook's own value for the row: don't add it up."
+  - pattern: '.+\.cost_per_conversion_lead'
+    type: number
+    requested_as: cost_per_conversion_lead
+    label: "Cost per conversion lead (a column per action type)"
+    additive: false
+    category: "Leads"
+    description: "Facebook's own value for the row: don't add it up."
+  - pattern: '.+\.mmp_credited_install'
+    type: integer
+    requested_as: mmp_credited_install
+    label: "MMP-credited installs (a column per action type)"
+    category: "App installs"
+    description: "App installs a mobile measurement partner credited to the ad"
+  - pattern: '.+\.cost_per_mmp_credited_install'
+    type: number
+    requested_as: cost_per_mmp_credited_install
+    label: "Cost per MMP-credited install (a column per action type)"
+    additive: false
+    category: "App installs"
+    description: "Facebook's own value for the row: don't add it up."
+  - pattern: '.+\.total_postbacks_detailed'
+    type: integer
+    requested_as: total_postbacks_detailed
+    label: "SKAN postbacks, detailed (a column per action type)"
+    category: "iOS app installs (SKAN)"
+  - pattern: '.+\.total_postbacks_detailed_v4'
+    type: integer
+    requested_as: total_postbacks_detailed_v4
+    label: "SKAN 4 postbacks, detailed (a column per action type)"
+    category: "iOS app installs (SKAN)"
+  - pattern: '.+\.catalog_segment_actions'
+    type: integer
+    requested_as: catalog_segment_actions
+    label: "Catalog segment actions (a column per action type)"
+    category: "Catalog and products"
+  - pattern: '.+\.catalog_segment_value'
+    type: number
+    requested_as: catalog_segment_value
+    label: "Catalog segment value (a column per action type)"
+    category: "Catalog and products"
+  - pattern: '.+\.catalog_segment_value_omni_purchase_roas'
+    type: number
+    requested_as: catalog_segment_value_omni_purchase_roas
+    label: "Catalog segment purchase ROAS (a column per action type)"
+    additive: false
+    category: "Catalog and products"
+    description: "Facebook's own value for the row: don't add it up."
+  - pattern: '.+\.catalog_segment_value_website_purchase_roas'
+    type: number
+    requested_as: catalog_segment_value_website_purchase_roas
+    label: "Catalog segment website purchase ROAS (a column per action type)"
+    additive: false
+    category: "Catalog and products"
+    description: "Facebook's own value for the row: don't add it up."
+  - pattern: '.+\.catalog_segment_value_mobile_purchase_roas'
+    type: number
+    requested_as: catalog_segment_value_mobile_purchase_roas
+    label: "Catalog segment mobile purchase ROAS (a column per action type)"
+    additive: false
+    category: "Catalog and products"
+    description: "Facebook's own value for the row: don't add it up."
+  - pattern: '.+\.converted_product_omni_purchase'
+    type: integer
+    requested_as: converted_product_omni_purchase
+    label: "Converted products: purchases (a column per action type)"
+    category: "Catalog and products"
+  - pattern: '.+\.converted_product_omni_purchase_values'
+    type: number
+    requested_as: converted_product_omni_purchase_values
+    label: "Converted products: purchases value (a column per action type)"
+    category: "Catalog and products"
+  - pattern: '.+\.converted_product_website_pixel_purchase'
+    type: integer
+    requested_as: converted_product_website_pixel_purchase
+    label: "Converted products: website purchases (a column per action type)"
+    category: "Catalog and products"
+  - pattern: '.+\.converted_product_website_pixel_purchase_value'
+    type: number
+    requested_as: converted_product_website_pixel_purchase_value
+    label: "Converted products: website purchases value (a column per action type)"
+    category: "Catalog and products"
+  - pattern: '.+\.converted_product_app_custom_event_fb_mobile_purchase'
+    type: integer
+    requested_as: converted_product_app_custom_event_fb_mobile_purchase
+    label: "Converted products: app purchases (a column per action type)"
+    category: "Catalog and products"
+  - pattern: '.+\.converted_product_app_custom_event_fb_mobile_purchase_value'
+    type: number
+    requested_as: converted_product_app_custom_event_fb_mobile_purchase_value
+    label: "Converted products: app purchases value (a column per action type)"
+    category: "Catalog and products"
+  - pattern: '.+\.converted_product_offline_purchase'
+    type: integer
+    requested_as: converted_product_offline_purchase
+    label: "Converted products: offline purchases (a column per action type)"
+    category: "Catalog and products"
+  - pattern: '.+\.converted_product_offline_purchase_value'
+    type: number
+    requested_as: converted_product_offline_purchase_value
+    label: "Converted products: offline purchases value (a column per action type)"
+    category: "Catalog and products"
+  - pattern: '.+\.converted_product_quantity'
+    type: integer
+    requested_as: converted_product_quantity
+    label: "Converted products: quantity (a column per action type)"
+    category: "Catalog and products"
+  - pattern: '.+\.converted_product_value'
+    type: number
+    requested_as: converted_product_value
+    label: "Converted products: value (a column per action type)"
+    category: "Catalog and products"
+  - pattern: '.+\.converted_promoted_product_omni_purchase'
+    type: integer
+    requested_as: converted_promoted_product_omni_purchase
+    label: "Promoted products: purchases (a column per action type)"
+    category: "Catalog and products"
+  - pattern: '.+\.converted_promoted_product_omni_purchase_values'
+    type: number
+    requested_as: converted_promoted_product_omni_purchase_values
+    label: "Promoted products: purchases value (a column per action type)"
+    category: "Catalog and products"
+  - pattern: '.+\.converted_promoted_product_website_pixel_purchase'
+    type: integer
+    requested_as: converted_promoted_product_website_pixel_purchase
+    label: "Promoted products: website purchases (a column per action type)"
+    category: "Catalog and products"
+  - pattern: '.+\.converted_promoted_product_website_pixel_purchase_value'
+    type: number
+    requested_as: converted_promoted_product_website_pixel_purchase_value
+    label: "Promoted products: website purchases value (a column per action type)"
+    category: "Catalog and products"
+  - pattern: '.+\.converted_promoted_product_app_custom_event_fb_mobile_purchase'
+    type: integer
+    requested_as: converted_promoted_product_app_custom_event_fb_mobile_purchase
+    label: "Promoted products: app purchases (a column per action type)"
+    category: "Catalog and products"
+  - pattern: '.+\.converted_promoted_product_app_custom_event_fb_mobile_purchase_value'
+    type: number
+    requested_as: converted_promoted_product_app_custom_event_fb_mobile_purchase_value
+    label: "Promoted products: app purchases value (a column per action type)"
+    category: "Catalog and products"
+  - pattern: '.+\.converted_promoted_product_offline_purchase'
+    type: integer
+    requested_as: converted_promoted_product_offline_purchase
+    label: "Promoted products: offline purchases (a column per action type)"
+    category: "Catalog and products"
+  - pattern: '.+\.converted_promoted_product_offline_purchase_value'
+    type: number
+    requested_as: converted_promoted_product_offline_purchase_value
+    label: "Promoted products: offline purchases value (a column per action type)"
+    category: "Catalog and products"
+  - pattern: '.+\.converted_promoted_product_quantity'
+    type: integer
+    requested_as: converted_promoted_product_quantity
+    label: "Promoted products: quantity (a column per action type)"
+    category: "Catalog and products"
+  - pattern: '.+\.converted_promoted_product_value'
+    type: number
+    requested_as: converted_promoted_product_value
+    label: "Promoted products: value (a column per action type)"
+    category: "Catalog and products"
+  - pattern: '.+\.results'
+    type: number
+    requested_as: results
+    label: "Results (a column per result type)"
+    levels: [ad, adset]
+    additive: false
+    category: "Results"
+    description: "Facebook's results count the ad set's optimization goal, some in people reached: don't add them up."
+  - pattern: '.+\.cost_per_result'
+    type: number
+    requested_as: cost_per_result
+    label: "Cost per result (a column per result type)"
+    levels: [ad, adset]
+    additive: false
+    category: "Results"
+    description: "Facebook's own value for the row: don't add it up."
+  - pattern: '.+\.result_rate'
+    type: number
+    requested_as: result_rate
+    label: "Result rate (a column per result type), %"
+    levels: [ad, adset]
+    additive: false
+    category: "Results"
+    description: "Facebook's own value for the row: don't add it up."
+  - pattern: '.+\.objective_results'
+    type: number
+    requested_as: objective_results
+    label: "Objective results (a column per result type)"
+    levels: [ad, adset]
+    additive: false
+    category: "Results"
+    description: "Facebook's results count the ad set's optimization goal, some in people reached: don't add them up."
+  - pattern: '.+\.cost_per_objective_result'
+    type: number
+    requested_as: cost_per_objective_result
+    label: "Cost per objective result (a column per result type)"
+    levels: [ad, adset]
+    additive: false
+    category: "Results"
+    description: "Facebook's own value for the row: don't add it up."
+  - pattern: '.+\.objective_result_rate'
+    type: number
+    requested_as: objective_result_rate
+    label: "Objective result rate (a column per result type), %"
+    levels: [ad, adset]
+    additive: false
+    category: "Results"
+    description: "Facebook's own value for the row: don't add it up."
+# Ratios Facebook computes from the metrics above, named as in Ads Manager. The picker shows each
+# with its formula and never exports it: a ratio of rows can't be added up. `api_name` is
+# Facebook's own metric the formula must give, as `pipelinica fields probe` checks
+# (docs/field-selection.md).
+derived:
+  - {name: ctr, label: "CTR (all), %", formula: "clicks / impressions * 100", api_name: ctr}
+  - {name: cpc, label: "CPC (all)", formula: "spend / clicks", api_name: cpc}
+  - {name: cpm, label: "CPM (cost per 1,000 impressions)", formula: "spend / impressions * 1000", api_name: cpm}
+  - {name: link_ctr, label: "CTR (link click-through rate), %", formula: "inline_link_clicks / impressions * 100", api_name: inline_link_click_ctr}
+  - {name: link_cpc, label: "CPC (cost per link click)", formula: "spend / inline_link_clicks", api_name: cost_per_inline_link_click}
+  - {name: outbound_ctr, label: "Outbound CTR (click-through rate), %", formula: "outbound_clicks / impressions * 100", api_name: outbound_clicks_ctr}
+  - {name: cost_per_outbound_click, label: Cost per outbound click, formula: "spend / outbound_clicks", api_name: cost_per_outbound_click}
+  - {name: cost_per_thruplay, label: Cost per ThruPlay, formula: "spend / video_thruplay_watched_actions", api_name: cost_per_thruplay}
+  - {name: cost_per_lead, label: Cost per lead, formula: "spend / lead.actions", api_name: lead.cost_per_action_type}
+  - name: cost_per_purchase
+    label: Cost per purchase
+    formula: "spend / omni_purchase.actions"
+    api_name: omni_purchase.cost_per_action_type
+    description: Purchases on every channel (omni_purchase), as Ads Manager counts them.
+  - name: purchase_roas
+    label: Purchase ROAS (return on ad spend)
+    formula: "omni_purchase.values / spend"
+    api_name: omni_purchase.purchase_roas
+    description: Purchases on every channel (omni_purchase), as Ads Manager counts them.
+  - {name: cost_per_2_sec_continuous_video_view, label: "Cost per 2-second continuous video play", formula: "spend / video_continuous_2_sec_watched_actions", api_name: cost_per_2_sec_continuous_video_view}
+  - {name: cost_per_6_sec_video_view, label: "Cost per 6-second video play", formula: "spend / video_6_sec_watched_actions", api_name: cost_per_6_sec_video_view}
+  - {name: cost_per_15_sec_video_view, label: "Cost per 15-second video play", formula: "spend / video_15_sec_watched_actions", api_name: cost_per_15_sec_video_view}
+  - {name: video_view_per_impression, label: "3-second video plays per impression, %", formula: "video_view.actions / impressions * 100", api_name: video_view_per_impression}
+  - {name: landing_page_view_per_link_click, label: "Landing page views per link click, %", formula: "landing_page_view.actions / inline_link_clicks * 100", api_name: landing_page_view_per_link_click}
+  - {name: landing_page_view_actions_per_link_click, label: "Landing page view actions per link click, %", formula: "landing_page_view.actions / inline_link_clicks * 100", api_name: landing_page_view_actions_per_link_click}
+  - {name: purchases_per_link_click, label: "Purchases per link click, %", formula: "omni_purchase.actions / inline_link_clicks * 100", api_name: purchases_per_link_click}
+  - {name: purchase_per_landing_page_view, label: "Purchases per landing page view, %", formula: "omni_purchase.actions / landing_page_view.actions * 100", api_name: purchase_per_landing_page_view}
+  - {name: landing_page_view_per_purchase_rate, label: "Landing page view to purchase rate, %", formula: "omni_purchase.actions / landing_page_view.actions * 100", api_name: landing_page_view_per_purchase_rate}
+  - {name: average_purchases_conversion_value, label: "Average purchase value", formula: "omni_purchase.values / omni_purchase.actions", api_name: omni_purchase.average_purchases_conversion_value}
+  - {name: website_purchase_roas, label: "Website purchase ROAS", formula: "offsite_conversion.fb_pixel_purchase.values / spend", api_name: offsite_conversion.fb_pixel_purchase.website_purchase_roas}
+  - {name: cost_per_message_delivered, label: "Cost per message delivered", formula: "spend / messages_delivered", api_name: cost_per_message_delivered}
+  - {name: marketing_messages_cost_per_delivered, label: "Marketing messages cost per delivered", formula: "marketing_messages_spend / marketing_messages_delivered", api_name: marketing_messages_cost_per_delivered}
+  - {name: marketing_messages_cost_per_link_btn_click, label: "Marketing messages cost per link button click", formula: "marketing_messages_spend / marketing_messages_link_btn_click", api_name: marketing_messages_cost_per_link_btn_click}
+  - {name: cost_per_dda_countby_convs, label: "Cost per data-driven attribution conversion", formula: "spend / dda_countby_convs", api_name: cost_per_dda_countby_convs}
+# What Insights offers (Meta's SDK, the weekly API check) that this source doesn't, each with its
+# reason: Facebook's own refusal on 2026-11-21 (staging, account level, 90 days), unless said.
+excluded:
+  - {name: date_start, why: "the row's day: `date` carries it"}
+  - {name: date_stop, why: "the row's last day: every row is one day"}
+  - {name: age_targeting, why: "refused: not valid for fields after v19.0"}
+  - {name: gender_targeting, why: "refused: not valid for fields after v19.0"}
+  - {name: labels, why: "refused: not valid for fields after v19.0"}
+  - {name: location, why: "refused: not valid for fields after v19.0"}
+  - {name: "estimated_ad_recall*_bound", why: "refused: not valid for fields after v19.0"}
+  - {name: "configurable_*", why: "refused without a customization_name filter: Meta's configurable reports, not one metric"}
+  - {name: "video_play_curve_actions", why: "a histogram over the video's seconds, not one value"}
+  - {name: "video_play_retention_*", why: "a histogram over the video's seconds, not one value"}
+  - {name: dma, why: "refused: Meta no longer supports it, comscore_market replaces it"}
+  - {name: "purchased_*", why: "refused: purchased attribution breakdowns are not available"}
+  - {name: "ad_extension_*", why: "refused as a breakdown"}
+  - {name: creative_fingerprint_details, why: "refused as a breakdown"}
+  - {name: creative_media_type_breakdown, why: "refused as a breakdown"}
+  - {name: impression_view_time_advertiser_hour_v2, why: "refused as a breakdown"}
+  - {name: media_id, why: "refused as a breakdown"}
+  - {name: msa_seller_name, why: "refused as a breakdown"}
+  - {name: "product_*_breakdown", why: "refused as a breakdown"}
+  - {name: rta_ugc_topic, why: "refused as a breakdown"}
+  - {name: zip, why: "refused as a breakdown"}
+  - {name: "media_*", why: "refused: a nonexisting field (also without the action type breakdown)"}
+  - {name: creative_diversity_data, why: "nested objects Facebook sent to no staging account (2026-11-21): their shape is unknown"}
+  - {name: creative_fatigue_summary, why: "nested objects Facebook sent to no staging account (2026-11-21): their shape is unknown"}
+  - {name: creative_fatigued_ads, why: "nested objects Facebook sent to no staging account (2026-11-21): their shape is unknown"}
+  - {name: dda_results, why: "nested objects Facebook sent to no staging account (2026-11-21): their shape is unknown"}
+  - {name: total_card_view, why: "refused as Service temporarily unavailable at ad level, also beside 3 other fields only, 4 times (2026-11-21)"}
+  - {name: breakdown_reporting_ad_id, why: "refused as Service temporarily unavailable at ad level, also without the action type breakdown, twice (2026-11-21); no rows on 3 other accounts"}
+  - {name: crm_advertiser_vertical_id, why: "refused as Service temporarily unavailable twice, at every level, also without the action type breakdown (staging 2026-11-21)"}
+  - {name: crm_advertiser_subvertical_id, why: "refused as Service temporarily unavailable twice, at every level, also without the action type breakdown (staging 2026-11-21)"}
+  - {name: creative_relaxation_asset_type, why: "refused as Service temporarily unavailable twice beside Action values at ad, ad set and account level (staging 2026-11-21)"}
+  - {name: link_clicks_per_results, why: "refused as Service temporarily unavailable twice beside the first preset at ad and ad set level, its only levels; taken beside a few plain fields (staging 2026-11-21)"}
+  - {name: opportunity_score_l4, why: "refused as Service temporarily unavailable, at every level and account, twice"}
+  - {name: mdsa_landing_destination, why: "refused as Service temporarily unavailable, also without the action type breakdown"}
+  - {name: mmm, why: "refused in synchronous requests, which check() makes: Meta's Marketing Mix Modeling export"}
+# The wizard's presets, at most five per level (owner, 2026-11-19), the first the most common
+# report: the wizard ticks it and the probe adds each menu field to it. Those without a level are
+# production's data_schemas/schemas[facebook_ads] (2026-11-12), at the ad level: `fields` is
+# stored as the pipeline's schema_fields, so their fields stay exactly as production's
+# (tests/golden/test_presets.py). Production's five unused or rarely used ones (Basic Metrics,
+# divided by Device Type, by Region and Country, (+IDs), (+IDs) divided by Region and Country)
+# are no longer offered; pipelines that store them keep running.
+presets:
+  - name: "Basic Metrics + All actions"
+    fields:
+      fields: [account_name, account_id, account_currency, objective, campaign_name, adset_name, ad_name, impressions, clicks, inline_link_clicks, spend, actions, action_values]
+      breakdowns: []
+  - name: "Basic Metrics + All actions divided by Gender and Age"
+    fields:
+      fields: [account_name, account_id, account_currency, objective, campaign_name, adset_name, ad_name, impressions, clicks, inline_link_clicks, spend, actions, action_values]
+      breakdowns: [gender, age]
+  - name: "Basic Metrics + All actions divided by Country"
+    fields:
+      fields: [account_name, account_id, account_currency, objective, campaign_name, adset_name, ad_name, impressions, clicks, inline_link_clicks, spend, actions, action_values]
+      breakdowns: [country]
+  - name: "Basic Metrics + All actions divided by Platform and Placement"
+    level: ad
+    fields:
+      fields: [account_name, account_id, account_currency, objective, campaign_name, adset_name, ad_name, impressions, clicks, inline_link_clicks, spend, actions, action_values]
+      breakdowns: [publisher_platform, platform_position]
+  - name: "Video"
+    level: ad
+    fields:
+      fields: [account_name, account_id, account_currency, objective, campaign_name, adset_name, ad_name, impressions, spend, video_play_actions, video_p25_watched_actions, video_p50_watched_actions, video_p75_watched_actions, video_p100_watched_actions, video_thruplay_watched_actions, video_avg_time_watched_actions]
+      breakdowns: []
+  - name: "Ad sets: Basic Metrics + All actions"
+    level: adset
+    fields:
+      fields: [account_name, account_id, account_currency, objective, campaign_name, adset_name, impressions, clicks, inline_link_clicks, spend, actions, action_values]
+      breakdowns: []
+  - name: "Ad sets: Basic Metrics + All actions divided by Gender and Age"
+    level: adset
+    fields:
+      fields: [account_name, account_id, account_currency, objective, campaign_name, adset_name, impressions, clicks, inline_link_clicks, spend, actions, action_values]
+      breakdowns: [gender, age]
+  - name: "Ad sets: Basic Metrics + All actions divided by Country"
+    level: adset
+    fields:
+      fields: [account_name, account_id, account_currency, objective, campaign_name, adset_name, impressions, clicks, inline_link_clicks, spend, actions, action_values]
+      breakdowns: [country]
+  - name: "Ad sets: Basic Metrics + All actions divided by Platform and Placement"
+    level: adset
+    fields:
+      fields: [account_name, account_id, account_currency, objective, campaign_name, adset_name, impressions, clicks, inline_link_clicks, spend, actions, action_values]
+      breakdowns: [publisher_platform, platform_position]
+  - name: "Ad sets: Video"
+    level: adset
+    fields:
+      fields: [account_name, account_id, account_currency, objective, campaign_name, adset_name, impressions, spend, video_play_actions, video_p25_watched_actions, video_p50_watched_actions, video_p75_watched_actions, video_p100_watched_actions, video_thruplay_watched_actions, video_avg_time_watched_actions]
+      breakdowns: []
+  - name: "Campaigns: Basic Metrics + All actions"
+    level: campaign
+    fields:
+      fields: [account_name, account_id, account_currency, objective, campaign_name, impressions, clicks, inline_link_clicks, spend, actions, action_values]
+      breakdowns: []
+  - name: "Campaigns: Basic Metrics + All actions divided by Gender and Age"
+    level: campaign
+    fields:
+      fields: [account_name, account_id, account_currency, objective, campaign_name, impressions, clicks, inline_link_clicks, spend, actions, action_values]
+      breakdowns: [gender, age]
+  - name: "Campaigns: Basic Metrics + All actions divided by Country"
+    level: campaign
+    fields:
+      fields: [account_name, account_id, account_currency, objective, campaign_name, impressions, clicks, inline_link_clicks, spend, actions, action_values]
+      breakdowns: [country]
+  - name: "Campaigns: Basic Metrics + All actions divided by Platform and Placement"
+    level: campaign
+    fields:
+      fields: [account_name, account_id, account_currency, objective, campaign_name, impressions, clicks, inline_link_clicks, spend, actions, action_values]
+      breakdowns: [publisher_platform, platform_position]
+  - name: "Campaigns: Video"
+    level: campaign
+    fields:
+      fields: [account_name, account_id, account_currency, objective, campaign_name, impressions, spend, video_play_actions, video_p25_watched_actions, video_p50_watched_actions, video_p75_watched_actions, video_p100_watched_actions, video_thruplay_watched_actions, video_avg_time_watched_actions]
+      breakdowns: []
+  - name: "Account: Basic Metrics + All actions"
+    level: account
+    fields:
+      fields: [account_name, account_id, account_currency, impressions, clicks, inline_link_clicks, spend, actions, action_values]
+      breakdowns: []
+  - name: "Account: Basic Metrics + All actions divided by Gender and Age"
+    level: account
+    fields:
+      fields: [account_name, account_id, account_currency, impressions, clicks, inline_link_clicks, spend, actions, action_values]
+      breakdowns: [gender, age]
+  - name: "Account: Basic Metrics + All actions divided by Country"
+    level: account
+    fields:
+      fields: [account_name, account_id, account_currency, impressions, clicks, inline_link_clicks, spend, actions, action_values]
+      breakdowns: [country]
+  - name: "Account: Basic Metrics + All actions divided by Platform and Placement"
+    level: account
+    fields:
+      fields: [account_name, account_id, account_currency, impressions, clicks, inline_link_clicks, spend, actions, action_values]
+      breakdowns: [publisher_platform, platform_position]
+  - name: "Account: Reach and frequency"
+    level: account
+    fields:
+      fields: [account_name, account_id, account_currency, impressions, reach, frequency, spend]
+      breakdowns: []

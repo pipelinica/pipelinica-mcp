@@ -1,0 +1,2655 @@
+{
+ "source": "Microsoft's REST SDK (github.com/BingAds/BingAds-Python-SDK, commit c465f551530a93601307de7ee196b6befe813d08: openapi_client/api/campaign_management_service_api.py, customer_management_service_api.py, openapi_client/models/*/*_request.py) and the service operations tables of github.com/MicrosoftDocs/Advertising-docs",
+ "generated": "2026-11-27",
+ "generator": "tools/microsoft_ads_surface.py (do not edit by hand: run it again)",
+ "operations": [
+  {
+   "name": "AddAdExtensions",
+   "service": "campaign",
+   "kind": "create",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/AdExtensions",
+   "fields": [
+    "AccountId",
+    "AdExtensions"
+   ],
+   "summary": "Adds one or more ad extensions to an account's ad extension library.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/addadextensions?view=bingads-13"
+  },
+  {
+   "name": "AddAdGroupCriterions",
+   "service": "campaign",
+   "kind": "create",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/AdGroupCriterions",
+   "fields": [
+    "CriterionType",
+    "AdGroupCriterions"
+   ],
+   "summary": "Adds one or more ad group criterions.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/addadgroupcriterions?view=bingads-13"
+  },
+  {
+   "name": "AddAdGroups",
+   "service": "campaign",
+   "kind": "create",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/AdGroups",
+   "fields": [
+    "CampaignId",
+    "AdGroups",
+    "ReturnInheritedBidStrategyTypes"
+   ],
+   "summary": "Adds new ad groups to a specified campaign.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/addadgroups?view=bingads-13",
+   "serves": "AdGroups",
+   "default_status": "Paused",
+   "routine": true
+  },
+  {
+   "name": "AddAds",
+   "service": "campaign",
+   "kind": "create",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/Ads",
+   "fields": [
+    "AdGroupId",
+    "Ads"
+   ],
+   "summary": "Adds one or more ads to an ad group.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/addads?view=bingads-13",
+   "serves": "Ads",
+   "default_status": "Active"
+  },
+  {
+   "name": "AddAssetGroups",
+   "service": "campaign",
+   "kind": "create",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/AssetGroups",
+   "fields": [
+    "CampaignId",
+    "AssetGroups"
+   ],
+   "summary": "Add asset groups.",
+   "doc": "",
+   "serves": "AssetGroups",
+   "default_status": "Active"
+  },
+  {
+   "name": "AddAudienceGroups",
+   "service": "campaign",
+   "kind": "create",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/AudienceGroups",
+   "fields": [
+    "AudienceGroups"
+   ],
+   "summary": "Add audience groups.",
+   "doc": ""
+  },
+  {
+   "name": "AddAudiences",
+   "service": "campaign",
+   "kind": "create",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/Audiences",
+   "fields": [
+    "Audiences"
+   ],
+   "summary": "Adds one or more audiences.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/addaudiences?view=bingads-13"
+  },
+  {
+   "name": "AddBidStrategies",
+   "service": "campaign",
+   "kind": "create",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/BidStrategies",
+   "fields": [
+    "BidStrategies"
+   ],
+   "summary": "Adds bid strategies to an account's portfolio bid strategy library.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/addbidstrategies?view=bingads-13"
+  },
+  {
+   "name": "AddBrandKits",
+   "service": "campaign",
+   "kind": "create",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/BrandKits",
+   "fields": [
+    "AccountId",
+    "BrandKits"
+   ],
+   "summary": "Add brand kits.",
+   "doc": ""
+  },
+  {
+   "name": "AddBudgets",
+   "service": "campaign",
+   "kind": "create",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/Budgets",
+   "fields": [
+    "Budgets"
+   ],
+   "summary": "Adds new budgets to the account's shared budget library.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/addbudgets?view=bingads-13",
+   "routine": true
+  },
+  {
+   "name": "AddCampaignConversionGoals",
+   "service": "campaign",
+   "kind": "create",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/CampaignConversionGoals",
+   "fields": [
+    "CampaignConversionGoal"
+   ],
+   "summary": "Add campaign conversion goals.",
+   "doc": "",
+   "risk": "high",
+   "risk_reason": "it changes what automated bidding bids for or how much it values a conversion, so the account can spend faster"
+  },
+  {
+   "name": "AddCampaignCriterions",
+   "service": "campaign",
+   "kind": "create",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/CampaignCriterions",
+   "fields": [
+    "CriterionType",
+    "CampaignCriterions"
+   ],
+   "summary": "Adds one or more campaign criterions that help determine whether ads in each campaign get served.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/addcampaigncriterions?view=bingads-13"
+  },
+  {
+   "name": "AddCampaigns",
+   "service": "campaign",
+   "kind": "create",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/Campaigns",
+   "fields": [
+    "AccountId",
+    "Campaigns"
+   ],
+   "summary": "Adds one or more campaigns to the specified account.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/addcampaigns?view=bingads-13",
+   "serves": "Campaigns",
+   "default_status": "Paused",
+   "routine": true
+  },
+  {
+   "name": "AddConversionGoals",
+   "service": "campaign",
+   "kind": "create",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/ConversionGoals",
+   "fields": [
+    "ConversionGoals"
+   ],
+   "summary": "Adds new conversion goals to the account's shared conversion goal library.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/addconversiongoals?view=bingads-13",
+   "risk": "high",
+   "risk_reason": "it changes what automated bidding bids for or how much it values a conversion, so the account can spend faster"
+  },
+  {
+   "name": "AddConversionValueRules",
+   "service": "campaign",
+   "kind": "create",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/ConversionValueRules",
+   "fields": [
+    "ConversionValueRules",
+    "Lcid"
+   ],
+   "summary": "Add conversion value rules.",
+   "doc": "",
+   "risk": "high",
+   "risk_reason": "it changes what automated bidding bids for or how much it values a conversion, so the account can spend faster"
+  },
+  {
+   "name": "AddDataExclusions",
+   "service": "campaign",
+   "kind": "create",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/DataExclusions",
+   "fields": [
+    "AccountId",
+    "DataExclusions"
+   ],
+   "summary": "Add data exclusions.",
+   "doc": "",
+   "risk": "high",
+   "risk_reason": "it changes what automated bidding bids for or how much it values a conversion, so the account can spend faster"
+  },
+  {
+   "name": "AddExperiments",
+   "service": "campaign",
+   "kind": "create",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/Experiments",
+   "fields": [
+    "Experiments"
+   ],
+   "summary": "Adds experiments and creates experiment campaigns based on existing campaigns in an account.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/addexperiments?view=bingads-13",
+   "serves": "Experiments",
+   "default_status": "Active",
+   "status_key": "ExperimentStatus"
+  },
+  {
+   "name": "AddHTML5s",
+   "service": "campaign",
+   "kind": "create",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/HTML5s",
+   "fields": [
+    "HTML5Assets"
+   ],
+   "summary": "Add html5s.",
+   "doc": ""
+  },
+  {
+   "name": "AddKeywords",
+   "service": "campaign",
+   "kind": "create",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/Keywords",
+   "fields": [
+    "AdGroupId",
+    "Keywords",
+    "ReturnInheritedBidStrategyTypes",
+    "AssetGroupId"
+   ],
+   "summary": "Adds one or more keywords to an ad group.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/addkeywords?view=bingads-13",
+   "serves": "Keywords",
+   "default_status": "Active",
+   "routine": true
+  },
+  {
+   "name": "AddLabels",
+   "service": "campaign",
+   "kind": "create",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/Labels",
+   "fields": [
+    "Labels"
+   ],
+   "summary": "Adds one or more labels to an account.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/addlabels?view=bingads-13",
+   "routine": true
+  },
+  {
+   "name": "AddLinkedInSegments",
+   "service": "campaign",
+   "kind": "create",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/LinkedInSegments",
+   "fields": [
+    "LinkedInSegments"
+   ],
+   "summary": "Add linked in segments.",
+   "doc": ""
+  },
+  {
+   "name": "AddListItemsToSharedList",
+   "service": "campaign",
+   "kind": "create",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/ListItems",
+   "fields": [
+    "ListItems",
+    "SharedList",
+    "SharedEntityScope"
+   ],
+   "summary": "Adds negative keywords to a negative keyword list, or negative sites to a website exclusion list.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/addlistitemstosharedlist?view=bingads-13",
+   "routine": true
+  },
+  {
+   "name": "AddMedia",
+   "service": "campaign",
+   "kind": "create",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/Media",
+   "fields": [
+    "AccountId",
+    "Media"
+   ],
+   "summary": "Adds the specified media to an account's media library.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/addmedia?view=bingads-13"
+  },
+  {
+   "name": "AddNegativeKeywordsToEntities",
+   "service": "campaign",
+   "kind": "create",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/EntityNegativeKeywords",
+   "fields": [
+    "EntityNegativeKeywords"
+   ],
+   "summary": "Adds negative keywords to the specified campaign or ad group.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/addnegativekeywordstoentities?view=bingads-13",
+   "routine": true
+  },
+  {
+   "name": "AddNewCustomerAcquisitionGoals",
+   "service": "campaign",
+   "kind": "create",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/NewCustomerAcquisitionGoals",
+   "fields": [
+    "NewCustomerAcquisitionGoals"
+   ],
+   "summary": "Add new customer acquisition goals.",
+   "doc": "",
+   "risk": "high",
+   "risk_reason": "it changes what automated bidding bids for or how much it values a conversion, so the account can spend faster"
+  },
+  {
+   "name": "AddSeasonalityAdjustments",
+   "service": "campaign",
+   "kind": "create",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/SeasonalityAdjustments",
+   "fields": [
+    "AccountId",
+    "SeasonalityAdjustments"
+   ],
+   "summary": "Add seasonality adjustments.",
+   "doc": "",
+   "risk": "high",
+   "risk_reason": "it changes what automated bidding bids for or how much it values a conversion, so the account can spend faster"
+  },
+  {
+   "name": "AddSharedEntity",
+   "service": "campaign",
+   "kind": "create",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/SharedEntity",
+   "fields": [
+    "SharedEntity",
+    "ListItems",
+    "SharedEntityScope"
+   ],
+   "summary": "Adds a negative keyword list to the ad account library, or adds a website exclusion list to the manager account (customer) library.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/addsharedentity?view=bingads-13"
+  },
+  {
+   "name": "AddUetTags",
+   "service": "campaign",
+   "kind": "create",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/UetTags",
+   "fields": [
+    "UetTags"
+   ],
+   "summary": "Adds new Universal Event Tracking (UET) tags that you can add to your website to allow Microsoft Advertising to collect actions people take on your website.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/adduettags?view=bingads-13"
+  },
+  {
+   "name": "AddVideos",
+   "service": "campaign",
+   "kind": "create",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/Videos",
+   "fields": [
+    "Videos"
+   ],
+   "summary": "Adds one or more videos to an account.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/addvideos?view=bingads-13"
+  },
+  {
+   "name": "AppealEditorialRejections",
+   "service": "campaign",
+   "kind": "other",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/EditorialRejections/Appeal",
+   "fields": [
+    "EntityIdToParentIdAssociations",
+    "EntityType",
+    "JustificationText"
+   ],
+   "summary": "Appeals ads or keywords that failed editorial review.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/appealeditorialrejections?view=bingads-13"
+  },
+  {
+   "name": "ApplyAssetGroupListingGroupActions",
+   "service": "campaign",
+   "kind": "update",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/AssetGroupListingGroupActions/Apply",
+   "fields": [
+    "ListingGroupActions"
+   ],
+   "summary": "Apply asset group listing group actions.",
+   "doc": "",
+   "risk": "high",
+   "risk_reason": "it applies a list of actions, which can add, change or remove many items at once"
+  },
+  {
+   "name": "ApplyCustomerListItems",
+   "service": "campaign",
+   "kind": "update",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/CustomerListItems/Apply",
+   "fields": [
+    "CustomerListAudience"
+   ],
+   "summary": "Apply customer list items.",
+   "doc": "",
+   "risk": "high",
+   "risk_reason": "it sends people's (hashed) contact data to Microsoft"
+  },
+  {
+   "name": "ApplyCustomerListUserData",
+   "service": "campaign",
+   "kind": "update",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/CustomerListUserData/Apply",
+   "fields": [
+    "CustomerListUserData"
+   ],
+   "summary": "Apply customer list user data.",
+   "doc": "",
+   "risk": "high",
+   "risk_reason": "it sends people's (hashed) contact data to Microsoft"
+  },
+  {
+   "name": "ApplyHotelGroupActions",
+   "service": "campaign",
+   "kind": "update",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/HotelGroupActions/Apply",
+   "fields": [
+    "CriterionActions"
+   ],
+   "summary": "Apply hotel group actions.",
+   "doc": "",
+   "risk": "high",
+   "risk_reason": "it applies a list of actions, which can add, change or remove many items at once"
+  },
+  {
+   "name": "ApplyOfflineConversionAdjustments",
+   "service": "campaign",
+   "kind": "update",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/OfflineConversionAdjustments/Apply",
+   "fields": [
+    "OfflineConversionAdjustments"
+   ],
+   "summary": "Applies offline conversion adjustments.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/applyofflineconversionadjustments?view=bingads-13",
+   "risk": "high",
+   "risk_reason": "conversion adjustments sent can't be taken back"
+  },
+  {
+   "name": "ApplyOfflineConversions",
+   "service": "campaign",
+   "kind": "update",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/OfflineConversions/Apply",
+   "fields": [
+    "OfflineConversions"
+   ],
+   "summary": "Applies offline conversions for the account with Microsoft Click Id among other offline conversion data.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/applyofflineconversions?view=bingads-13",
+   "risk": "high",
+   "risk_reason": "conversions sent can't be taken back"
+  },
+  {
+   "name": "ApplyOnlineConversionAdjustments",
+   "service": "campaign",
+   "kind": "update",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/OnlineConversionAdjustments/Apply",
+   "fields": [
+    "OnlineConversionAdjustments"
+   ],
+   "summary": "Apply online conversion adjustments.",
+   "doc": "",
+   "risk": "high",
+   "risk_reason": "conversion adjustments sent can't be taken back"
+  },
+  {
+   "name": "ApplyProductPartitionActions",
+   "service": "campaign",
+   "kind": "update",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/ProductPartitionActions/Apply",
+   "fields": [
+    "CriterionActions"
+   ],
+   "summary": "Applies an add, update, or delete action to each of the specified BiddableAdGroupCriterion or NegativeAdGroupCriterion, which each contain a ProductPartition.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/applyproductpartitionactions?view=bingads-13",
+   "risk": "high",
+   "risk_reason": "it applies a list of actions, which can add, change or remove many items at once"
+  },
+  {
+   "name": "CreateAssetGroupRecommendation",
+   "service": "campaign",
+   "kind": "other",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/AssetGroupRecommendation/Create",
+   "fields": [
+    "FinalUrls",
+    "Prompt",
+    "TextTone",
+    "ReturnAdditionalFields"
+   ],
+   "summary": "Create asset group recommendation.",
+   "doc": ""
+  },
+  {
+   "name": "CreateBrandKitRecommendation",
+   "service": "campaign",
+   "kind": "other",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/BrandKitRecommendation/Create",
+   "fields": [
+    "AccountId",
+    "FinalUrl"
+   ],
+   "summary": "Create brand kit recommendation.",
+   "doc": ""
+  },
+  {
+   "name": "CreateResponsiveAdRecommendation",
+   "service": "campaign",
+   "kind": "other",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/ResponsiveAdRecommendation/Create",
+   "fields": [
+    "AdSubType",
+    "FinalUrls",
+    "Prompt",
+    "TextTone",
+    "VideoType",
+    "BrandKitId",
+    "ReturnAdditionalFields"
+   ],
+   "summary": "Create responsive ad recommendation.",
+   "doc": ""
+  },
+  {
+   "name": "CreateResponsiveSearchAdRecommendation",
+   "service": "campaign",
+   "kind": "other",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/ResponsiveSearchAdRecommendation/Create",
+   "fields": [
+    "FinalUrls",
+    "Prompt",
+    "TextTone"
+   ],
+   "summary": "Create responsive search ad recommendation.",
+   "doc": ""
+  },
+  {
+   "name": "DeleteAdExtensions",
+   "service": "campaign",
+   "kind": "delete",
+   "method": "DELETE",
+   "path": "/CampaignManagement/v13/AdExtensions",
+   "fields": [
+    "AccountId",
+    "AdExtensionIds"
+   ],
+   "summary": "Deletes one or more ad extensions from the account's ad extension library.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/deleteadextensions?view=bingads-13",
+   "risk": "high",
+   "risk_reason": "it deletes, which can't be undone"
+  },
+  {
+   "name": "DeleteAdExtensionsAssociations",
+   "service": "campaign",
+   "kind": "delete",
+   "method": "DELETE",
+   "path": "/CampaignManagement/v13/AdExtensionsAssociations",
+   "fields": [
+    "AccountId",
+    "AdExtensionIdToEntityIdAssociations",
+    "AssociationType"
+   ],
+   "summary": "Removes the specified association from the respective campaigns or ad groups.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/deleteadextensionsassociations?view=bingads-13",
+   "risk": "high",
+   "risk_reason": "it deletes, which can't be undone"
+  },
+  {
+   "name": "DeleteAdGroupCriterions",
+   "service": "campaign",
+   "kind": "delete",
+   "method": "DELETE",
+   "path": "/CampaignManagement/v13/AdGroupCriterions",
+   "fields": [
+    "AdGroupId",
+    "CriterionType",
+    "AdGroupCriterionIds"
+   ],
+   "summary": "Deletes the specified ad group criterions.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/deleteadgroupcriterions?view=bingads-13",
+   "risk": "high",
+   "risk_reason": "it deletes, which can't be undone"
+  },
+  {
+   "name": "DeleteAdGroups",
+   "service": "campaign",
+   "kind": "delete",
+   "method": "DELETE",
+   "path": "/CampaignManagement/v13/AdGroups",
+   "fields": [
+    "CampaignId",
+    "AdGroupIds"
+   ],
+   "summary": "Deletes one or more ad groups from the specified campaign.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/deleteadgroups?view=bingads-13",
+   "risk": "high",
+   "risk_reason": "it deletes, which can't be undone"
+  },
+  {
+   "name": "DeleteAds",
+   "service": "campaign",
+   "kind": "delete",
+   "method": "DELETE",
+   "path": "/CampaignManagement/v13/Ads",
+   "fields": [
+    "AdGroupId",
+    "AdIds"
+   ],
+   "summary": "Deletes one or more ads from the specified ad group.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/deleteads?view=bingads-13",
+   "risk": "high",
+   "risk_reason": "it deletes, which can't be undone"
+  },
+  {
+   "name": "DeleteAssetGroups",
+   "service": "campaign",
+   "kind": "delete",
+   "method": "DELETE",
+   "path": "/CampaignManagement/v13/AssetGroups",
+   "fields": [
+    "CampaignId",
+    "AssetGroupIds"
+   ],
+   "summary": "Delete asset groups.",
+   "doc": "",
+   "risk": "high",
+   "risk_reason": "it deletes, which can't be undone"
+  },
+  {
+   "name": "DeleteAudienceGroupAssetGroupAssociations",
+   "service": "campaign",
+   "kind": "delete",
+   "method": "DELETE",
+   "path": "/CampaignManagement/v13/AudienceGroupAssetGroupAssociations",
+   "fields": [
+    "AudienceGroupAssetGroupAssociations"
+   ],
+   "summary": "Delete audience group asset group associations.",
+   "doc": "",
+   "risk": "high",
+   "risk_reason": "it deletes, which can't be undone"
+  },
+  {
+   "name": "DeleteAudienceGroups",
+   "service": "campaign",
+   "kind": "delete",
+   "method": "DELETE",
+   "path": "/CampaignManagement/v13/AudienceGroups",
+   "fields": [
+    "AudienceGroupIds"
+   ],
+   "summary": "Delete audience groups.",
+   "doc": "",
+   "risk": "high",
+   "risk_reason": "it deletes, which can't be undone"
+  },
+  {
+   "name": "DeleteAudiences",
+   "service": "campaign",
+   "kind": "delete",
+   "method": "DELETE",
+   "path": "/CampaignManagement/v13/Audiences",
+   "fields": [
+    "AudienceIds"
+   ],
+   "summary": "Deletes the specified audiences.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/deleteaudiences?view=bingads-13",
+   "risk": "high",
+   "risk_reason": "it deletes, which can't be undone"
+  },
+  {
+   "name": "DeleteBidStrategies",
+   "service": "campaign",
+   "kind": "delete",
+   "method": "DELETE",
+   "path": "/CampaignManagement/v13/BidStrategies",
+   "fields": [
+    "BidStrategyIds",
+    "Scope"
+   ],
+   "summary": "Deletes bid strategies from an account's portfolio bid strategy library.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/deletebidstrategies?view=bingads-13",
+   "risk": "high",
+   "risk_reason": "it deletes, which can't be undone"
+  },
+  {
+   "name": "DeleteBrandKits",
+   "service": "campaign",
+   "kind": "delete",
+   "method": "DELETE",
+   "path": "/CampaignManagement/v13/BrandKits",
+   "fields": [
+    "AccountId",
+    "BrandKitIds"
+   ],
+   "summary": "Delete brand kits.",
+   "doc": "",
+   "risk": "high",
+   "risk_reason": "it deletes, which can't be undone"
+  },
+  {
+   "name": "DeleteBudgets",
+   "service": "campaign",
+   "kind": "delete",
+   "method": "DELETE",
+   "path": "/CampaignManagement/v13/Budgets",
+   "fields": [
+    "BudgetIds"
+   ],
+   "summary": "Deletes budgets from the account's shared budget library.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/deletebudgets?view=bingads-13",
+   "risk": "high",
+   "risk_reason": "it deletes, which can't be undone"
+  },
+  {
+   "name": "DeleteCampaignConversionGoals",
+   "service": "campaign",
+   "kind": "delete",
+   "method": "DELETE",
+   "path": "/CampaignManagement/v13/CampaignConversionGoals",
+   "fields": [
+    "CampaignConversionGoal"
+   ],
+   "summary": "Delete campaign conversion goals.",
+   "doc": "",
+   "risk": "high",
+   "risk_reason": "it deletes, which can't be undone"
+  },
+  {
+   "name": "DeleteCampaignCriterions",
+   "service": "campaign",
+   "kind": "delete",
+   "method": "DELETE",
+   "path": "/CampaignManagement/v13/CampaignCriterions",
+   "fields": [
+    "CampaignId",
+    "CriterionType",
+    "CampaignCriterionIds"
+   ],
+   "summary": "Deletes one or more campaign criterions.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/deletecampaigncriterions?view=bingads-13",
+   "risk": "high",
+   "risk_reason": "it deletes, which can't be undone"
+  },
+  {
+   "name": "DeleteCampaigns",
+   "service": "campaign",
+   "kind": "delete",
+   "method": "DELETE",
+   "path": "/CampaignManagement/v13/Campaigns",
+   "fields": [
+    "AccountId",
+    "CampaignIds"
+   ],
+   "summary": "Deletes one or more campaigns in a specified account.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/deletecampaigns?view=bingads-13",
+   "risk": "high",
+   "risk_reason": "it deletes, which can't be undone"
+  },
+  {
+   "name": "DeleteDataExclusions",
+   "service": "campaign",
+   "kind": "delete",
+   "method": "DELETE",
+   "path": "/CampaignManagement/v13/DataExclusions",
+   "fields": [
+    "AccountId",
+    "DataExclusionIds"
+   ],
+   "summary": "Delete data exclusions.",
+   "doc": "",
+   "risk": "high",
+   "risk_reason": "it deletes, which can't be undone"
+  },
+  {
+   "name": "DeleteExperiments",
+   "service": "campaign",
+   "kind": "delete",
+   "method": "DELETE",
+   "path": "/CampaignManagement/v13/Experiments",
+   "fields": [
+    "ExperimentIds"
+   ],
+   "summary": "Deletes one or more experiments.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/deleteexperiments?view=bingads-13",
+   "risk": "high",
+   "risk_reason": "it deletes, which can't be undone"
+  },
+  {
+   "name": "DeleteHTML5s",
+   "service": "campaign",
+   "kind": "delete",
+   "method": "DELETE",
+   "path": "/CampaignManagement/v13/HTML5s",
+   "fields": [
+    "HTML5AssetIds"
+   ],
+   "summary": "Delete html5s.",
+   "doc": "",
+   "risk": "high",
+   "risk_reason": "it deletes, which can't be undone"
+  },
+  {
+   "name": "DeleteKeywords",
+   "service": "campaign",
+   "kind": "delete",
+   "method": "DELETE",
+   "path": "/CampaignManagement/v13/Keywords",
+   "fields": [
+    "AdGroupId",
+    "AssetGroupId",
+    "KeywordIds"
+   ],
+   "summary": "Deletes one or more keywords in a specified ad group.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/deletekeywords?view=bingads-13",
+   "risk": "high",
+   "risk_reason": "it deletes, which can't be undone"
+  },
+  {
+   "name": "DeleteLabelAssociations",
+   "service": "campaign",
+   "kind": "delete",
+   "method": "DELETE",
+   "path": "/CampaignManagement/v13/LabelAssociations",
+   "fields": [
+    "EntityType",
+    "LabelAssociations"
+   ],
+   "summary": "Deletes label associations.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/deletelabelassociations?view=bingads-13",
+   "risk": "high",
+   "risk_reason": "it deletes, which can't be undone"
+  },
+  {
+   "name": "DeleteLabels",
+   "service": "campaign",
+   "kind": "delete",
+   "method": "DELETE",
+   "path": "/CampaignManagement/v13/Labels",
+   "fields": [
+    "LabelIds"
+   ],
+   "summary": "Deletes one or more labels from the account.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/deletelabels?view=bingads-13",
+   "risk": "high",
+   "risk_reason": "it deletes, which can't be undone"
+  },
+  {
+   "name": "DeleteLinkedInSegments",
+   "service": "campaign",
+   "kind": "delete",
+   "method": "DELETE",
+   "path": "/CampaignManagement/v13/LinkedInSegments",
+   "fields": [
+    "LinkedInSegmentIds"
+   ],
+   "summary": "Delete linked in segments.",
+   "doc": "",
+   "risk": "high",
+   "risk_reason": "it deletes, which can't be undone"
+  },
+  {
+   "name": "DeleteListItemsFromSharedList",
+   "service": "campaign",
+   "kind": "delete",
+   "method": "DELETE",
+   "path": "/CampaignManagement/v13/ListItems",
+   "fields": [
+    "ListItemIds",
+    "SharedList",
+    "SharedEntityScope"
+   ],
+   "summary": "Deletes negative keywords from a negative keyword list, or negative sites from a website exclusion list.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/deletelistitemsfromsharedlist?view=bingads-13",
+   "risk": "high",
+   "risk_reason": "it deletes, which can't be undone"
+  },
+  {
+   "name": "DeleteMedia",
+   "service": "campaign",
+   "kind": "delete",
+   "method": "DELETE",
+   "path": "/CampaignManagement/v13/Media",
+   "fields": [
+    "AccountId",
+    "MediaIds"
+   ],
+   "summary": "Deletes the specified media from an account's media library.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/deletemedia?view=bingads-13",
+   "risk": "high",
+   "risk_reason": "it deletes, which can't be undone"
+  },
+  {
+   "name": "DeleteNegativeKeywordsFromEntities",
+   "service": "campaign",
+   "kind": "delete",
+   "method": "DELETE",
+   "path": "/CampaignManagement/v13/EntityNegativeKeywords",
+   "fields": [
+    "EntityNegativeKeywords"
+   ],
+   "summary": "Deletes negative keywords from the specified campaign or ad group.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/deletenegativekeywordsfromentities?view=bingads-13",
+   "risk": "high",
+   "risk_reason": "it deletes, which can't be undone"
+  },
+  {
+   "name": "DeleteSeasonalityAdjustments",
+   "service": "campaign",
+   "kind": "delete",
+   "method": "DELETE",
+   "path": "/CampaignManagement/v13/SeasonalityAdjustments",
+   "fields": [
+    "AccountId",
+    "SeasonalityAdjustmentIds"
+   ],
+   "summary": "Delete seasonality adjustments.",
+   "doc": "",
+   "risk": "high",
+   "risk_reason": "it deletes, which can't be undone"
+  },
+  {
+   "name": "DeleteSharedEntities",
+   "service": "campaign",
+   "kind": "delete",
+   "method": "DELETE",
+   "path": "/CampaignManagement/v13/SharedEntities",
+   "fields": [
+    "SharedEntities",
+    "SharedEntityScope"
+   ],
+   "summary": "Deletes negative keyword lists from the ad account library, or deletes website exclusion lists from the manager account (customer) library.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/deletesharedentities?view=bingads-13",
+   "risk": "high",
+   "risk_reason": "it deletes, which can't be undone"
+  },
+  {
+   "name": "DeleteSharedEntityAssociations",
+   "service": "campaign",
+   "kind": "delete",
+   "method": "DELETE",
+   "path": "/CampaignManagement/v13/SharedEntityAssociations",
+   "fields": [
+    "Associations",
+    "SharedEntityScope"
+   ],
+   "summary": "Deletes the negative keyword list to campaign associations, or website exclusion list to ad account associations.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/deletesharedentityassociations?view=bingads-13",
+   "risk": "high",
+   "risk_reason": "it deletes, which can't be undone"
+  },
+  {
+   "name": "DeleteVideos",
+   "service": "campaign",
+   "kind": "delete",
+   "method": "DELETE",
+   "path": "/CampaignManagement/v13/Videos",
+   "fields": [
+    "VideoIds"
+   ],
+   "summary": "Deletes one or more videos from the account.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/deletevideos?view=bingads-13",
+   "risk": "high",
+   "risk_reason": "it deletes, which can't be undone"
+  },
+  {
+   "name": "GetAccessibleCustomer",
+   "service": "customer",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CustomerManagement/v13/AccessibleCustomer/Query",
+   "fields": [
+    "CustomerId"
+   ],
+   "summary": "Get accessible customer.",
+   "doc": ""
+  },
+  {
+   "name": "GetAccount",
+   "service": "customer",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CustomerManagement/v13/Account/Query",
+   "fields": [
+    "AccountId",
+    "ReturnAdditionalFields"
+   ],
+   "summary": "Gets the details of an account.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/customer-management-service/getaccount?view=bingads-13"
+  },
+  {
+   "name": "GetAccountMigrationStatuses",
+   "service": "campaign",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/AccountMigrationStatuses/Query",
+   "fields": [
+    "AccountIds",
+    "MigrationType"
+   ],
+   "summary": "Gets the migration status info for the specified accounts.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/getaccountmigrationstatuses?view=bingads-13"
+  },
+  {
+   "name": "GetAccountPilotFeatures",
+   "service": "customer",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CustomerManagement/v13/AccountPilotFeatures/Query",
+   "fields": [
+    "AccountId"
+   ],
+   "summary": "Gets a list of the feature pilot IDs that are enabled for an ad account.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/customer-management-service/getaccountpilotfeatures?view=bingads-13"
+  },
+  {
+   "name": "GetAccountProperties",
+   "service": "campaign",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/AccountProperties/Query",
+   "fields": [
+    "AccountPropertyNames"
+   ],
+   "summary": "Gets account level properties by name.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/getaccountproperties?view=bingads-13"
+  },
+  {
+   "name": "GetAdExtensionIdsByAccountId",
+   "service": "campaign",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/AdExtensionIds/QueryByAccountId",
+   "fields": [
+    "AccountId",
+    "AssociationType",
+    "AdExtensionType"
+   ],
+   "summary": "Gets the ad extensions from the account's ad extension library.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/getadextensionidsbyaccountid?view=bingads-13"
+  },
+  {
+   "name": "GetAdExtensionsAssociations",
+   "service": "campaign",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/AdExtensionsAssociations/Query",
+   "fields": [
+    "AccountId",
+    "EntityIds",
+    "AdExtensionType",
+    "AssociationType",
+    "ReturnAdditionalFields"
+   ],
+   "summary": "Gets the respective ad extension associations by the specified campaign and ad group identifiers.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/getadextensionsassociations?view=bingads-13"
+  },
+  {
+   "name": "GetAdExtensionsByIds",
+   "service": "campaign",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/AdExtensions/QueryByIds",
+   "fields": [
+    "AccountId",
+    "AdExtensionIds",
+    "AdExtensionType",
+    "ReturnAdditionalFields"
+   ],
+   "summary": "Gets the specified ad extensions from the account's ad extension library.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/getadextensionsbyids?view=bingads-13"
+  },
+  {
+   "name": "GetAdExtensionsEditorialReasons",
+   "service": "campaign",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/AdExtensionsEditorialReasons/Query",
+   "fields": [
+    "AccountId",
+    "AdExtensionIdToEntityIdAssociations",
+    "AssociationType"
+   ],
+   "summary": "Gets reasons for ad extension editorial issues.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/getadextensionseditorialreasons?view=bingads-13"
+  },
+  {
+   "name": "GetAdGroupCriterionsByIds",
+   "service": "campaign",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/AdGroupCriterions/QueryByIds",
+   "fields": [
+    "AdGroupId",
+    "ReturnAdditionalFields",
+    "CriterionType",
+    "AdGroupCriterionIds"
+   ],
+   "summary": "Gets ad group criterions by identifiers and types.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/getadgroupcriterionsbyids?view=bingads-13"
+  },
+  {
+   "name": "GetAdGroupsByCampaignId",
+   "service": "campaign",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/AdGroups/QueryByCampaignId",
+   "fields": [
+    "CampaignId",
+    "ReturnAdditionalFields"
+   ],
+   "summary": "Gets the ad groups within the specified campaign.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/getadgroupsbycampaignid?view=bingads-13"
+  },
+  {
+   "name": "GetAdGroupsByIds",
+   "service": "campaign",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/AdGroups/QueryByIds",
+   "fields": [
+    "CampaignId",
+    "AdGroupIds",
+    "ReturnAdditionalFields"
+   ],
+   "summary": "Gets the specified ad groups within the specified campaign.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/getadgroupsbyids?view=bingads-13"
+  },
+  {
+   "name": "GetAdsByAdGroupId",
+   "service": "campaign",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/Ads/QueryByAdGroupId",
+   "fields": [
+    "AdGroupId",
+    "AdTypes",
+    "ReturnAdditionalFields"
+   ],
+   "summary": "Retrieves the ads within an ad group.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/getadsbyadgroupid?view=bingads-13"
+  },
+  {
+   "name": "GetAdsByEditorialStatus",
+   "service": "campaign",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/Ads/QueryByEditorialStatus",
+   "fields": [
+    "AdGroupId",
+    "EditorialStatus",
+    "AdTypes",
+    "ReturnAdditionalFields"
+   ],
+   "summary": "Retrieves the ads that belong to the specified ad group and have the specified editorial review status.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/getadsbyeditorialstatus?view=bingads-13"
+  },
+  {
+   "name": "GetAdsByIds",
+   "service": "campaign",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/Ads/QueryByIds",
+   "fields": [
+    "AdGroupId",
+    "AdIds",
+    "AdTypes",
+    "ReturnAdditionalFields"
+   ],
+   "summary": "Retrieves the specified ads from the specified ad group.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/getadsbyids?view=bingads-13"
+  },
+  {
+   "name": "GetAnnotationOptOut",
+   "service": "campaign",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/AnnotationOptOut/Query",
+   "fields": [],
+   "summary": "Get annotation opt out.",
+   "doc": ""
+  },
+  {
+   "name": "GetAssetGroupListingGroupsByIds",
+   "service": "campaign",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/AssetGroupListingGroups/QueryByIds",
+   "fields": [
+    "AssetGroupListingGroupIds",
+    "AssetGroupId",
+    "ReturnAdditionalFields"
+   ],
+   "summary": "Get asset group listing groups by ids.",
+   "doc": ""
+  },
+  {
+   "name": "GetAssetGroupsByCampaignId",
+   "service": "campaign",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/AssetGroups/QueryByCampaignId",
+   "fields": [
+    "ReturnAdditionalFields",
+    "CampaignId"
+   ],
+   "summary": "Get asset groups by campaign id.",
+   "doc": ""
+  },
+  {
+   "name": "GetAssetGroupsByIds",
+   "service": "campaign",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/AssetGroups/QueryByIds",
+   "fields": [
+    "ReturnAdditionalFields",
+    "CampaignId",
+    "AssetGroupIds"
+   ],
+   "summary": "Get asset groups by ids.",
+   "doc": ""
+  },
+  {
+   "name": "GetAssetGroupsEditorialReasons",
+   "service": "campaign",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/AssetGroupsEditorialReasons/Query",
+   "fields": [
+    "AccountId",
+    "AssetGroupIdToCampaignIdAssociations"
+   ],
+   "summary": "Get asset groups editorial reasons.",
+   "doc": ""
+  },
+  {
+   "name": "GetAudienceGroupAssetGroupAssociationsByAssetGroupIds",
+   "service": "campaign",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/AudienceGroupAssetGroupAssociations/QueryByAssetGroupIds",
+   "fields": [
+    "AssetGroupIds"
+   ],
+   "summary": "Get audience group asset group associations by asset group ids.",
+   "doc": ""
+  },
+  {
+   "name": "GetAudienceGroupAssetGroupAssociationsByAudienceGroupIds",
+   "service": "campaign",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/AudienceGroupAssetGroupAssociations/QueryByAudienceGroupIds",
+   "fields": [
+    "AudienceGroupIds"
+   ],
+   "summary": "Get audience group asset group associations by audience group ids.",
+   "doc": ""
+  },
+  {
+   "name": "GetAudienceGroupsByIds",
+   "service": "campaign",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/AudienceGroups/QueryByIds",
+   "fields": [
+    "ReturnAdditionalFields",
+    "AudienceGroupIds"
+   ],
+   "summary": "Get audience groups by ids.",
+   "doc": ""
+  },
+  {
+   "name": "GetAudiencesByIds",
+   "service": "campaign",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/Audiences/QueryByIds",
+   "fields": [
+    "Type",
+    "ReturnAdditionalFields",
+    "AudienceIds"
+   ],
+   "summary": "Retrieves the specified audiences from the specified account.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/getaudiencesbyids?view=bingads-13"
+  },
+  {
+   "name": "GetBSCCountries",
+   "service": "campaign",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/BSCCountries/Query",
+   "fields": [],
+   "summary": "Gets the list of supported sales country codes for Microsoft Shopping Campaigns.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/getbsccountries?view=bingads-13"
+  },
+  {
+   "name": "GetBidStrategiesByIds",
+   "service": "campaign",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/BidStrategies/QueryByIds",
+   "fields": [
+    "BidStrategyIds",
+    "Scope",
+    "ReturnAdditionalFields"
+   ],
+   "summary": "Gets bid strategies in an account's portfolio bid strategy library.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/getbidstrategiesbyids?view=bingads-13"
+  },
+  {
+   "name": "GetBrandKitsByAccountId",
+   "service": "campaign",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/BrandKits/QueryByAccountId",
+   "fields": [
+    "AccountId"
+   ],
+   "summary": "Get brand kits by account id.",
+   "doc": ""
+  },
+  {
+   "name": "GetBrandKitsByIds",
+   "service": "campaign",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/BrandKits/QueryByIds",
+   "fields": [
+    "AccountId",
+    "BrandKitIds"
+   ],
+   "summary": "Get brand kits by ids.",
+   "doc": ""
+  },
+  {
+   "name": "GetBudgetsByIds",
+   "service": "campaign",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/Budgets/QueryByIds",
+   "fields": [
+    "BudgetIds"
+   ],
+   "summary": "Gets the specified budgets from the account's shared budget library.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/getbudgetsbyids?view=bingads-13"
+  },
+  {
+   "name": "GetCampaignCriterionsByIds",
+   "service": "campaign",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/CampaignCriterions/QueryByIds",
+   "fields": [
+    "CampaignId",
+    "ReturnAdditionalFields",
+    "CriterionType",
+    "CampaignCriterionIds"
+   ],
+   "summary": "Gets the specified campaign criterions.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/getcampaigncriterionsbyids?view=bingads-13"
+  },
+  {
+   "name": "GetCampaignIdsByBidStrategyIds",
+   "service": "campaign",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/CampaignIds/QueryByBidStrategyIds",
+   "fields": [
+    "BidStrategyIds",
+    "Scope"
+   ],
+   "summary": "Gets the campaign identifiers that are associated with the specified portfolio bid strategies.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/getcampaignidsbybidstrategyids?view=bingads-13"
+  },
+  {
+   "name": "GetCampaignIdsByBudgetIds",
+   "service": "campaign",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/CampaignIds/QueryByBudgetIds",
+   "fields": [
+    "BudgetIds"
+   ],
+   "summary": "Gets the campaign identifiers that share each specified budget.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/getcampaignidsbybudgetids?view=bingads-13"
+  },
+  {
+   "name": "GetCampaignSizesByAccountId",
+   "service": "campaign",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/CampaignSizes/QueryByAccountId",
+   "fields": [
+    "AccountId",
+    "CampaignIds"
+   ],
+   "summary": "Get campaign sizes by account id.",
+   "doc": ""
+  },
+  {
+   "name": "GetCampaignsByAccountId",
+   "service": "campaign",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/Campaigns/QueryByAccountId",
+   "fields": [
+    "AccountId",
+    "CampaignType",
+    "ReturnAdditionalFields"
+   ],
+   "summary": "Gets the campaigns within an account.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/getcampaignsbyaccountid?view=bingads-13"
+  },
+  {
+   "name": "GetCampaignsByIds",
+   "service": "campaign",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/Campaigns/QueryByIds",
+   "fields": [
+    "AccountId",
+    "CampaignIds",
+    "CampaignType",
+    "ReturnAdditionalFields"
+   ],
+   "summary": "Gets the specified campaigns within an account.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/getcampaignsbyids?view=bingads-13"
+  },
+  {
+   "name": "GetClipchampTemplates",
+   "service": "campaign",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/ClipchampTemplates/Query",
+   "fields": [
+    "Mock",
+    "MaxAdsCount",
+    "TemplateFilter",
+    "Locale"
+   ],
+   "summary": "Get clipchamp templates.",
+   "doc": ""
+  },
+  {
+   "name": "GetCompanyListDetails",
+   "service": "campaign",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/CompanyListDetails/Query",
+   "fields": [
+    "CompanyListId"
+   ],
+   "summary": "Get company list details.",
+   "doc": ""
+  },
+  {
+   "name": "GetConfigValue",
+   "service": "campaign",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/ConfigValue/Query",
+   "fields": [
+    "ConfigKey"
+   ],
+   "summary": "Get config value.",
+   "doc": ""
+  },
+  {
+   "name": "GetConversionGoalsByIds",
+   "service": "campaign",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/ConversionGoals/QueryByIds",
+   "fields": [
+    "ConversionGoalTypes",
+    "ReturnAdditionalFields",
+    "ConversionGoalIds"
+   ],
+   "summary": "Gets the specified conversion goals.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/getconversiongoalsbyids?view=bingads-13"
+  },
+  {
+   "name": "GetConversionGoalsByTagIds",
+   "service": "campaign",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/ConversionGoals/QueryByTagIds",
+   "fields": [
+    "ConversionGoalTypes",
+    "ReturnAdditionalFields",
+    "TagIds"
+   ],
+   "summary": "Gets the conversion goals that use the specified UET tags.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/getconversiongoalsbytagids?view=bingads-13"
+  },
+  {
+   "name": "GetConversionValueRulesByAccountId",
+   "service": "campaign",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/ConversionValueRules/QueryByAccountId",
+   "fields": [
+    "AccountId",
+    "Lcid"
+   ],
+   "summary": "Get conversion value rules by account id.",
+   "doc": ""
+  },
+  {
+   "name": "GetConversionValueRulesByIds",
+   "service": "campaign",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/ConversionValueRules/QueryByIds",
+   "fields": [
+    "RuleIds",
+    "Lcid"
+   ],
+   "summary": "Get conversion value rules by ids.",
+   "doc": ""
+  },
+  {
+   "name": "GetCustomer",
+   "service": "customer",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CustomerManagement/v13/Customer/Query",
+   "fields": [
+    "CustomerId"
+   ],
+   "summary": "Gets the details of a customer.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/customer-management-service/getcustomer?view=bingads-13"
+  },
+  {
+   "name": "GetCustomerPilotFeatures",
+   "service": "customer",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CustomerManagement/v13/CustomerPilotFeatures/Query",
+   "fields": [
+    "CustomerId"
+   ],
+   "summary": "Gets a list of the feature pilot IDs that are enabled for all ad accounts owned by a customer (manager account).",
+   "doc": "https://learn.microsoft.com/en-us/advertising/customer-management-service/getcustomerpilotfeatures?view=bingads-13"
+  },
+  {
+   "name": "GetDataExclusionsByAccountId",
+   "service": "campaign",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/DataExclusions/QueryByAccountId",
+   "fields": [
+    "AccountId"
+   ],
+   "summary": "Get data exclusions by account id.",
+   "doc": ""
+  },
+  {
+   "name": "GetDataExclusionsByIds",
+   "service": "campaign",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/DataExclusions/QueryByIds",
+   "fields": [
+    "AccountId",
+    "DataExclusionIds"
+   ],
+   "summary": "Get data exclusions by ids.",
+   "doc": ""
+  },
+  {
+   "name": "GetDiagnostics",
+   "service": "campaign",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/Diagnostics/Query",
+   "fields": [
+    "Entities",
+    "Checks",
+    "Settings",
+    "CallerName"
+   ],
+   "summary": "Get diagnostics.",
+   "doc": ""
+  },
+  {
+   "name": "GetEditorialReasonsByIds",
+   "service": "campaign",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/EditorialReasons/QueryByIds",
+   "fields": [
+    "AccountId",
+    "EntityIdToParentIdAssociations",
+    "EntityType"
+   ],
+   "summary": "Gets the reasons why the specified entities failed editorial review and whether the issue is appealable.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/geteditorialreasonsbyids?view=bingads-13"
+  },
+  {
+   "name": "GetExperimentsByIds",
+   "service": "campaign",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/Experiments/QueryByIds",
+   "fields": [
+    "ReturnAdditionalFields",
+    "ExperimentIds",
+    "PageInfo"
+   ],
+   "summary": "Gets experiments by experiment identifiers.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/getexperimentsbyids?view=bingads-13"
+  },
+  {
+   "name": "GetHTML5sByIds",
+   "service": "campaign",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/HTML5s/QueryByIds",
+   "fields": [
+    "HTML5AssetIds"
+   ],
+   "summary": "Get html5s by ids.",
+   "doc": ""
+  },
+  {
+   "name": "GetHealthCheck",
+   "service": "campaign",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/HealthCheck/Query",
+   "fields": [
+    "HealthCheckEntities",
+    "HealthCheckTypes"
+   ],
+   "summary": "Get health check.",
+   "doc": ""
+  },
+  {
+   "name": "GetKeywordsByAdGroupId",
+   "service": "campaign",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/Keywords/QueryByAdGroupId",
+   "fields": [
+    "ReturnAdditionalFields",
+    "AdGroupId"
+   ],
+   "summary": "Gets the keywords within an ad group.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/getkeywordsbyadgroupid?view=bingads-13"
+  },
+  {
+   "name": "GetKeywordsByAssetGroupId",
+   "service": "campaign",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/Keywords/QueryByAssetGroupId",
+   "fields": [
+    "ReturnAdditionalFields",
+    "AssetGroupId"
+   ],
+   "summary": "Get keywords by asset group id.",
+   "doc": ""
+  },
+  {
+   "name": "GetKeywordsByEditorialStatus",
+   "service": "campaign",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/Keywords/QueryByEditorialStatus",
+   "fields": [
+    "EditorialStatus",
+    "ReturnAdditionalFields",
+    "AdGroupId"
+   ],
+   "summary": "Retrieves the keywords with the specified editorial review status.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/getkeywordsbyeditorialstatus?view=bingads-13"
+  },
+  {
+   "name": "GetKeywordsByIds",
+   "service": "campaign",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/Keywords/QueryByIds",
+   "fields": [
+    "ReturnAdditionalFields",
+    "AdGroupId",
+    "AssetGroupId",
+    "KeywordIds"
+   ],
+   "summary": "Retrieves the specified keywords.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/getkeywordsbyids?view=bingads-13"
+  },
+  {
+   "name": "GetLabelAssociationsByEntityIds",
+   "service": "campaign",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/LabelAssociations/QueryByEntityIds",
+   "fields": [
+    "EntityType",
+    "EntityIds"
+   ],
+   "summary": "Gets label associations by entity identifiers.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/getlabelassociationsbyentityids?view=bingads-13"
+  },
+  {
+   "name": "GetLabelAssociationsByLabelIds",
+   "service": "campaign",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/LabelAssociations/QueryByLabelIds",
+   "fields": [
+    "EntityType",
+    "LabelIds",
+    "PageInfo"
+   ],
+   "summary": "Gets label associations by label identifiers.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/getlabelassociationsbylabelids?view=bingads-13"
+  },
+  {
+   "name": "GetLabelsByIds",
+   "service": "campaign",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/Labels/QueryByIds",
+   "fields": [
+    "LabelIds",
+    "PageInfo"
+   ],
+   "summary": "Gets labels by label identifiers.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/getlabelsbyids?view=bingads-13"
+  },
+  {
+   "name": "GetLinkedInSegments",
+   "service": "campaign",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/LinkedInSegments/Query",
+   "fields": [
+    "Type",
+    "LinkedInSegmentIds"
+   ],
+   "summary": "Get linked in segments.",
+   "doc": ""
+  },
+  {
+   "name": "GetListItemsBySharedList",
+   "service": "campaign",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/ListItems/QueryBySharedList",
+   "fields": [
+    "SharedList",
+    "SharedEntityScope"
+   ],
+   "summary": "Gets the negative keywords of a negative keyword list, or negative sites of a website exclusion list.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/getlistitemsbysharedlist?view=bingads-13"
+  },
+  {
+   "name": "GetMediaAssociations",
+   "service": "campaign",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/MediaAssociations/Query",
+   "fields": [
+    "MediaIds",
+    "MediaEnabledEntities"
+   ],
+   "summary": "Gets the media associations of the specified entity type from an account's media library.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/getmediaassociations?view=bingads-13"
+  },
+  {
+   "name": "GetMediaMetaDataByAccountId",
+   "service": "campaign",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/MediaMetaData/QueryByAccountId",
+   "fields": [
+    "MediaEnabledEntities",
+    "PageInfo",
+    "ReturnAdditionalFields"
+   ],
+   "summary": "Gets the media meta data of the specified entity type from an account's media library.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/getmediametadatabyaccountid?view=bingads-13"
+  },
+  {
+   "name": "GetMediaMetaDataByIds",
+   "service": "campaign",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/MediaMetaData/QueryByIds",
+   "fields": [
+    "MediaIds",
+    "ReturnAdditionalFields"
+   ],
+   "summary": "Gets the specified media meta data from an account's media library.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/getmediametadatabyids?view=bingads-13"
+  },
+  {
+   "name": "GetNegativeKeywordsByEntityIds",
+   "service": "campaign",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/NegativeKeywords/QueryByEntityIds",
+   "fields": [
+    "EntityType",
+    "EntityIds",
+    "ParentEntityId"
+   ],
+   "summary": "Gets the negative keywords that are assigned directly to campaigns or ad groups.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/getnegativekeywordsbyentityids?view=bingads-13"
+  },
+  {
+   "name": "GetNegativeSitesByAdGroupIds",
+   "service": "campaign",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/NegativeSites/QueryByAdGroupIds",
+   "fields": [
+    "CampaignId",
+    "AdGroupIds"
+   ],
+   "summary": "Gets the negative sites URLs that are assigned directly to ad groups.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/getnegativesitesbyadgroupids?view=bingads-13"
+  },
+  {
+   "name": "GetNegativeSitesByCampaignIds",
+   "service": "campaign",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/NegativeSites/QueryByCampaignIds",
+   "fields": [
+    "AccountId",
+    "CampaignIds"
+   ],
+   "summary": "Gets the negative site URLs that are assigned directly to campaigns.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/getnegativesitesbycampaignids?view=bingads-13"
+  },
+  {
+   "name": "GetNewCustomerAcquisitionGoalsByAccountId",
+   "service": "campaign",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/NewCustomerAcquisitionGoals/QueryByAccountId",
+   "fields": [
+    "AccountId"
+   ],
+   "summary": "Get new customer acquisition goals by account id.",
+   "doc": ""
+  },
+  {
+   "name": "GetOfflineConversionReportByGoalIds",
+   "service": "campaign",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/OfflineConversionReport/QueryByGoalIds",
+   "fields": [
+    "StartDateUtc",
+    "EndDateUtc",
+    "GoalIds",
+    "UploadChannelFilter"
+   ],
+   "summary": "Get offline conversion report by goal ids.",
+   "doc": ""
+  },
+  {
+   "name": "GetOfflineConversionReports",
+   "service": "campaign",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/OfflineConversionReports/Query",
+   "fields": [
+    "StartDateUtc",
+    "EndDateUtc"
+   ],
+   "summary": "Get offline conversion reports.",
+   "doc": ""
+  },
+  {
+   "name": "GetPilotFeaturesCountries",
+   "service": "customer",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CustomerManagement/v13/PilotFeaturesCountries/Query",
+   "fields": [],
+   "summary": "Get pilot features countries.",
+   "doc": ""
+  },
+  {
+   "name": "GetResponsiveAdRecommendationJob",
+   "service": "campaign",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/ResponsiveAdRecommendationJob/Query",
+   "fields": [
+    "JobId"
+   ],
+   "summary": "Get responsive ad recommendation job.",
+   "doc": ""
+  },
+  {
+   "name": "GetSeasonalityAdjustmentsByAccountId",
+   "service": "campaign",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/SeasonalityAdjustments/QueryByAccountId",
+   "fields": [
+    "AccountId"
+   ],
+   "summary": "Get seasonality adjustments by account id.",
+   "doc": ""
+  },
+  {
+   "name": "GetSeasonalityAdjustmentsByIds",
+   "service": "campaign",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/SeasonalityAdjustments/QueryByIds",
+   "fields": [
+    "AccountId",
+    "SeasonalityAdjustmentIds"
+   ],
+   "summary": "Get seasonality adjustments by ids.",
+   "doc": ""
+  },
+  {
+   "name": "GetSharedEntities",
+   "service": "campaign",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/SharedEntities/Query",
+   "fields": [
+    "SharedEntityType",
+    "SharedEntityScope"
+   ],
+   "summary": "Gets negative keyword lists or website exclusion lists.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/getsharedentities?view=bingads-13"
+  },
+  {
+   "name": "GetSharedEntitiesByAccountId",
+   "service": "campaign",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/SharedEntities/QueryByAccountId",
+   "fields": [
+    "SharedEntityType"
+   ],
+   "summary": "Gets negative keyword lists.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/getsharedentitiesbyaccountid?view=bingads-13"
+  },
+  {
+   "name": "GetSharedEntityAssociationsByEntityIds",
+   "service": "campaign",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/SharedEntityAssociations/QueryByEntityIds",
+   "fields": [
+    "EntityIds",
+    "EntityType",
+    "SharedEntityType",
+    "SharedEntityScope",
+    "ReturnAdditionalFields"
+   ],
+   "summary": "Gets the negative keyword list to campaign associations by campaign IDs, or website exclusion list to ad account associations by ad account IDs.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/getsharedentityassociationsbyentityids?view=bingads-13"
+  },
+  {
+   "name": "GetSharedEntityAssociationsBySharedEntityIds",
+   "service": "campaign",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/SharedEntityAssociations/QueryBySharedEntityIds",
+   "fields": [
+    "EntityType",
+    "SharedEntityIds",
+    "SharedEntityType",
+    "SharedEntityScope",
+    "ReturnAdditionalFields"
+   ],
+   "summary": "Gets the negative keyword list to campaign associations by negative keyword list IDs, or website exclusion list to ad account associations by website exclusion list IDs.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/getsharedentityassociationsbysharedentityids?view=bingads-13"
+  },
+  {
+   "name": "GetSupportedClipchampAudio",
+   "service": "campaign",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/SupportedClipchampAudio/Query",
+   "fields": [
+    "AudioFilter"
+   ],
+   "summary": "Get supported clipchamp audio.",
+   "doc": ""
+  },
+  {
+   "name": "GetSupportedFonts",
+   "service": "campaign",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/SupportedFonts/Query",
+   "fields": [
+    "AdSubType"
+   ],
+   "summary": "Get supported fonts.",
+   "doc": ""
+  },
+  {
+   "name": "GetUetTagsByIds",
+   "service": "campaign",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/UetTags/QueryByIds",
+   "fields": [
+    "ReturnAdditionalFields",
+    "TagIds"
+   ],
+   "summary": "Gets the specified Universal Event Tracking (UET) tags.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/getuettagsbyids?view=bingads-13"
+  },
+  {
+   "name": "GetVideosByIds",
+   "service": "campaign",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/Videos/QueryByIds",
+   "fields": [
+    "VideoIds",
+    "PageInfo"
+   ],
+   "summary": "Gets videos by video identifiers.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/getvideosbyids?view=bingads-13"
+  },
+  {
+   "name": "RefineAssetGroupRecommendation",
+   "service": "campaign",
+   "kind": "other",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/AssetGroupRecommendation/Refine",
+   "fields": [
+    "AssetGroup",
+    "TextRefineOperations",
+    "ImageSuggestions",
+    "ImageRefineOperations",
+    "ReturnAdditionalFields"
+   ],
+   "summary": "Refine asset group recommendation.",
+   "doc": ""
+  },
+  {
+   "name": "RefineResponsiveAdRecommendation",
+   "service": "campaign",
+   "kind": "other",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/ResponsiveAdRecommendation/Refine",
+   "fields": [
+    "ResponsiveAd",
+    "TextRefineOperations",
+    "ImageRefineOperations",
+    "ImageSuggestions",
+    "ReturnAdditionalFields"
+   ],
+   "summary": "Refine responsive ad recommendation.",
+   "doc": ""
+  },
+  {
+   "name": "RefineResponsiveSearchAdRecommendation",
+   "service": "campaign",
+   "kind": "other",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/ResponsiveSearchAdRecommendation/Refine",
+   "fields": [
+    "ResponsiveSearchAd",
+    "TextRefineOperations"
+   ],
+   "summary": "Refine responsive search ad recommendation.",
+   "doc": ""
+  },
+  {
+   "name": "SearchCompanies",
+   "service": "campaign",
+   "kind": "read",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/Companies/Search",
+   "fields": [
+    "CompanyNameFilter",
+    "LanguageLocale"
+   ],
+   "summary": "Search for profile data by company name.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/searchcompanies?view=bingads-13"
+  },
+  {
+   "name": "SetAccountProperties",
+   "service": "campaign",
+   "kind": "update",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/AccountProperties/Set",
+   "fields": [
+    "AccountProperties"
+   ],
+   "summary": "Sets account level properties by name.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/setaccountproperties?view=bingads-13"
+  },
+  {
+   "name": "SetAdExtensionsAssociations",
+   "service": "campaign",
+   "kind": "update",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/AdExtensionsAssociations/Set",
+   "fields": [
+    "AccountId",
+    "AdExtensionIdToEntityIdAssociations",
+    "AssociationType"
+   ],
+   "summary": "Associates the specified ad extensions with the respective campaigns or ad groups.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/setadextensionsassociations?view=bingads-13"
+  },
+  {
+   "name": "SetAudienceGroupAssetGroupAssociations",
+   "service": "campaign",
+   "kind": "update",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/AudienceGroupAssetGroupAssociations/Set",
+   "fields": [
+    "AudienceGroupAssetGroupAssociations"
+   ],
+   "summary": "Set audience group asset group associations.",
+   "doc": ""
+  },
+  {
+   "name": "SetLabelAssociations",
+   "service": "campaign",
+   "kind": "update",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/LabelAssociations/Set",
+   "fields": [
+    "EntityType",
+    "LabelAssociations"
+   ],
+   "summary": "Sets label associations.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/setlabelassociations?view=bingads-13",
+   "routine": true
+  },
+  {
+   "name": "SetNegativeSitesToAdGroups",
+   "service": "campaign",
+   "kind": "update",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/NegativeSites/SetToAdGroups",
+   "fields": [
+    "CampaignId",
+    "AdGroupNegativeSites"
+   ],
+   "summary": "Sets the negative site URLs directly to ad groups.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/setnegativesitestoadgroups?view=bingads-13",
+   "risk": "high",
+   "risk_reason": "it replaces the whole list: sites left out are removed"
+  },
+  {
+   "name": "SetNegativeSitesToCampaigns",
+   "service": "campaign",
+   "kind": "update",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/NegativeSites/SetToCampaigns",
+   "fields": [
+    "AccountId",
+    "CampaignNegativeSites"
+   ],
+   "summary": "Sets the negative site URLs directly to campaigns.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/setnegativesitestocampaigns?view=bingads-13",
+   "risk": "high",
+   "risk_reason": "it replaces the whole list: sites left out are removed"
+  },
+  {
+   "name": "SetSharedEntityAssociations",
+   "service": "campaign",
+   "kind": "update",
+   "method": "POST",
+   "path": "/CampaignManagement/v13/SharedEntityAssociations/Set",
+   "fields": [
+    "Associations",
+    "SharedEntityScope"
+   ],
+   "summary": "Sets the negative keyword list to campaign associations, or website exclusion list to ad account associations.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/setsharedentityassociations?view=bingads-13"
+  },
+  {
+   "name": "UpdateAdExtensions",
+   "service": "campaign",
+   "kind": "update",
+   "method": "PUT",
+   "path": "/CampaignManagement/v13/AdExtensions",
+   "fields": [
+    "AccountId",
+    "AdExtensions"
+   ],
+   "summary": "Updates one or more ad extensions within an account's ad extension library.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/updateadextensions?view=bingads-13"
+  },
+  {
+   "name": "UpdateAdGroupCriterions",
+   "service": "campaign",
+   "kind": "update",
+   "method": "PUT",
+   "path": "/CampaignManagement/v13/AdGroupCriterions",
+   "fields": [
+    "CriterionType",
+    "AdGroupCriterions"
+   ],
+   "summary": "Updates one or more ad group criterions.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/updateadgroupcriterions?view=bingads-13"
+  },
+  {
+   "name": "UpdateAdGroups",
+   "service": "campaign",
+   "kind": "update",
+   "method": "PUT",
+   "path": "/CampaignManagement/v13/AdGroups",
+   "fields": [
+    "CampaignId",
+    "AdGroups",
+    "UpdateAudienceAdsBidAdjustment",
+    "ReturnInheritedBidStrategyTypes"
+   ],
+   "summary": "Updates the specified ad groups in a campaign.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/updateadgroups?view=bingads-13",
+   "routine": true
+  },
+  {
+   "name": "UpdateAds",
+   "service": "campaign",
+   "kind": "update",
+   "method": "PUT",
+   "path": "/CampaignManagement/v13/Ads",
+   "fields": [
+    "AdGroupId",
+    "Ads"
+   ],
+   "summary": "Updates the specified ads within an ad group.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/updateads?view=bingads-13",
+   "routine": true
+  },
+  {
+   "name": "UpdateAnnotationOptOut",
+   "service": "campaign",
+   "kind": "update",
+   "method": "PUT",
+   "path": "/CampaignManagement/v13/AnnotationOptOut",
+   "fields": [
+    "Justification",
+    "AnnotationOptOuts"
+   ],
+   "summary": "Update annotation opt out.",
+   "doc": ""
+  },
+  {
+   "name": "UpdateAssetGroups",
+   "service": "campaign",
+   "kind": "update",
+   "method": "PUT",
+   "path": "/CampaignManagement/v13/AssetGroups",
+   "fields": [
+    "CampaignId",
+    "AssetGroups"
+   ],
+   "summary": "Update asset groups.",
+   "doc": ""
+  },
+  {
+   "name": "UpdateAudienceGroups",
+   "service": "campaign",
+   "kind": "update",
+   "method": "PUT",
+   "path": "/CampaignManagement/v13/AudienceGroups",
+   "fields": [
+    "AudienceGroups"
+   ],
+   "summary": "Update audience groups.",
+   "doc": ""
+  },
+  {
+   "name": "UpdateAudiences",
+   "service": "campaign",
+   "kind": "update",
+   "method": "PUT",
+   "path": "/CampaignManagement/v13/Audiences",
+   "fields": [
+    "Audiences"
+   ],
+   "summary": "Updates the specified audiences.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/updateaudiences?view=bingads-13"
+  },
+  {
+   "name": "UpdateBidStrategies",
+   "service": "campaign",
+   "kind": "update",
+   "method": "PUT",
+   "path": "/CampaignManagement/v13/BidStrategies",
+   "fields": [
+    "BidStrategies"
+   ],
+   "summary": "Updates bid strategies in an account's portfolio bid strategy library.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/updatebidstrategies?view=bingads-13"
+  },
+  {
+   "name": "UpdateBrandKits",
+   "service": "campaign",
+   "kind": "update",
+   "method": "PUT",
+   "path": "/CampaignManagement/v13/BrandKits",
+   "fields": [
+    "AccountId",
+    "BrandKits"
+   ],
+   "summary": "Update brand kits.",
+   "doc": ""
+  },
+  {
+   "name": "UpdateBudgets",
+   "service": "campaign",
+   "kind": "update",
+   "method": "PUT",
+   "path": "/CampaignManagement/v13/Budgets",
+   "fields": [
+    "Budgets"
+   ],
+   "summary": "Updates the specified budgets in the account's shared budget library.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/updatebudgets?view=bingads-13",
+   "routine": true
+  },
+  {
+   "name": "UpdateCampaignCriterions",
+   "service": "campaign",
+   "kind": "update",
+   "method": "PUT",
+   "path": "/CampaignManagement/v13/CampaignCriterions",
+   "fields": [
+    "CriterionType",
+    "CampaignCriterions"
+   ],
+   "summary": "Updates one or more campaign criterions.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/updatecampaigncriterions?view=bingads-13"
+  },
+  {
+   "name": "UpdateCampaigns",
+   "service": "campaign",
+   "kind": "update",
+   "method": "PUT",
+   "path": "/CampaignManagement/v13/Campaigns",
+   "fields": [
+    "AccountId",
+    "Campaigns"
+   ],
+   "summary": "Updates specified campaigns in a specified account.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/updatecampaigns?view=bingads-13",
+   "routine": true
+  },
+  {
+   "name": "UpdateConversionGoals",
+   "service": "campaign",
+   "kind": "update",
+   "method": "PUT",
+   "path": "/CampaignManagement/v13/ConversionGoals",
+   "fields": [
+    "ConversionGoals"
+   ],
+   "summary": "Updates conversion goals within the account's shared conversion goal library.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/updateconversiongoals?view=bingads-13",
+   "risk": "high",
+   "risk_reason": "it changes what automated bidding bids for or how much it values a conversion, so the account can spend faster"
+  },
+  {
+   "name": "UpdateConversionValueRules",
+   "service": "campaign",
+   "kind": "update",
+   "method": "PUT",
+   "path": "/CampaignManagement/v13/ConversionValueRules",
+   "fields": [
+    "ConversionValueRules",
+    "Lcid"
+   ],
+   "summary": "Update conversion value rules.",
+   "doc": "",
+   "risk": "high",
+   "risk_reason": "it changes what automated bidding bids for or how much it values a conversion, so the account can spend faster"
+  },
+  {
+   "name": "UpdateConversionValueRulesStatus",
+   "service": "campaign",
+   "kind": "update",
+   "method": "PUT",
+   "path": "/CampaignManagement/v13/ConversionValueRulesStatus",
+   "fields": [
+    "RuleIds",
+    "Status"
+   ],
+   "summary": "Update conversion value rules status.",
+   "doc": "",
+   "risk": "high",
+   "risk_reason": "it can delete conversion value rules (Status Deleted)"
+  },
+  {
+   "name": "UpdateDataExclusions",
+   "service": "campaign",
+   "kind": "update",
+   "method": "PUT",
+   "path": "/CampaignManagement/v13/DataExclusions",
+   "fields": [
+    "AccountId",
+    "DataExclusions"
+   ],
+   "summary": "Update data exclusions.",
+   "doc": "",
+   "risk": "high",
+   "risk_reason": "it changes what automated bidding bids for or how much it values a conversion, so the account can spend faster"
+  },
+  {
+   "name": "UpdateExperiments",
+   "service": "campaign",
+   "kind": "update",
+   "method": "PUT",
+   "path": "/CampaignManagement/v13/Experiments",
+   "fields": [
+    "Experiments"
+   ],
+   "summary": "Updates the specified experiments.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/updateexperiments?view=bingads-13",
+   "routine": true
+  },
+  {
+   "name": "UpdateKeywords",
+   "service": "campaign",
+   "kind": "update",
+   "method": "PUT",
+   "path": "/CampaignManagement/v13/Keywords",
+   "fields": [
+    "AdGroupId",
+    "AssetGroupId",
+    "Keywords",
+    "ReturnInheritedBidStrategyTypes"
+   ],
+   "summary": "Updates the keywords within a specified ad group.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/updatekeywords?view=bingads-13",
+   "routine": true
+  },
+  {
+   "name": "UpdateLabels",
+   "service": "campaign",
+   "kind": "update",
+   "method": "PUT",
+   "path": "/CampaignManagement/v13/Labels",
+   "fields": [
+    "Labels"
+   ],
+   "summary": "Updates the labels within the account.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/updatelabels?view=bingads-13",
+   "routine": true
+  },
+  {
+   "name": "UpdateLinkedInSegments",
+   "service": "campaign",
+   "kind": "update",
+   "method": "PUT",
+   "path": "/CampaignManagement/v13/LinkedInSegments",
+   "fields": [
+    "LinkedInSegments"
+   ],
+   "summary": "Update linked in segments.",
+   "doc": ""
+  },
+  {
+   "name": "UpdateMedia",
+   "service": "campaign",
+   "kind": "update",
+   "method": "PUT",
+   "path": "/CampaignManagement/v13/Media",
+   "fields": [
+    "AccountId",
+    "Media"
+   ],
+   "summary": "Update media.",
+   "doc": ""
+  },
+  {
+   "name": "UpdateNewCustomerAcquisitionGoals",
+   "service": "campaign",
+   "kind": "update",
+   "method": "PUT",
+   "path": "/CampaignManagement/v13/NewCustomerAcquisitionGoals",
+   "fields": [
+    "NewCustomerAcquisitionGoals"
+   ],
+   "summary": "Update new customer acquisition goals.",
+   "doc": "",
+   "risk": "high",
+   "risk_reason": "it changes what automated bidding bids for or how much it values a conversion, so the account can spend faster"
+  },
+  {
+   "name": "UpdateSeasonalityAdjustments",
+   "service": "campaign",
+   "kind": "update",
+   "method": "PUT",
+   "path": "/CampaignManagement/v13/SeasonalityAdjustments",
+   "fields": [
+    "AccountId",
+    "SeasonalityAdjustments"
+   ],
+   "summary": "Update seasonality adjustments.",
+   "doc": "",
+   "risk": "high",
+   "risk_reason": "it changes what automated bidding bids for or how much it values a conversion, so the account can spend faster"
+  },
+  {
+   "name": "UpdateSharedEntities",
+   "service": "campaign",
+   "kind": "update",
+   "method": "PUT",
+   "path": "/CampaignManagement/v13/SharedEntities",
+   "fields": [
+    "SharedEntities",
+    "SharedEntityScope"
+   ],
+   "summary": "Updates the negative keyword lists or website exclusion lists.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/updatesharedentities?view=bingads-13",
+   "routine": true
+  },
+  {
+   "name": "UpdateUetTags",
+   "service": "campaign",
+   "kind": "update",
+   "method": "PUT",
+   "path": "/CampaignManagement/v13/UetTags",
+   "fields": [
+    "UetTags"
+   ],
+   "summary": "Updates the specified Universal Event Tracking (UET) tags.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/updateuettags?view=bingads-13"
+  },
+  {
+   "name": "UpdateVideos",
+   "service": "campaign",
+   "kind": "update",
+   "method": "PUT",
+   "path": "/CampaignManagement/v13/Videos",
+   "fields": [
+    "Videos"
+   ],
+   "summary": "Updates the videos within the account.",
+   "doc": "https://learn.microsoft.com/en-us/advertising/campaign-management-service/updatevideos?view=bingads-13"
+  }
+ ],
+ "denied": {
+  "AddAccount": "creates, closes or changes accounts and customers, with their billing settings",
+  "AddClientLinks": "links or shares accounts (client links, agencies, other platforms' accounts)",
+  "AddImportJobs": "imports from a Google Ads or Meta account signed in to: links or shares accounts (client links, agencies, other platforms' accounts)",
+  "AddPrepayAccount": "creates, closes or changes accounts and customers, with their billing settings",
+  "DeleteAccount": "creates, closes or changes accounts and customers, with their billing settings",
+  "DeleteCustomer": "creates, closes or changes accounts and customers, with their billing settings",
+  "DeleteImportJobs": "the import from a Google Ads or Meta account signed in to (its jobs name users, an email and the linked account): links or shares accounts (client links, agencies, other platforms' accounts)",
+  "DeleteUser": "changes who has access to an account (users, roles, invitations)",
+  "DismissNotifications": "a Customer Management write: that service is offered for reading",
+  "FindAccounts": "reads other accounts or customers than the granted one",
+  "FindAccountsOrCustomersInfo": "reads other accounts or customers than the granted one",
+  "GetAccountsInfo": "reads other accounts or customers than the granted one",
+  "GetBMCStoresByCustomerId": "the customer's Merchant Center stores, beyond the granted account",
+  "GetCurrentUser": "the connected user's roles, which list every account they reach",
+  "GetCustomersInfo": "reads other accounts or customers than the granted one",
+  "GetFileImportUploadUrl": "a credential (a signed upload address)",
+  "GetGeoLocationsFileUrl": "a signed download address (a credential that expires)",
+  "GetImportEntityIdsMapping": "the import from a Google Ads or Meta account signed in to (its jobs name users, an email and the linked account): links or shares accounts (client links, agencies, other platforms' accounts)",
+  "GetImportJobsByIds": "the import from a Google Ads or Meta account signed in to (its jobs name users, an email and the linked account): links or shares accounts (client links, agencies, other platforms' accounts)",
+  "GetImportResults": "the import from a Google Ads or Meta account signed in to (its jobs name users, an email and the linked account): links or shares accounts (client links, agencies, other platforms' accounts)",
+  "GetLinkedAccountsAndCustomersInfo": "reads other accounts or customers than the granted one",
+  "GetNotifications": "the user's notifications, which cover every account they reach",
+  "GetProfileDataFileUrl": "a signed download address (a credential that expires)",
+  "GetUetTagAuthKey": "a credential (the UET tag's authentication key)",
+  "GetUser": "another user's details and roles (GetCurrentUser reads the connected user)",
+  "GetUserMFAStatus": "changes who has access to an account (users, roles, invitations)",
+  "GetUsersInfo": "changes who has access to an account (users, roles, invitations)",
+  "MapAccountIdToExternalAccountIds": "links or shares accounts (client links, agencies, other platforms' accounts)",
+  "MapCustomerIdToExternalCustomerId": "links or shares accounts (client links, agencies, other platforms' accounts)",
+  "SearchAccounts": "reads other accounts or customers than the granted one",
+  "SearchClientLinks": "links or shares accounts (client links, agencies, other platforms' accounts)",
+  "SearchCustomers": "reads other accounts or customers than the granted one",
+  "SearchUserInvitations": "changes who has access to an account (users, roles, invitations)",
+  "SendUserInvitation": "changes who has access to an account (users, roles, invitations)",
+  "SignupCustomer": "creates, closes or changes accounts and customers, with their billing settings",
+  "UpdateAccount": "creates, closes or changes accounts and customers, with their billing settings",
+  "UpdateClientLinks": "links or shares accounts (client links, agencies, other platforms' accounts)",
+  "UpdateCustomer": "creates, closes or changes accounts and customers, with their billing settings",
+  "UpdateImportJobs": "imports from a Google Ads or Meta account signed in to: links or shares accounts (client links, agencies, other platforms' accounts)",
+  "UpdatePrepayAccount": "creates, closes or changes accounts and customers, with their billing settings",
+  "UpdateUser": "changes who has access to an account (users, roles, invitations)",
+  "UpdateUserRoles": "changes who has access to an account (users, roles, invitations)",
+  "UpgradeCustomerToAgency": "links or shares accounts (client links, agencies, other platforms' accounts)",
+  "ValidateAddress": "a billing address check, not the ad account's data"
+ }
+}

@@ -1,0 +1,1714 @@
+{
+ "generator": "tools/google_ads_surface.py (do not edit by hand: run it again)",
+ "source": "https://googleads.googleapis.com/$discovery/rest?version=v26",
+ "revision": "20261118",
+ "generated": "2026-11-27",
+ "operations": [
+  {
+   "name": "AdGroupCriterionCustomizers.mutate",
+   "kind": "update",
+   "method": "POST",
+   "path": "customers/{account}/AdGroupCriterionCustomizers:mutate",
+   "summary": "Creates, updates or removes ad group criterion customizers.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.AdGroupCriterionCustomizers/mutate",
+   "validate_only": true,
+   "fields": [
+    "operations",
+    "partialFailure",
+    "responseContentType"
+   ]
+  },
+  {
+   "name": "CampaignGoalConfigs.mutate",
+   "kind": "update",
+   "method": "POST",
+   "path": "customers/{account}/CampaignGoalConfigs:mutate",
+   "summary": "Create or update campaign goal configs.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.CampaignGoalConfigs/mutate",
+   "validate_only": true,
+   "fields": [
+    "operations",
+    "partialFailure"
+   ]
+  },
+  {
+   "name": "CustomerCustomizers.mutate",
+   "kind": "update",
+   "method": "POST",
+   "path": "customers/{account}/CustomerCustomizers:mutate",
+   "summary": "Creates, updates or removes customer customizers.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.CustomerCustomizers/mutate",
+   "validate_only": true,
+   "fields": [
+    "operations",
+    "partialFailure",
+    "responseContentType"
+   ]
+  },
+  {
+   "name": "Goals.mutate",
+   "kind": "update",
+   "method": "POST",
+   "path": "customers/{account}/Goals:mutate",
+   "summary": "Create or update goals.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.Goals/mutate",
+   "validate_only": true,
+   "fields": [
+    "operations",
+    "partialFailure"
+   ]
+  },
+  {
+   "name": "adGroupAdLabels.mutate",
+   "kind": "update",
+   "method": "POST",
+   "path": "customers/{account}/adGroupAdLabels:mutate",
+   "summary": "Creates and removes ad group ad labels.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.adGroupAdLabels/mutate",
+   "validate_only": true,
+   "fields": [
+    "operations",
+    "partialFailure"
+   ]
+  },
+  {
+   "name": "adGroupAds.mutate",
+   "kind": "update",
+   "method": "POST",
+   "path": "customers/{account}/adGroupAds:mutate",
+   "summary": "Creates, updates, or removes ads.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.adGroupAds/mutate",
+   "validate_only": true,
+   "fields": [
+    "operations",
+    "partialFailure",
+    "responseContentType"
+   ]
+  },
+  {
+   "name": "adGroupAds.removeAutomaticallyCreatedAssets",
+   "kind": "delete",
+   "method": "POST",
+   "path": "customers/{account}/adGroupAds/{adGroupAdsId}:removeAutomaticallyCreatedAssets",
+   "summary": "Remove text customization (formerly automatically created assets) from an ad.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.adGroupAds/removeAutomaticallyCreatedAssets",
+   "risk": "high",
+   "fields": [
+    "assetsWithFieldType"
+   ]
+  },
+  {
+   "name": "adGroupAssetSets.mutate",
+   "kind": "update",
+   "method": "POST",
+   "path": "customers/{account}/adGroupAssetSets:mutate",
+   "summary": "Creates, or removes ad group asset sets.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.adGroupAssetSets/mutate",
+   "validate_only": true,
+   "fields": [
+    "operations",
+    "partialFailure",
+    "responseContentType"
+   ]
+  },
+  {
+   "name": "adGroupAssets.mutate",
+   "kind": "update",
+   "method": "POST",
+   "path": "customers/{account}/adGroupAssets:mutate",
+   "summary": "Creates, updates, or removes ad group assets.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.adGroupAssets/mutate",
+   "validate_only": true,
+   "fields": [
+    "operations",
+    "partialFailure",
+    "responseContentType"
+   ]
+  },
+  {
+   "name": "adGroupBidModifiers.mutate",
+   "kind": "update",
+   "method": "POST",
+   "path": "customers/{account}/adGroupBidModifiers:mutate",
+   "summary": "Creates, updates, or removes ad group bid modifiers.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.adGroupBidModifiers/mutate",
+   "validate_only": true,
+   "fields": [
+    "operations",
+    "partialFailure",
+    "responseContentType"
+   ]
+  },
+  {
+   "name": "adGroupCriteria.mutate",
+   "kind": "update",
+   "method": "POST",
+   "path": "customers/{account}/adGroupCriteria:mutate",
+   "summary": "Creates, updates, or removes criteria.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.adGroupCriteria/mutate",
+   "validate_only": true,
+   "fields": [
+    "operations",
+    "partialFailure",
+    "responseContentType"
+   ]
+  },
+  {
+   "name": "adGroupCriterionLabels.mutate",
+   "kind": "update",
+   "method": "POST",
+   "path": "customers/{account}/adGroupCriterionLabels:mutate",
+   "summary": "Creates and removes ad group criterion labels.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.adGroupCriterionLabels/mutate",
+   "validate_only": true,
+   "fields": [
+    "operations",
+    "partialFailure"
+   ]
+  },
+  {
+   "name": "adGroupCustomizers.mutate",
+   "kind": "update",
+   "method": "POST",
+   "path": "customers/{account}/adGroupCustomizers:mutate",
+   "summary": "Creates, updates or removes ad group customizers.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.adGroupCustomizers/mutate",
+   "validate_only": true,
+   "fields": [
+    "operations",
+    "partialFailure",
+    "responseContentType"
+   ]
+  },
+  {
+   "name": "adGroupLabels.mutate",
+   "kind": "update",
+   "method": "POST",
+   "path": "customers/{account}/adGroupLabels:mutate",
+   "summary": "Creates and removes ad group labels.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.adGroupLabels/mutate",
+   "validate_only": true,
+   "fields": [
+    "operations",
+    "partialFailure"
+   ]
+  },
+  {
+   "name": "adGroups.mutate",
+   "kind": "update",
+   "method": "POST",
+   "path": "customers/{account}/adGroups:mutate",
+   "summary": "Creates, updates, or removes ad groups.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.adGroups/mutate",
+   "validate_only": true,
+   "fields": [
+    "operations",
+    "partialFailure",
+    "responseContentType"
+   ]
+  },
+  {
+   "name": "adParameters.mutate",
+   "kind": "update",
+   "method": "POST",
+   "path": "customers/{account}/adParameters:mutate",
+   "summary": "Creates, updates, or removes ad parameters.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.adParameters/mutate",
+   "validate_only": true,
+   "fields": [
+    "operations",
+    "partialFailure",
+    "responseContentType"
+   ]
+  },
+  {
+   "name": "ads.mutate",
+   "kind": "update",
+   "method": "POST",
+   "path": "customers/{account}/ads:mutate",
+   "summary": "Updates ads.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.ads/mutate",
+   "validate_only": true,
+   "fields": [
+    "operations",
+    "partialFailure",
+    "responseContentType"
+   ]
+  },
+  {
+   "name": "assetGenerations.generateImages",
+   "kind": "other",
+   "method": "POST",
+   "path": "customers/{account}/assetGenerations:generateImages",
+   "summary": "Uses generative AI to generate images that can be used as assets in a campaign.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.assetGenerations/generateImages",
+   "fields": [
+    "advertisingChannelType",
+    "assetFieldTypes",
+    "finalUrlGeneration",
+    "freeformGeneration",
+    "productRecontextGeneration"
+   ]
+  },
+  {
+   "name": "assetGenerations.generateText",
+   "kind": "other",
+   "method": "POST",
+   "path": "customers/{account}/assetGenerations:generateText",
+   "summary": "Uses generative AI to generate text that can be used as assets in a campaign.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.assetGenerations/generateText",
+   "fields": [
+    "advertisingChannelType",
+    "assetFieldTypes",
+    "existingGenerationContext",
+    "finalUrl",
+    "freeformPrompt",
+    "keywords"
+   ]
+  },
+  {
+   "name": "assetGroupAssets.mutate",
+   "kind": "update",
+   "method": "POST",
+   "path": "customers/{account}/assetGroupAssets:mutate",
+   "summary": "Creates, updates or removes asset group assets.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.assetGroupAssets/mutate",
+   "validate_only": true,
+   "fields": [
+    "operations",
+    "partialFailure"
+   ]
+  },
+  {
+   "name": "assetGroupListingGroupFilters.mutate",
+   "kind": "update",
+   "method": "POST",
+   "path": "customers/{account}/assetGroupListingGroupFilters:mutate",
+   "summary": "Creates, updates or removes asset group listing group filters.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.assetGroupListingGroupFilters/mutate",
+   "validate_only": true,
+   "fields": [
+    "operations",
+    "responseContentType"
+   ]
+  },
+  {
+   "name": "assetGroupSignals.mutate",
+   "kind": "update",
+   "method": "POST",
+   "path": "customers/{account}/assetGroupSignals:mutate",
+   "summary": "Creates or removes asset group signals.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.assetGroupSignals/mutate",
+   "validate_only": true,
+   "fields": [
+    "operations",
+    "partialFailure",
+    "responseContentType"
+   ]
+  },
+  {
+   "name": "assetGroups.mutate",
+   "kind": "update",
+   "method": "POST",
+   "path": "customers/{account}/assetGroups:mutate",
+   "summary": "Creates, updates or removes asset groups.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.assetGroups/mutate",
+   "validate_only": true,
+   "fields": [
+    "operations"
+   ]
+  },
+  {
+   "name": "assetSetAssets.mutate",
+   "kind": "update",
+   "method": "POST",
+   "path": "customers/{account}/assetSetAssets:mutate",
+   "summary": "Creates, updates or removes asset set assets.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.assetSetAssets/mutate",
+   "validate_only": true,
+   "fields": [
+    "operations",
+    "partialFailure",
+    "responseContentType"
+   ]
+  },
+  {
+   "name": "assetSets.mutate",
+   "kind": "update",
+   "method": "POST",
+   "path": "customers/{account}/assetSets:mutate",
+   "summary": "Creates, updates or removes asset sets.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.assetSets/mutate",
+   "validate_only": true,
+   "fields": [
+    "operations",
+    "partialFailure",
+    "responseContentType"
+   ]
+  },
+  {
+   "name": "assets.mutate",
+   "kind": "update",
+   "method": "POST",
+   "path": "customers/{account}/assets:mutate",
+   "summary": "Creates assets.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.assets/mutate",
+   "validate_only": true,
+   "fields": [
+    "operations",
+    "partialFailure",
+    "responseContentType"
+   ]
+  },
+  {
+   "name": "audiences.mutate",
+   "kind": "update",
+   "method": "POST",
+   "path": "customers/{account}/audiences:mutate",
+   "summary": "Creates audiences.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.audiences/mutate",
+   "validate_only": true,
+   "fields": [
+    "operations",
+    "partialFailure",
+    "responseContentType"
+   ]
+  },
+  {
+   "name": "batchJobs.addOperations",
+   "kind": "other",
+   "method": "POST",
+   "path": "customers/{account}/batchJobs/{batchJobsId}:addOperations",
+   "summary": "Add operations to the batch job.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.batchJobs/addOperations",
+   "fields": [
+    "mutateOperations",
+    "sequenceToken"
+   ]
+  },
+  {
+   "name": "batchJobs.listResults",
+   "kind": "read",
+   "method": "GET",
+   "path": "customers/{account}/batchJobs/{batchJobsId}:listResults",
+   "summary": "Returns the results of the batch job.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.batchJobs/listResults",
+   "query": [
+    "pageSize",
+    "pageToken",
+    "responseContentType"
+   ]
+  },
+  {
+   "name": "batchJobs.mutate",
+   "kind": "update",
+   "method": "POST",
+   "path": "customers/{account}/batchJobs:mutate",
+   "summary": "Mutates a batch job.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.batchJobs/mutate",
+   "fields": [
+    "operation"
+   ]
+  },
+  {
+   "name": "batchJobs.run",
+   "kind": "other",
+   "method": "POST",
+   "path": "customers/{account}/batchJobs/{batchJobsId}:run",
+   "summary": "Runs the batch job.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.batchJobs/run",
+   "risk": "high",
+   "why": "runs every change added to the batch job",
+   "fields": []
+  },
+  {
+   "name": "biddingDataExclusions.mutate",
+   "kind": "update",
+   "method": "POST",
+   "path": "customers/{account}/biddingDataExclusions:mutate",
+   "summary": "Creates, updates, or removes data exclusions.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.biddingDataExclusions/mutate",
+   "validate_only": true,
+   "fields": [
+    "operations",
+    "partialFailure",
+    "responseContentType"
+   ]
+  },
+  {
+   "name": "biddingSeasonalityAdjustments.mutate",
+   "kind": "update",
+   "method": "POST",
+   "path": "customers/{account}/biddingSeasonalityAdjustments:mutate",
+   "summary": "Creates, updates, or removes seasonality adjustments.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.biddingSeasonalityAdjustments/mutate",
+   "validate_only": true,
+   "fields": [
+    "operations",
+    "partialFailure",
+    "responseContentType"
+   ]
+  },
+  {
+   "name": "biddingStrategies.mutate",
+   "kind": "update",
+   "method": "POST",
+   "path": "customers/{account}/biddingStrategies:mutate",
+   "summary": "Creates, updates, or removes bidding strategies.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.biddingStrategies/mutate",
+   "validate_only": true,
+   "fields": [
+    "operations",
+    "partialFailure",
+    "responseContentType"
+   ]
+  },
+  {
+   "name": "campaignAssetSets.mutate",
+   "kind": "update",
+   "method": "POST",
+   "path": "customers/{account}/campaignAssetSets:mutate",
+   "summary": "Creates, updates or removes campaign asset sets.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.campaignAssetSets/mutate",
+   "validate_only": true,
+   "fields": [
+    "operations",
+    "partialFailure",
+    "responseContentType"
+   ]
+  },
+  {
+   "name": "campaignAssets.mutate",
+   "kind": "update",
+   "method": "POST",
+   "path": "customers/{account}/campaignAssets:mutate",
+   "summary": "Creates, updates, or removes campaign assets.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.campaignAssets/mutate",
+   "validate_only": true,
+   "fields": [
+    "operations",
+    "partialFailure",
+    "responseContentType"
+   ]
+  },
+  {
+   "name": "campaignBidModifiers.mutate",
+   "kind": "update",
+   "method": "POST",
+   "path": "customers/{account}/campaignBidModifiers:mutate",
+   "summary": "Creates, updates, or removes campaign bid modifiers.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.campaignBidModifiers/mutate",
+   "validate_only": true,
+   "fields": [
+    "operations",
+    "partialFailure",
+    "responseContentType"
+   ]
+  },
+  {
+   "name": "campaignBudgets.mutate",
+   "kind": "update",
+   "method": "POST",
+   "path": "customers/{account}/campaignBudgets:mutate",
+   "summary": "Creates, updates, or removes campaign budgets.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.campaignBudgets/mutate",
+   "validate_only": true,
+   "fields": [
+    "operations",
+    "partialFailure",
+    "responseContentType"
+   ]
+  },
+  {
+   "name": "campaignConversionGoals.mutate",
+   "kind": "update",
+   "method": "POST",
+   "path": "customers/{account}/campaignConversionGoals:mutate",
+   "summary": "Creates, updates or removes campaign conversion goals.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.campaignConversionGoals/mutate",
+   "validate_only": true,
+   "fields": [
+    "operations"
+   ]
+  },
+  {
+   "name": "campaignCriteria.mutate",
+   "kind": "update",
+   "method": "POST",
+   "path": "customers/{account}/campaignCriteria:mutate",
+   "summary": "Creates, updates, or removes criteria.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.campaignCriteria/mutate",
+   "validate_only": true,
+   "fields": [
+    "operations",
+    "partialFailure",
+    "responseContentType"
+   ]
+  },
+  {
+   "name": "campaignCustomizers.mutate",
+   "kind": "update",
+   "method": "POST",
+   "path": "customers/{account}/campaignCustomizers:mutate",
+   "summary": "Creates, updates or removes campaign customizers.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.campaignCustomizers/mutate",
+   "validate_only": true,
+   "fields": [
+    "operations",
+    "partialFailure",
+    "responseContentType"
+   ]
+  },
+  {
+   "name": "campaignDrafts.listAsyncErrors",
+   "kind": "read",
+   "method": "GET",
+   "path": "customers/{account}/campaignDrafts/{campaignDraftsId}:listAsyncErrors",
+   "summary": "Returns all errors that occurred during CampaignDraft promote.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.campaignDrafts/listAsyncErrors",
+   "query": [
+    "pageSize",
+    "pageToken"
+   ]
+  },
+  {
+   "name": "campaignDrafts.mutate",
+   "kind": "update",
+   "method": "POST",
+   "path": "customers/{account}/campaignDrafts:mutate",
+   "summary": "Creates, updates, or removes campaign drafts.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.campaignDrafts/mutate",
+   "validate_only": true,
+   "fields": [
+    "operations",
+    "partialFailure",
+    "responseContentType"
+   ]
+  },
+  {
+   "name": "campaignDrafts.promote",
+   "kind": "other",
+   "method": "POST",
+   "path": "customers/{account}/campaignDrafts/{campaignDraftsId}:promote",
+   "summary": "Promotes the changes in a draft back to the base campaign.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.campaignDrafts/promote",
+   "risk": "high",
+   "why": "applies a draft's changes to the live campaign",
+   "validate_only": true,
+   "fields": []
+  },
+  {
+   "name": "campaignGroups.mutate",
+   "kind": "update",
+   "method": "POST",
+   "path": "customers/{account}/campaignGroups:mutate",
+   "summary": "Creates, updates, or removes campaign groups.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.campaignGroups/mutate",
+   "validate_only": true,
+   "fields": [
+    "operations",
+    "partialFailure",
+    "responseContentType"
+   ]
+  },
+  {
+   "name": "campaignLabels.mutate",
+   "kind": "update",
+   "method": "POST",
+   "path": "customers/{account}/campaignLabels:mutate",
+   "summary": "Creates and removes campaign-label relationships.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.campaignLabels/mutate",
+   "validate_only": true,
+   "fields": [
+    "operations",
+    "partialFailure"
+   ]
+  },
+  {
+   "name": "campaignSharedSets.mutate",
+   "kind": "update",
+   "method": "POST",
+   "path": "customers/{account}/campaignSharedSets:mutate",
+   "summary": "Creates or removes campaign shared sets.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.campaignSharedSets/mutate",
+   "validate_only": true,
+   "fields": [
+    "operations",
+    "partialFailure",
+    "responseContentType"
+   ]
+  },
+  {
+   "name": "campaigns.enablePMaxBrandGuidelines",
+   "kind": "other",
+   "method": "POST",
+   "path": "customers/{account}/campaigns:enablePMaxBrandGuidelines",
+   "summary": "Enables Brand Guidelines for Performance Max campaigns.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.campaigns/enablePMaxBrandGuidelines",
+   "risk": "high",
+   "why": "changes how Performance Max campaigns use brand assets, for good",
+   "fields": [
+    "operations"
+   ]
+  },
+  {
+   "name": "campaigns.mutate",
+   "kind": "update",
+   "method": "POST",
+   "path": "customers/{account}/campaigns:mutate",
+   "summary": "Creates, updates, or removes campaigns.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.campaigns/mutate",
+   "validate_only": true,
+   "fields": [
+    "operations",
+    "partialFailure",
+    "responseContentType"
+   ]
+  },
+  {
+   "name": "conversionActions.mutate",
+   "kind": "update",
+   "method": "POST",
+   "path": "customers/{account}/conversionActions:mutate",
+   "summary": "Creates, updates or removes conversion actions.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.conversionActions/mutate",
+   "validate_only": true,
+   "fields": [
+    "operations",
+    "partialFailure",
+    "responseContentType"
+   ]
+  },
+  {
+   "name": "conversionCustomVariables.mutate",
+   "kind": "update",
+   "method": "POST",
+   "path": "customers/{account}/conversionCustomVariables:mutate",
+   "summary": "Creates or updates conversion custom variables.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.conversionCustomVariables/mutate",
+   "validate_only": true,
+   "fields": [
+    "operations",
+    "partialFailure",
+    "responseContentType"
+   ]
+  },
+  {
+   "name": "conversionGoalCampaignConfigs.mutate",
+   "kind": "update",
+   "method": "POST",
+   "path": "customers/{account}/conversionGoalCampaignConfigs:mutate",
+   "summary": "Creates, updates or removes conversion goal campaign config.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.conversionGoalCampaignConfigs/mutate",
+   "validate_only": true,
+   "fields": [
+    "operations",
+    "responseContentType"
+   ]
+  },
+  {
+   "name": "conversionValueRuleSets.mutate",
+   "kind": "update",
+   "method": "POST",
+   "path": "customers/{account}/conversionValueRuleSets:mutate",
+   "summary": "Creates, updates or removes conversion value rule sets.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.conversionValueRuleSets/mutate",
+   "validate_only": true,
+   "fields": [
+    "operations",
+    "partialFailure",
+    "responseContentType"
+   ]
+  },
+  {
+   "name": "conversionValueRules.mutate",
+   "kind": "update",
+   "method": "POST",
+   "path": "customers/{account}/conversionValueRules:mutate",
+   "summary": "Creates, updates, or removes conversion value rules.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.conversionValueRules/mutate",
+   "validate_only": true,
+   "fields": [
+    "operations",
+    "partialFailure",
+    "responseContentType"
+   ]
+  },
+  {
+   "name": "customAudiences.mutate",
+   "kind": "update",
+   "method": "POST",
+   "path": "customers/{account}/customAudiences:mutate",
+   "summary": "Creates or updates custom audiences.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.customAudiences/mutate",
+   "validate_only": true,
+   "fields": [
+    "operations"
+   ]
+  },
+  {
+   "name": "customConversionGoals.mutate",
+   "kind": "update",
+   "method": "POST",
+   "path": "customers/{account}/customConversionGoals:mutate",
+   "summary": "Creates, updates or removes custom conversion goals.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.customConversionGoals/mutate",
+   "validate_only": true,
+   "fields": [
+    "operations",
+    "responseContentType"
+   ]
+  },
+  {
+   "name": "customInterests.mutate",
+   "kind": "update",
+   "method": "POST",
+   "path": "customers/{account}/customInterests:mutate",
+   "summary": "Creates or updates custom interests.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.customInterests/mutate",
+   "validate_only": true,
+   "fields": [
+    "operations"
+   ]
+  },
+  {
+   "name": "customerAssetSets.mutate",
+   "kind": "update",
+   "method": "POST",
+   "path": "customers/{account}/customerAssetSets:mutate",
+   "summary": "Creates, or removes customer asset sets.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.customerAssetSets/mutate",
+   "validate_only": true,
+   "fields": [
+    "operations",
+    "partialFailure",
+    "responseContentType"
+   ]
+  },
+  {
+   "name": "customerAssets.mutate",
+   "kind": "update",
+   "method": "POST",
+   "path": "customers/{account}/customerAssets:mutate",
+   "summary": "Creates, updates, or removes customer assets.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.customerAssets/mutate",
+   "validate_only": true,
+   "fields": [
+    "operations",
+    "partialFailure",
+    "responseContentType"
+   ]
+  },
+  {
+   "name": "customerBudgetNetworkSettings.mutate",
+   "kind": "update",
+   "method": "POST",
+   "path": "customers/{account}/customerBudgetNetworkSettings:mutate",
+   "summary": "Creates or updates the customer budget network setting.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.customerBudgetNetworkSettings/mutate",
+   "validate_only": true,
+   "fields": [
+    "operation",
+    "responseContentType"
+   ]
+  },
+  {
+   "name": "customerConversionGoals.mutate",
+   "kind": "update",
+   "method": "POST",
+   "path": "customers/{account}/customerConversionGoals:mutate",
+   "summary": "Creates, updates or removes customer conversion goals.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.customerConversionGoals/mutate",
+   "validate_only": true,
+   "fields": [
+    "operations"
+   ]
+  },
+  {
+   "name": "customerLabels.mutate",
+   "kind": "update",
+   "method": "POST",
+   "path": "customers/{account}/customerLabels:mutate",
+   "summary": "Creates and removes customer-label relationships.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.customerLabels/mutate",
+   "validate_only": true,
+   "fields": [
+    "operations",
+    "partialFailure"
+   ]
+  },
+  {
+   "name": "customerNegativeCriteria.mutate",
+   "kind": "update",
+   "method": "POST",
+   "path": "customers/{account}/customerNegativeCriteria:mutate",
+   "summary": "Creates or removes criteria.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.customerNegativeCriteria/mutate",
+   "validate_only": true,
+   "fields": [
+    "operations",
+    "partialFailure",
+    "responseContentType"
+   ]
+  },
+  {
+   "name": "customerSkAdNetworkConversionValueSchemas.mutate",
+   "kind": "update",
+   "method": "POST",
+   "path": "customers/{account}/customerSkAdNetworkConversionValueSchemas:mutate",
+   "summary": "Creates or updates the CustomerSkAdNetworkConversionValueSchema.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.customerSkAdNetworkConversionValueSchemas/mutate",
+   "validate_only": true,
+   "fields": [
+    "enableWarnings",
+    "operation"
+   ]
+  },
+  {
+   "name": "customers.checkLocalServicesEligibility",
+   "kind": "read",
+   "method": "POST",
+   "path": "customers/{account}:checkLocalServicesEligibility",
+   "summary": "Returns the Local Services eligibility status and valid categories for a given Customer and GBP Listing ID.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers/checkLocalServicesEligibility"
+  },
+  {
+   "name": "customers.generateAdGroupThemes",
+   "kind": "read",
+   "method": "POST",
+   "path": "customers/{account}:generateAdGroupThemes",
+   "summary": "Returns a list of suggested AdGroups and suggested modifications (text, match type) for the given keywords.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers/generateAdGroupThemes"
+  },
+  {
+   "name": "customers.generateAudienceCompositionInsights",
+   "kind": "read",
+   "method": "POST",
+   "path": "customers/{account}:generateAudienceCompositionInsights",
+   "summary": "Returns a collection of attributes that are represented in an audience of interest, with metrics that compare each attribute's share of the audience with its share of a baseline audience.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers/generateAudienceCompositionInsights"
+  },
+  {
+   "name": "customers.generateAudienceDefinition",
+   "kind": "read",
+   "method": "POST",
+   "path": "customers/{account}:generateAudienceDefinition",
+   "summary": "Returns a collection of audience attributes using generative AI based on the provided audience description.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers/generateAudienceDefinition"
+  },
+  {
+   "name": "customers.generateAudienceOverlapInsights",
+   "kind": "read",
+   "method": "POST",
+   "path": "customers/{account}:generateAudienceOverlapInsights",
+   "summary": "Returns a collection of audience attributes along with estimates of the overlap between their potential YouTube reach and that of a given input attribute.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers/generateAudienceOverlapInsights"
+  },
+  {
+   "name": "customers.generateBenchmarksMetrics",
+   "kind": "read",
+   "method": "POST",
+   "path": "customers/{account}:generateBenchmarksMetrics",
+   "summary": "Returns YouTube advertisement metrics for the given client against industry benchmarks.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers/generateBenchmarksMetrics"
+  },
+  {
+   "name": "customers.generateCreatorInsights",
+   "kind": "read",
+   "method": "POST",
+   "path": "customers/{account}:generateCreatorInsights",
+   "summary": "Returns insights for a collection of YouTube Creators and Channels.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers/generateCreatorInsights"
+  },
+  {
+   "name": "customers.generateInsightsFinderReport",
+   "kind": "other",
+   "method": "POST",
+   "path": "customers/{account}:generateInsightsFinderReport",
+   "summary": "Creates a saved report that can be viewed in the Insights Finder tool.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers/generateInsightsFinderReport",
+   "fields": [
+    "baselineAudience",
+    "customerInsightsGroup",
+    "insightsApplicationInfo",
+    "specificAudience"
+   ]
+  },
+  {
+   "name": "customers.generateKeywordForecastMetrics",
+   "kind": "read",
+   "method": "POST",
+   "path": "customers/{account}:generateKeywordForecastMetrics",
+   "summary": "Returns metrics (such as impressions, clicks, total cost) of a keyword forecast for the given campaign.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers/generateKeywordForecastMetrics"
+  },
+  {
+   "name": "customers.generateKeywordHistoricalMetrics",
+   "kind": "read",
+   "method": "POST",
+   "path": "customers/{account}:generateKeywordHistoricalMetrics",
+   "summary": "Returns a list of keyword historical metrics.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers/generateKeywordHistoricalMetrics"
+  },
+  {
+   "name": "customers.generateKeywordIdeas",
+   "kind": "read",
+   "method": "POST",
+   "path": "customers/{account}:generateKeywordIdeas",
+   "summary": "Returns a list of keyword ideas.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers/generateKeywordIdeas"
+  },
+  {
+   "name": "customers.generateReachForecast",
+   "kind": "read",
+   "method": "POST",
+   "path": "customers/{account}:generateReachForecast",
+   "summary": "Generates a reach forecast for a given targeting / product mix.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers/generateReachForecast"
+  },
+  {
+   "name": "customers.generateShareablePreviews",
+   "kind": "other",
+   "method": "POST",
+   "path": "customers/{account}:generateShareablePreviews",
+   "summary": "Returns the requested Shareable Preview.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers/generateShareablePreviews",
+   "risk": "high",
+   "why": "makes a link to ad previews that anyone can open",
+   "fields": [
+    "operation"
+   ]
+  },
+  {
+   "name": "customers.generateSuggestedTargetingInsights",
+   "kind": "read",
+   "method": "POST",
+   "path": "customers/{account}:generateSuggestedTargetingInsights",
+   "summary": "Returns a collection of targeting insights (e.g.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers/generateSuggestedTargetingInsights"
+  },
+  {
+   "name": "customers.generateTargetingSuggestionMetrics",
+   "kind": "read",
+   "method": "POST",
+   "path": "customers/{account}:generateTargetingSuggestionMetrics",
+   "summary": "Returns potential reach metrics for targetable audiences.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers/generateTargetingSuggestionMetrics"
+  },
+  {
+   "name": "customers.generateTrendingInsights",
+   "kind": "read",
+   "method": "POST",
+   "path": "customers/{account}:generateTrendingInsights",
+   "summary": "Returns insights for trending content on YouTube.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers/generateTrendingInsights"
+  },
+  {
+   "name": "customers.mutate",
+   "kind": "update",
+   "method": "POST",
+   "path": "customers/{account}:mutate",
+   "summary": "Updates a customer.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers/mutate",
+   "validate_only": true,
+   "fields": [
+    "operation",
+    "responseContentType"
+   ]
+  },
+  {
+   "name": "customers.removeCampaignAutomaticallyCreatedAsset",
+   "kind": "delete",
+   "method": "POST",
+   "path": "customers/{account}:removeCampaignAutomaticallyCreatedAsset",
+   "summary": "Removes text customization (formerly automatically created assets) from a campaign.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers/removeCampaignAutomaticallyCreatedAsset",
+   "risk": "high",
+   "fields": [
+    "operations",
+    "partialFailure"
+   ]
+  },
+  {
+   "name": "customers.searchAudienceInsightsAttributes",
+   "kind": "read",
+   "method": "POST",
+   "path": "customers/{account}:searchAudienceInsightsAttributes",
+   "summary": "Searches for audience attributes that can be used to generate insights.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers/searchAudienceInsightsAttributes"
+  },
+  {
+   "name": "customers.suggestBrands",
+   "kind": "read",
+   "method": "POST",
+   "path": "customers/{account}:suggestBrands",
+   "summary": "Rpc to return a list of matching brands based on a prefix for this customer.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers/suggestBrands"
+  },
+  {
+   "name": "customers.suggestKeywordThemes",
+   "kind": "read",
+   "method": "POST",
+   "path": "customers/{account}:suggestKeywordThemes",
+   "summary": "Suggests keyword themes to advertise on.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers/suggestKeywordThemes"
+  },
+  {
+   "name": "customers.suggestSmartCampaignAd",
+   "kind": "read",
+   "method": "POST",
+   "path": "customers/{account}:suggestSmartCampaignAd",
+   "summary": "Suggests a Smart campaign ad compatible with the Ad family of resources, based on data points such as targeting and the business to advertise.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers/suggestSmartCampaignAd"
+  },
+  {
+   "name": "customers.suggestSmartCampaignBudgetOptions",
+   "kind": "read",
+   "method": "POST",
+   "path": "customers/{account}:suggestSmartCampaignBudgetOptions",
+   "summary": "Returns BudgetOption suggestions.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers/suggestSmartCampaignBudgetOptions"
+  },
+  {
+   "name": "customers.suggestTravelAssets",
+   "kind": "read",
+   "method": "POST",
+   "path": "customers/{account}:suggestTravelAssets",
+   "summary": "Returns Travel Asset suggestions.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers/suggestTravelAssets"
+  },
+  {
+   "name": "customers.uploadCallConversions",
+   "kind": "other",
+   "method": "POST",
+   "path": "customers/{account}:uploadCallConversions",
+   "summary": "Processes the given call conversions.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers/uploadCallConversions",
+   "risk": "high",
+   "why": "uploads conversions, which Smart Bidding sets bids from",
+   "validate_only": true,
+   "fields": [
+    "conversions",
+    "partialFailure"
+   ]
+  },
+  {
+   "name": "customers.uploadClickConversions",
+   "kind": "other",
+   "method": "POST",
+   "path": "customers/{account}:uploadClickConversions",
+   "summary": "Processes the given click conversions.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers/uploadClickConversions",
+   "risk": "high",
+   "why": "uploads conversions, which Smart Bidding sets bids from",
+   "validate_only": true,
+   "fields": [
+    "conversions",
+    "jobId",
+    "partialFailure"
+   ]
+  },
+  {
+   "name": "customers.uploadConversionAdjustments",
+   "kind": "other",
+   "method": "POST",
+   "path": "customers/{account}:uploadConversionAdjustments",
+   "summary": "Processes the given conversion adjustments.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers/uploadConversionAdjustments",
+   "risk": "high",
+   "why": "changes conversions, which Smart Bidding sets bids from",
+   "validate_only": true,
+   "fields": [
+    "conversionAdjustments",
+    "jobId",
+    "partialFailure"
+   ]
+  },
+  {
+   "name": "customers.uploadUserData",
+   "kind": "other",
+   "method": "POST",
+   "path": "customers/{account}:uploadUserData",
+   "summary": "Uploads the given user data.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers/uploadUserData",
+   "risk": "high",
+   "why": "uploads people's data (Customer Match) to an audience",
+   "fields": [
+    "customerMatchUserListMetadata",
+    "operations"
+   ]
+  },
+  {
+   "name": "customizerAttributes.mutate",
+   "kind": "update",
+   "method": "POST",
+   "path": "customers/{account}/customizerAttributes:mutate",
+   "summary": "Creates, updates or removes customizer attributes.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.customizerAttributes/mutate",
+   "validate_only": true,
+   "fields": [
+    "operations",
+    "partialFailure",
+    "responseContentType"
+   ]
+  },
+  {
+   "name": "experimentArms.mutate",
+   "kind": "update",
+   "method": "POST",
+   "path": "customers/{account}/experimentArms:mutate",
+   "summary": "Creates, updates, or removes experiment arms.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.experimentArms/mutate",
+   "validate_only": true,
+   "fields": [
+    "operations",
+    "partialFailure",
+    "responseContentType"
+   ]
+  },
+  {
+   "name": "experiments.endExperiment",
+   "kind": "other",
+   "method": "POST",
+   "path": "customers/{account}/experiments/{experimentsId}:endExperiment",
+   "summary": "Immediately ends an experiment, changing the experiment's scheduled end date and without waiting for end of day.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.experiments/endExperiment",
+   "risk": "high",
+   "why": "ends the experiment at once, for good",
+   "validate_only": true,
+   "fields": []
+  },
+  {
+   "name": "experiments.graduateExperiment",
+   "kind": "other",
+   "method": "POST",
+   "path": "customers/{account}/experiments/{experimentsId}:graduateExperiment",
+   "summary": "Graduates an experiment to a full campaign.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.experiments/graduateExperiment",
+   "risk": "high",
+   "why": "turns the trial into a full campaign",
+   "validate_only": true,
+   "fields": [
+    "campaignBudgetMappings"
+   ]
+  },
+  {
+   "name": "experiments.listExperimentAsyncErrors",
+   "kind": "read",
+   "method": "GET",
+   "path": "customers/{account}/experiments/{experimentsId}:listExperimentAsyncErrors",
+   "summary": "Returns all errors that occurred during the last Experiment update (either scheduling or promotion).",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.experiments/listExperimentAsyncErrors",
+   "query": [
+    "pageSize",
+    "pageToken"
+   ]
+  },
+  {
+   "name": "experiments.mutate",
+   "kind": "update",
+   "method": "POST",
+   "path": "customers/{account}/experiments:mutate",
+   "summary": "Creates, updates, or removes experiments.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.experiments/mutate",
+   "validate_only": true,
+   "fields": [
+    "operations",
+    "partialFailure"
+   ]
+  },
+  {
+   "name": "experiments.promoteExperiment",
+   "kind": "other",
+   "method": "POST",
+   "path": "customers/{account}/experiments/{experimentsId}:promoteExperiment",
+   "summary": "Promotes the trial campaign thus applying changes in the trial campaign to the base campaign.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.experiments/promoteExperiment",
+   "risk": "high",
+   "why": "applies the trial's changes to the base campaign",
+   "validate_only": true,
+   "fields": []
+  },
+  {
+   "name": "experiments.scheduleExperiment",
+   "kind": "other",
+   "method": "POST",
+   "path": "customers/{account}/experiments/{experimentsId}:scheduleExperiment",
+   "summary": "Schedule an experiment.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.experiments/scheduleExperiment",
+   "risk": "high",
+   "why": "starts an experiment campaign serving",
+   "validate_only": true,
+   "fields": []
+  },
+  {
+   "name": "googleAds.mutate",
+   "kind": "update",
+   "method": "POST",
+   "path": "customers/{account}/googleAds:mutate",
+   "summary": "Executes mutate and actions operations.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.googleAds/mutate",
+   "validate_only": true,
+   "fields": [
+    "mutateOperations",
+    "partialFailure",
+    "responseContentType"
+   ]
+  },
+  {
+   "name": "googleAds.search",
+   "kind": "read",
+   "method": "POST",
+   "path": "customers/{account}/googleAds:search",
+   "summary": "Returns all rows that match the search query.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.googleAds/search"
+  },
+  {
+   "name": "keywordPlanAdGroupKeywords.mutate",
+   "kind": "update",
+   "method": "POST",
+   "path": "customers/{account}/keywordPlanAdGroupKeywords:mutate",
+   "summary": "Creates, updates, or removes Keyword Plan ad group keywords.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.keywordPlanAdGroupKeywords/mutate",
+   "validate_only": true,
+   "fields": [
+    "operations",
+    "partialFailure"
+   ]
+  },
+  {
+   "name": "keywordPlanAdGroups.mutate",
+   "kind": "update",
+   "method": "POST",
+   "path": "customers/{account}/keywordPlanAdGroups:mutate",
+   "summary": "Creates, updates, or removes Keyword Plan ad groups.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.keywordPlanAdGroups/mutate",
+   "validate_only": true,
+   "fields": [
+    "operations",
+    "partialFailure"
+   ]
+  },
+  {
+   "name": "keywordPlanCampaignKeywords.mutate",
+   "kind": "update",
+   "method": "POST",
+   "path": "customers/{account}/keywordPlanCampaignKeywords:mutate",
+   "summary": "Creates, updates, or removes Keyword Plan campaign keywords.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.keywordPlanCampaignKeywords/mutate",
+   "validate_only": true,
+   "fields": [
+    "operations",
+    "partialFailure"
+   ]
+  },
+  {
+   "name": "keywordPlanCampaigns.mutate",
+   "kind": "update",
+   "method": "POST",
+   "path": "customers/{account}/keywordPlanCampaigns:mutate",
+   "summary": "Creates, updates, or removes Keyword Plan campaigns.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.keywordPlanCampaigns/mutate",
+   "validate_only": true,
+   "fields": [
+    "operations",
+    "partialFailure"
+   ]
+  },
+  {
+   "name": "keywordPlans.mutate",
+   "kind": "update",
+   "method": "POST",
+   "path": "customers/{account}/keywordPlans:mutate",
+   "summary": "Creates, updates, or removes keyword plans.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.keywordPlans/mutate",
+   "validate_only": true,
+   "fields": [
+    "operations",
+    "partialFailure"
+   ]
+  },
+  {
+   "name": "labels.mutate",
+   "kind": "update",
+   "method": "POST",
+   "path": "customers/{account}/labels:mutate",
+   "summary": "Creates, updates, or removes labels.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.labels/mutate",
+   "validate_only": true,
+   "fields": [
+    "operations",
+    "partialFailure",
+    "responseContentType"
+   ]
+  },
+  {
+   "name": "offlineUserDataJobs.addOperations",
+   "kind": "other",
+   "method": "POST",
+   "path": "customers/{account}/offlineUserDataJobs/{offlineUserDataJobsId}:addOperations",
+   "summary": "Adds operations to the offline user data job.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.offlineUserDataJobs/addOperations",
+   "risk": "high",
+   "why": "uploads people's data (Customer Match or store sales)",
+   "validate_only": true,
+   "fields": [
+    "enablePartialFailure",
+    "enableWarnings",
+    "operations"
+   ]
+  },
+  {
+   "name": "offlineUserDataJobs.create",
+   "kind": "create",
+   "method": "POST",
+   "path": "customers/{account}/offlineUserDataJobs:create",
+   "summary": "Creates an offline user data job.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.offlineUserDataJobs/create",
+   "risk": "high",
+   "why": "starts an upload of people's data (Customer Match or store sales)",
+   "validate_only": true,
+   "fields": [
+    "enableMatchRateRangePreview",
+    "job"
+   ]
+  },
+  {
+   "name": "offlineUserDataJobs.run",
+   "kind": "other",
+   "method": "POST",
+   "path": "customers/{account}/offlineUserDataJobs/{offlineUserDataJobsId}:run",
+   "summary": "Runs the offline user data job.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.offlineUserDataJobs/run",
+   "risk": "high",
+   "why": "applies an upload of people's data (Customer Match or store sales)",
+   "validate_only": true,
+   "fields": []
+  },
+  {
+   "name": "operations.cancel",
+   "kind": "other",
+   "method": "POST",
+   "path": "customers/{account}/operations/{operationsId}:cancel",
+   "summary": "Starts asynchronous cancellation on a long-running operation.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.operations/cancel",
+   "fields": []
+  },
+  {
+   "name": "operations.delete",
+   "kind": "delete",
+   "method": "DELETE",
+   "path": "customers/{account}/operations/{operationsId}",
+   "summary": "Deletes a long-running operation.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.operations/delete",
+   "risk": "high",
+   "fields": []
+  },
+  {
+   "name": "operations.get",
+   "kind": "read",
+   "method": "GET",
+   "path": "customers/{account}/operations/{operationsId}",
+   "summary": "Gets the latest state of a long-running operation.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.operations/get"
+  },
+  {
+   "name": "operations.list",
+   "kind": "read",
+   "method": "GET",
+   "path": "customers/{account}/operations",
+   "summary": "Lists operations that match the specified filter in the request.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.operations/list",
+   "query": [
+    "filter",
+    "pageSize",
+    "pageToken",
+    "returnPartialSuccess"
+   ]
+  },
+  {
+   "name": "operations.wait",
+   "kind": "read",
+   "method": "POST",
+   "path": "customers/{account}/operations/{operationsId}:wait",
+   "summary": "Waits until the specified long-running operation is done or reaches at most a specified timeout, returning the latest state.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.operations/wait"
+  },
+  {
+   "name": "recommendationSubscriptions.mutateRecommendationSubscription",
+   "kind": "update",
+   "method": "POST",
+   "path": "customers/{account}/recommendationSubscriptions:mutateRecommendationSubscription",
+   "summary": "Mutates given subscription with corresponding apply parameters.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.recommendationSubscriptions/mutateRecommendationSubscription",
+   "validate_only": true,
+   "fields": [
+    "operations",
+    "partialFailure",
+    "responseContentType"
+   ]
+  },
+  {
+   "name": "recommendations.apply",
+   "kind": "other",
+   "method": "POST",
+   "path": "customers/{account}/recommendations:apply",
+   "summary": "Applies given recommendations with corresponding apply parameters.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.recommendations/apply",
+   "risk": "high",
+   "why": "applies Google's recommendations (budgets, bids, keywords, ads)",
+   "fields": [
+    "operations",
+    "partialFailure"
+   ]
+  },
+  {
+   "name": "recommendations.dismiss",
+   "kind": "other",
+   "method": "POST",
+   "path": "customers/{account}/recommendations:dismiss",
+   "summary": "Dismisses given recommendations.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.recommendations/dismiss",
+   "fields": [
+    "operations",
+    "partialFailure"
+   ]
+  },
+  {
+   "name": "recommendations.generate",
+   "kind": "read",
+   "method": "POST",
+   "path": "customers/{account}/recommendations:generate",
+   "summary": "Generates Recommendations based off the requested recommendation_types.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.recommendations/generate"
+  },
+  {
+   "name": "remarketingActions.mutate",
+   "kind": "update",
+   "method": "POST",
+   "path": "customers/{account}/remarketingActions:mutate",
+   "summary": "Creates or updates remarketing actions.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.remarketingActions/mutate",
+   "validate_only": true,
+   "fields": [
+    "operations",
+    "partialFailure"
+   ]
+  },
+  {
+   "name": "reservations.bookCampaigns",
+   "kind": "other",
+   "method": "POST",
+   "path": "customers/{account}/reservations:bookCampaigns",
+   "summary": "Books the requested campaigns.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.reservations/bookCampaigns",
+   "risk": "high",
+   "why": "books campaigns, which commits spend",
+   "fields": [
+    "operation"
+   ]
+  },
+  {
+   "name": "reservations.quoteCampaigns",
+   "kind": "read",
+   "method": "POST",
+   "path": "customers/{account}/reservations:quoteCampaigns",
+   "summary": "Proposes quotes for booking campaigns.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.reservations/quoteCampaigns"
+  },
+  {
+   "name": "sharedCriteria.mutate",
+   "kind": "update",
+   "method": "POST",
+   "path": "customers/{account}/sharedCriteria:mutate",
+   "summary": "Creates or removes shared criteria.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.sharedCriteria/mutate",
+   "validate_only": true,
+   "fields": [
+    "operations",
+    "partialFailure",
+    "responseContentType"
+   ]
+  },
+  {
+   "name": "sharedSets.mutate",
+   "kind": "update",
+   "method": "POST",
+   "path": "customers/{account}/sharedSets:mutate",
+   "summary": "Creates, updates, or removes shared sets.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.sharedSets/mutate",
+   "validate_only": true,
+   "fields": [
+    "operations",
+    "partialFailure",
+    "responseContentType"
+   ]
+  },
+  {
+   "name": "smartCampaignSettings.generatePMaxDraftCampaign",
+   "kind": "other",
+   "method": "POST",
+   "path": "customers/{account}/smartCampaignSettings/{smartCampaignSettingsId}:generatePMaxDraftCampaign",
+   "summary": "Generates a Performance Max (PMax) draft campaign from an existing Smart campaign, initialized with a status of [CampaignStatus.PAUSED] and a creation status of [CampaignCreationStatus.INCOMPLETE].",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.smartCampaignSettings/generatePMaxDraftCampaign",
+   "validate_only": true,
+   "fields": [
+    "gbpEnabled",
+    "imageEnabled"
+   ]
+  },
+  {
+   "name": "smartCampaignSettings.getSmartCampaignStatus",
+   "kind": "read",
+   "method": "GET",
+   "path": "customers/{account}/smartCampaignSettings/{smartCampaignSettingsId}:getSmartCampaignStatus",
+   "summary": "Returns the status of the requested Smart campaign.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.smartCampaignSettings/getSmartCampaignStatus"
+  },
+  {
+   "name": "smartCampaignSettings.mutate",
+   "kind": "update",
+   "method": "POST",
+   "path": "customers/{account}/smartCampaignSettings:mutate",
+   "summary": "Updates Smart campaign settings for campaigns.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.smartCampaignSettings/mutate",
+   "validate_only": true,
+   "fields": [
+    "operations",
+    "partialFailure",
+    "responseContentType"
+   ]
+  },
+  {
+   "name": "userListCustomerTypes.mutate",
+   "kind": "update",
+   "method": "POST",
+   "path": "customers/{account}/userListCustomerTypes:mutate",
+   "summary": "Attach or remove user list customer types.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.userListCustomerTypes/mutate",
+   "validate_only": true,
+   "fields": [
+    "operations",
+    "partialFailure"
+   ]
+  },
+  {
+   "name": "userLists.mutate",
+   "kind": "update",
+   "method": "POST",
+   "path": "customers/{account}/userLists:mutate",
+   "summary": "Creates or updates user lists.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.userLists/mutate",
+   "validate_only": true,
+   "fields": [
+    "operations",
+    "partialFailure"
+   ]
+  },
+  {
+   "name": "youTubeVideoUploads.remove",
+   "kind": "delete",
+   "method": "POST",
+   "path": "customers/{account}/youTubeVideoUploads:remove",
+   "summary": "Removes YouTube videos uploaded using this API.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.youTubeVideoUploads/remove",
+   "risk": "high",
+   "fields": [
+    "resourceNames"
+   ]
+  },
+  {
+   "name": "youTubeVideoUploads.update",
+   "kind": "update",
+   "method": "POST",
+   "path": "customers/{account}/youTubeVideoUploads:update",
+   "summary": "Updates YouTube video's metadata, but only for videos uploaded using this API.",
+   "doc": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.youTubeVideoUploads/update",
+   "fields": [
+    "updateMask",
+    "youTubeVideoUpload"
+   ]
+  }
+ ],
+ "denied": {
+  "accountBudgetProposals.mutate": "billing, payments or money owed (never offered)",
+  "accountLinks.create": "links or shares the account with another account or product (never offered)",
+  "accountLinks.mutate": "links or shares the account with another account or product (never offered)",
+  "billingSetups.mutate": "billing, payments or money owed (never offered)",
+  "customerClientLinks.mutate": "links or shares the account with another account or product (never offered)",
+  "customerManagerLinks.moveManagerLink": "links or shares the account with another account or product (never offered)",
+  "customerManagerLinks.mutate": "links or shares the account with another account or product (never offered)",
+  "customerUserAccessInvitations.mutate": "changes who has access to the account (owner, 2026-11-27: never offered)",
+  "customerUserAccesses.mutate": "changes who has access to the account (owner, 2026-11-27: never offered)",
+  "customers.createCustomerClient": "creates or closes accounts (never offered)",
+  "customers.getIdentityVerification": "advertiser identity verification is the account owner's: its programme, deadlines and action URL (never offered, as the GAQL resource)",
+  "customers.startIdentityVerification": "advertiser identity verification is the account owner's, with their legal identity (never offered)",
+  "dataLinks.create": "links or shares the account with another account or product (never offered)",
+  "dataLinks.remove": "links or shares the account with another account or product (never offered)",
+  "dataLinks.update": "links or shares the account with another account or product (never offered)",
+  "incentives.applyIncentive": "billing, payments or money owed (never offered): applies a promotional credit",
+  "invoices.list": "billing, payments or money owed (never offered)",
+  "localServices.appendLeadConversation": "acts on a Local Services lead, a private consumer: messages them in the advertiser's name or files feedback that can earn a lead credit (leads' data and billing; never offered, as Facebook Lead Ads)",
+  "localServicesLeads.provideLeadFeedback": "acts on a Local Services lead, a private consumer: messages them in the advertiser's name or files feedback that can earn a lead credit (leads' data and billing; never offered, as Facebook Lead Ads)",
+  "multiPartyAuthReview.resolve": "changes who has access to the account (owner, 2026-11-27: never offered): approves or rejects a user access change",
+  "paymentsAccounts.list": "billing, payments or money owed (never offered)",
+  "productLinkInvitations.create": "links or shares the account with another account or product (never offered)",
+  "productLinkInvitations.remove": "links or shares the account with another account or product (never offered)",
+  "productLinkInvitations.update": "links or shares the account with another account or product (never offered)",
+  "productLinks.create": "links or shares the account with another account or product (never offered)",
+  "productLinks.remove": "links or shares the account with another account or product (never offered)",
+  "thirdPartyAppAnalyticsLinks.regenerateShareableLinkId": "links or shares the account with another account or product (never offered): a credential of the link"
+ },
+ "left_out": {
+  "audienceInsights.listInsightsEligibleDates": "not under the ad account (customers/{account})",
+  "customers.listAccessibleCustomers": "not under the ad account (customers/{account})",
+  "geoTargetConstants.suggest": "not under the ad account (customers/{account})",
+  "googleAds.searchStream": "api_read's `query` pages the same rows (googleAds.search)",
+  "googleAdsFields.get": "not under the ad account (customers/{account})",
+  "googleAdsFields.search": "not under the ad account (customers/{account})",
+  "incentives.fetchIncentive": "not under the ad account (customers/{account})",
+  "keywordThemeConstants.suggest": "not under the ad account (customers/{account})",
+  "media.upload": "a file upload (multipart), not a JSON call",
+  "v26.generateConversionRates": "not under the ad account (customers/{account})",
+  "v26.listBenchmarksAvailableDates": "not under the ad account (customers/{account})",
+  "v26.listBenchmarksLocations": "not under the ad account (customers/{account})",
+  "v26.listBenchmarksProducts": "not under the ad account (customers/{account})",
+  "v26.listBenchmarksSources": "not under the ad account (customers/{account})",
+  "v26.listPlannableLocations": "not under the ad account (customers/{account})",
+  "v26.listPlannableProducts": "not under the ad account (customers/{account})",
+  "v26.listPlannableUserInterests": "not under the ad account (customers/{account})",
+  "v26.listPlannableUserLists": "not under the ad account (customers/{account})"
+ },
+ "gaql_denied": {
+  "resources": [
+   "account_budget",
+   "account_budget_proposal",
+   "account_link",
+   "billing_setup",
+   "call_view",
+   "customer_client",
+   "customer_client_link",
+   "customer_manager_link",
+   "customer_user_access_invitation",
+   "data_link",
+   "identity_verification",
+   "invoice",
+   "lead_form_submission_data",
+   "local_services_employee",
+   "local_services_lead",
+   "local_services_lead_conversation",
+   "local_services_verification_artifact",
+   "multi_party_auth_review",
+   "payments_account",
+   "product_link",
+   "product_link_invitation",
+   "third_party_app_analytics_link"
+  ],
+  "fields": [
+   "asset.lead_form_asset.delivery_methods",
+   "change_event.new_resource",
+   "change_event.old_resource",
+   "change_event.user_email"
+  ]
+ }
+}

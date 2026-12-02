@@ -1,0 +1,34 @@
+id: openai_ads
+name: ChatGPT Ads
+roles: [source]
+auth:
+  # OpenAI's Ads API takes an API key, one per ad account (developers.openai.com/ads/api-reference/
+  # authentication), sent as a bearer token. The form asks for the key alone (owner,
+  # 2026-11-20): `check_login()` reads the key's ad account, whose id is the access id
+  # (users/{email}.accesses.openai_ads.{adacct_...}) and whose name the connection shows.
+  # OpenAI's OpenAPI spec also defines OAuth (auth.openai.com, scope `ads.admin.all.read`),
+  # undocumented for third parties (2026-11-20).
+  kind: credentials
+  fields:
+    - key: api_key
+      label: API key
+      secret: true
+      help: In ChatGPT Ads Manager, open Settings and click Create API key at the bottom of the page.
+# Ads API v1 (developers.openai.com/ads; no end date published, 2026-11-20).
+api_version: v1
+# OpenAI's public OpenAPI spec lists every name of an Insights row (connector `_spec.py`).
+api_watch:
+  signal: public
+incremental:
+  date_column: date
+  # Conversions are credited to the day of the ad click (30-day window) or view (1 day), so a
+  # day's conversions grow for 30 days.
+  restatement_days: 30
+  # Daily reports go back 365 days (developers.openai.com/ads/reporting, "Historical
+  # availability").
+  max_history_days: 365
+  # Year is one request too: Insights (granularity "none") took ranges of 366 and 532 days, with
+  # conversions, in staging (2026-11-21); the docs' 365-day cap is the conversion endpoint's. A
+  # range is one request as well, so only the history cap limits a period: the engine drops a
+  # period whose start the cap cuts.
+  periods: [week, month, year, range]

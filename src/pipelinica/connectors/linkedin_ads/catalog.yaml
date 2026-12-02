@@ -1,0 +1,224 @@
+# Output columns of the LinkedIn Ads source: one row per campaign, creative, campaign group or
+# account per day (a calendar month, a year or the whole range when the pipeline asks for it),
+# split further by the breakdowns picked. Offers every metric of LinkedIn's Ads Reporting schema
+# (version 202611, its docs page of 2026-11-16, read by `api_watch()`), the pivots of both
+# finders, and the names and statuses the listings give. Excluded: `revenueAttributionMetrics`.
+# `levels`: the pivot whose id a row carries (`api_name`). The ids are in every row of their
+# levels; a parent's id comes from the listings (a creative's campaign, a campaign's group).
+# Dimensions named by a listing (`adAccounts.name`, ...) are joined by the connector, not pivots.
+# Which breakdowns combine with which metrics is LinkedIn's to say (`check()` asks); the few
+# silent drops LinkedIn does not refuse are greyed by `compatible()` (docs/connectors.md).
+levels:
+  - {id: campaign, name: Campaigns, api_name: CAMPAIGN}  # legacy's only level
+  - {id: creative, name: Creatives, api_name: CREATIVE}
+  - {id: campaign_group, name: Campaign groups, api_name: CAMPAIGN_GROUP}
+  - {id: account, name: Accounts, api_name: ACCOUNT}
+fields:
+  - {name: date, type: date, api_name: dateRange, description: "Day the row belongs to, in UTC (a period's first day for months, years and ranges)", always: true}
+  - {name: campaign_group_id, type: string, label: Campaign group ID, api_name: CAMPAIGN_GROUP, always: true, levels: [campaign, creative, campaign_group]}
+  - {name: campaign_id, type: string, label: Campaign ID, api_name: CAMPAIGN, always: true, levels: [campaign, creative]}
+  - {name: creative_id, type: string, label: Creative ID, api_name: CREATIVE, always: true, levels: [creative]}
+  # Joined from the listings (account, campaign groups, campaigns, creatives): statuses are today's.
+  - {name: account_id, type: string, label: Account ID, api_name: ACCOUNT, category: Account}
+  - {name: account_name, type: string, label: Account name, api_name: adAccounts.name, popular: true}
+  - {name: currency, type: string, label: Currency, description: "The ad account's currency: the cost and conversion value are in it", api_name: adAccounts.currency, popular: true}
+  - {name: campaign_group_name, type: string, label: Campaign group name, api_name: adCampaignGroups.name, levels: [campaign, creative, campaign_group], popular: true}
+  - {name: campaign_group_status, type: string, label: Campaign group status, description: "Today's status, on every day's row", api_name: adCampaignGroups.status, levels: [campaign, creative, campaign_group], category: Campaign group}
+  - {name: campaign_name, type: string, label: Campaign name, api_name: adCampaigns.name, levels: [campaign, creative], popular: true}
+  - {name: campaign_status, type: string, label: Campaign status, description: "Today's status, on every day's row", api_name: adCampaigns.status, levels: [campaign, creative], popular: true}
+  - {name: campaign_type, type: string, label: Campaign type, description: "Sponsored content, text ad, ...", api_name: adCampaigns.type, levels: [campaign, creative], category: Campaign}
+  - {name: campaign_objective, type: string, label: Campaign objective, api_name: adCampaigns.objectiveType, levels: [campaign, creative], category: Campaign}
+  - {name: campaign_cost_type, type: string, label: Campaign cost type, description: "CPM, CPC or CPV", api_name: adCampaigns.costType, levels: [campaign, creative], category: Campaign}
+  - {name: campaign_optimization_goal, type: string, label: Campaign optimization goal, api_name: adCampaigns.optimizationTargetType, levels: [campaign, creative], category: Campaign}
+  - {name: campaign_country, type: string, label: Campaign country, description: "The country of the campaign's locale", api_name: adCampaigns.locale.country, levels: [campaign, creative], category: Campaign}
+  - {name: campaign_language, type: string, label: Campaign language, description: "The language of the campaign's locale", api_name: adCampaigns.locale.language, levels: [campaign, creative], category: Campaign}
+  - {name: creative_name, type: string, label: Creative name, description: "Often blank: LinkedIn leaves it to the advertiser", api_name: adCreatives.name, levels: [creative], popular: true}
+  - {name: creative_status, type: string, label: Creative status, description: "Today's status, on every day's row", api_name: adCreatives.intendedStatus, levels: [creative], category: Creative}
+  - {name: creative_post, type: string, label: Creative post, description: "The post the creative shows (its reference, such as urn:li:share:123)", api_name: adCreatives.content.reference, levels: [creative], category: Creative}
+  # Delivery: 6 fields
+  - {name: impressions, type: integer, label: Impressions, popular: true}
+  - {name: clicks, type: integer, label: Clicks, popular: true}
+  - {name: landingPageClicks, type: integer, label: Landing page clicks, popular: true}
+  - {name: approximateMemberReach, type: integer, label: "Reach (per row: don't add rows up)", additive: false, description: "People who saw the ads in the row, as LinkedIn estimates. LinkedIn gives it for at most 92 days in one request, and not with Device or an audience breakdown.", max_range_days: 92, popular: true}
+  - {name: audiencePenetration, type: number, label: "Audience penetration (per row: don't add rows up)", additive: false, description: "Reach divided by the target audience's size, as LinkedIn estimates. At most 92 days in one request; none beside Device or an audience breakdown.", levels: [campaign, campaign_group, account], max_range_days: 92, category: Delivery}
+  - {name: averageDwellTime, type: number, label: "Average dwell time (s) (per row: don't add rows up)", additive: false, description: "LinkedIn's own value for the row: don't add it up.", category: Delivery}
+  # Cost: 2 fields
+  - {name: costInLocalCurrency, type: number, label: Cost (account currency), description: "In the ad account's currency", popular: true}
+  - {name: costInUsd, type: number, label: Cost (USD), description: In US dollars, category: Cost}
+  # Engagement: 13 fields
+  - {name: totalEngagements, type: integer, label: Total engagements, popular: true}
+  - {name: likes, type: integer, label: Likes, category: Engagement}
+  - {name: reactions, type: integer, label: Reactions, category: Engagement}
+  - {name: comments, type: integer, label: Comments, category: Engagement}
+  - {name: commentLikes, type: integer, label: Comment likes, category: Engagement}
+  - {name: shares, type: integer, label: Shares, category: Engagement}
+  - {name: follows, type: integer, label: Follows, category: Engagement}
+  - {name: companyPageClicks, type: integer, label: Company page clicks, category: Engagement}
+  - {name: otherEngagements, type: integer, label: Other engagements, category: Engagement}
+  - {name: downloadClicks, type: integer, label: Download clicks, category: Engagement}
+  - {name: subscriptionClicks, type: integer, label: Subscription clicks, category: Engagement}
+  - {name: memberFollows, type: integer, label: Member follows, category: Engagement}
+  - {name: memberProfileClicks, type: integer, label: Member profile clicks, category: Engagement}
+  # Conversions: 4 fields
+  - {name: externalWebsiteConversions, type: integer, label: Conversions, popular: true}
+  - {name: externalWebsitePostClickConversions, type: integer, label: Conversions (post-click), category: Conversions}
+  - {name: externalWebsitePostViewConversions, type: integer, label: Conversions (post-view), category: Conversions}
+  - {name: conversionValueInLocalCurrency, type: number, label: Conversion value (account currency), description: "The value the advertiser set for each conversion, in the account's currency. LinkedIn has none with Device or an audience breakdown.", category: Conversions}
+  # Leads: 6 fields
+  - {name: oneClickLeads, type: integer, label: One-click leads, popular: true}
+  - {name: oneClickLeadFormOpens, type: integer, label: Lead form opens, category: Leads}
+  - {name: qualifiedLeads, type: integer, label: Qualified leads, category: Leads}
+  - {name: validWorkEmailLeads, type: integer, label: Leads with a valid work e-mail, category: Leads}
+  - {name: talentLeads, type: integer, label: Talent leads, category: Leads}
+  - {name: appointmentsScheduled, type: integer, label: Appointments scheduled, category: Leads}
+  # Video: 9 fields
+  - {name: videoViews, type: integer, label: Video views, popular: true}
+  - {name: videoStarts, type: integer, label: Video starts, category: Video}
+  - {name: videoCompletions, type: integer, label: Video completions, category: Video}
+  - {name: videoFirstQuartileCompletions, type: integer, label: "Video views at 25%", category: Video}
+  - {name: videoMidpointCompletions, type: integer, label: "Video views at 50%", category: Video}
+  - {name: videoThirdQuartileCompletions, type: integer, label: "Video views at 75%", category: Video}
+  - {name: fullScreenPlays, type: integer, label: Full-screen plays, category: Video}
+  - {name: videoWatchTime, type: integer, label: Video watch time (ms), category: Video}
+  - {name: averageVideoWatchTime, type: number, label: "Average video watch time (ms) (per row: don't add rows up)", additive: false, description: "LinkedIn's own value for the row: don't add it up.", category: Video}
+  # Documents: 4 fields
+  - {name: documentCompletions, type: integer, label: Document completions, category: Documents}
+  - {name: documentFirstQuartileCompletions, type: integer, label: "Document views at 25%", category: Documents}
+  - {name: documentMidpointCompletions, type: integer, label: "Document views at 50%", category: Documents}
+  - {name: documentThirdQuartileCompletions, type: integer, label: "Document views at 75%", category: Documents}
+  # Events: 16 fields
+  - {name: eventViews, type: integer, label: Event views, category: Events}
+  - {name: eventViewsOver15Seconds, type: integer, label: Event views over 15 s, category: Events}
+  - {name: eventViewsOver30Seconds, type: integer, label: Event views over 30 s, category: Events}
+  - {name: eventViewsOver2Minutes, type: integer, label: Event views over 2 min, category: Events}
+  - {name: eventWatchTime, type: integer, label: Event watch time (ms), category: Events}
+  - {name: averageEventWatchTime, type: number, label: "Average event watch time (ms) (per row: don't add rows up)", additive: false, description: "LinkedIn's own value for the row: don't add it up.", category: Events}
+  - {name: averageEventWatchTimeOver15Seconds, type: number, label: "Average event watch time over 15 s (ms) (per row: don't add rows up)", additive: false, description: "LinkedIn's own value for the row: don't add it up.", category: Events}
+  - {name: averageEventWatchTimeOver30Seconds, type: number, label: "Average event watch time over 30 s (ms) (per row: don't add rows up)", additive: false, description: "LinkedIn's own value for the row: don't add it up.", category: Events}
+  - {name: averageEventWatchTimeOver2Minutes, type: number, label: "Average event watch time over 2 min (ms) (per row: don't add rows up)", additive: false, description: "LinkedIn's own value for the row: don't add it up.", category: Events}
+  - {name: costPerEventView, type: number, label: "Cost per event view (per row: don't add rows up)", additive: false, description: "LinkedIn's own value for the row: don't add it up.", category: Events}
+  - {name: costPerEventViewOver15Seconds, type: number, label: "Cost per event view over 15 s (per row: don't add rows up)", additive: false, description: "LinkedIn's own value for the row: don't add it up.", category: Events}
+  - {name: costPerEventViewOver30Seconds, type: number, label: "Cost per event view over 30 s (per row: don't add rows up)", additive: false, description: "LinkedIn's own value for the row: don't add it up.", category: Events}
+  - {name: costPerEventViewOver2Minutes, type: number, label: "Cost per event view over 2 min (per row: don't add rows up)", additive: false, description: "LinkedIn's own value for the row: don't add it up.", category: Events}
+  - {name: registrations, type: number, label: Registrations, category: Events}
+  - {name: postClickRegistrations, type: number, label: Registrations (post-click), category: Events}
+  - {name: postViewRegistrations, type: number, label: Registrations (post-view), category: Events}
+  # Messaging: 9 fields
+  - {name: sends, type: integer, label: Messages sent, category: Messaging}
+  - {name: opens, type: integer, label: Message opens, category: Messaging}
+  - {name: actionClicks, type: integer, label: Action button clicks, category: Messaging}
+  - {name: adUnitClicks, type: integer, label: Ad unit clicks, category: Messaging}
+  - {name: headlineClicks, type: integer, label: Headline clicks, category: Messaging}
+  - {name: headlineImpressions, type: integer, label: Headline impressions, category: Messaging}
+  - {name: textUrlClicks, type: integer, label: Text link clicks, category: Messaging}
+  - {name: leadGenerationMailContactInfoShares, type: integer, label: Contact info shares (lead gen mail), category: Messaging}
+  - {name: leadGenerationMailInterestedClicks, type: integer, label: Interested clicks (lead gen mail), category: Messaging}
+  # Carousel: 2 fields
+  - {name: cardClicks, type: integer, label: Card clicks, category: Carousel}
+  - {name: cardImpressions, type: integer, label: Card impressions, category: Carousel}
+  # Jobs: 6 fields
+  - {name: jobApplications, type: number, label: Job applications, category: Jobs}
+  - {name: jobApplyClicks, type: number, label: Job apply clicks, category: Jobs}
+  - {name: postClickJobApplications, type: number, label: Job applications (post-click), category: Jobs}
+  - {name: postViewJobApplications, type: number, label: Job applications (post-view), category: Jobs}
+  - {name: postClickJobApplyClicks, type: number, label: Job apply clicks (post-click), category: Jobs}
+  - {name: postViewJobApplyClicks, type: number, label: Job apply clicks (post-view), category: Jobs}
+  # Viral: 41 fields. From members' shares of the ad, not counted in the paid figures.
+  - {name: viralCardClicks, type: integer, label: Viral card clicks, description: "From members' shares of the ad, not counted in the paid figures", category: Viral}
+  - {name: viralCardImpressions, type: integer, label: Viral card impressions, description: "From members' shares of the ad, not counted in the paid figures", category: Viral}
+  - {name: viralClicks, type: integer, label: Viral clicks, description: "From members' shares of the ad, not counted in the paid figures", category: Viral}
+  - {name: viralCommentLikes, type: integer, label: Viral comment likes, description: "From members' shares of the ad, not counted in the paid figures", category: Viral}
+  - {name: viralComments, type: integer, label: Viral comments, description: "From members' shares of the ad, not counted in the paid figures", category: Viral}
+  - {name: viralCompanyPageClicks, type: integer, label: Viral company page clicks, description: "From members' shares of the ad, not counted in the paid figures", category: Viral}
+  - {name: viralDocumentCompletions, type: integer, label: Viral document completions, description: "From members' shares of the ad, not counted in the paid figures", category: Viral}
+  - {name: viralDocumentFirstQuartileCompletions, type: integer, label: "Viral document views at 25%", description: "From members' shares of the ad, not counted in the paid figures", category: Viral}
+  - {name: viralDocumentMidpointCompletions, type: integer, label: "Viral document views at 50%", description: "From members' shares of the ad, not counted in the paid figures", category: Viral}
+  - {name: viralDocumentThirdQuartileCompletions, type: integer, label: "Viral document views at 75%", description: "From members' shares of the ad, not counted in the paid figures", category: Viral}
+  - {name: viralDownloadClicks, type: integer, label: Viral download clicks, description: "From members' shares of the ad, not counted in the paid figures", category: Viral}
+  - {name: viralExternalWebsiteConversions, type: integer, label: Viral conversions, description: "From members' shares of the ad, not counted in the paid figures", category: Viral}
+  - {name: viralExternalWebsitePostClickConversions, type: integer, label: Viral conversions (post-click), description: "From members' shares of the ad, not counted in the paid figures", category: Viral}
+  - {name: viralExternalWebsitePostViewConversions, type: integer, label: Viral conversions (post-view), description: "From members' shares of the ad, not counted in the paid figures", category: Viral}
+  - {name: viralFollows, type: integer, label: Viral follows, description: "From members' shares of the ad, not counted in the paid figures", category: Viral}
+  - {name: viralFullScreenPlays, type: integer, label: Viral full-screen plays, description: "From members' shares of the ad, not counted in the paid figures", category: Viral}
+  - {name: viralImpressions, type: integer, label: Viral impressions, description: "From members' shares of the ad, not counted in the paid figures", category: Viral}
+  - {name: viralJobApplications, type: number, label: Viral job applications, description: "From members' shares of the ad, not counted in the paid figures", category: Viral}
+  - {name: viralJobApplyClicks, type: number, label: Viral job apply clicks, description: "From members' shares of the ad, not counted in the paid figures", category: Viral}
+  - {name: viralLandingPageClicks, type: integer, label: Viral landing page clicks, description: "From members' shares of the ad, not counted in the paid figures", category: Viral}
+  - {name: viralLikes, type: integer, label: Viral likes, description: "From members' shares of the ad, not counted in the paid figures", category: Viral}
+  - {name: viralOneClickLeadFormOpens, type: integer, label: Viral lead form opens, description: "From members' shares of the ad, not counted in the paid figures", category: Viral}
+  - {name: viralOneClickLeads, type: integer, label: Viral one-click leads, description: "From members' shares of the ad, not counted in the paid figures", category: Viral}
+  - {name: viralOtherEngagements, type: integer, label: Viral other engagements, description: "From members' shares of the ad, not counted in the paid figures", category: Viral}
+  - {name: viralPostClickJobApplications, type: number, label: Viral job applications (post-click), description: "From members' shares of the ad, not counted in the paid figures", category: Viral}
+  - {name: viralPostClickJobApplyClicks, type: number, label: Viral job apply clicks (post-click), description: "From members' shares of the ad, not counted in the paid figures", category: Viral}
+  - {name: viralPostClickRegistrations, type: number, label: Viral registrations (post-click), description: "From members' shares of the ad, not counted in the paid figures", category: Viral}
+  - {name: viralPostViewJobApplications, type: number, label: Viral job applications (post-view), description: "From members' shares of the ad, not counted in the paid figures", category: Viral}
+  - {name: viralPostViewJobApplyClicks, type: number, label: Viral job apply clicks (post-view), description: "From members' shares of the ad, not counted in the paid figures", category: Viral}
+  - {name: viralPostViewRegistrations, type: number, label: Viral registrations (post-view), description: "From members' shares of the ad, not counted in the paid figures", category: Viral}
+  - {name: viralReactions, type: integer, label: Viral reactions, description: "From members' shares of the ad, not counted in the paid figures", category: Viral}
+  - {name: viralRegistrations, type: number, label: Viral registrations, description: "From members' shares of the ad, not counted in the paid figures", category: Viral}
+  - {name: viralShares, type: integer, label: Viral shares, description: "From members' shares of the ad, not counted in the paid figures", category: Viral}
+  - {name: viralSubscriptionClicks, type: integer, label: Viral subscription clicks, description: "From members' shares of the ad, not counted in the paid figures", category: Viral}
+  - {name: viralTotalEngagements, type: integer, label: Viral total engagements, description: "From members' shares of the ad, not counted in the paid figures", category: Viral}
+  - {name: viralVideoCompletions, type: integer, label: Viral video completions, description: "From members' shares of the ad, not counted in the paid figures", category: Viral}
+  - {name: viralVideoFirstQuartileCompletions, type: integer, label: "Viral video views at 25%", description: "From members' shares of the ad, not counted in the paid figures", category: Viral}
+  - {name: viralVideoMidpointCompletions, type: integer, label: "Viral video views at 50%", description: "From members' shares of the ad, not counted in the paid figures", category: Viral}
+  - {name: viralVideoStarts, type: integer, label: Viral video starts, description: "From members' shares of the ad, not counted in the paid figures", category: Viral}
+  - {name: viralVideoThirdQuartileCompletions, type: integer, label: "Viral video views at 75%", description: "From members' shares of the ad, not counted in the paid figures", category: Viral}
+  - {name: viralVideoViews, type: integer, label: Viral video views, description: "From members' shares of the ad, not counted in the paid figures", category: Viral}
+  # Breakdowns (pivots of the statistics finder beside the level's own): each splits the rows.
+  - {name: device, type: string, label: Device, description: "LinkedIn's device type, such as MOBILE_APP, DESKTOP_WEB or MOBILE_WEB. LinkedIn has no reach, audience penetration or conversion value with it.", api_name: IMPRESSION_DEVICE_TYPE, category: Breakdowns}
+  - {name: serving_location, type: string, label: Serving location, description: "On LinkedIn or off it (the LinkedIn Audience Network), as LinkedIn names it, such as ON_SITE", api_name: SERVING_LOCATION, category: Breakdowns}
+  - {name: placement, type: string, label: Placement, description: "Where the ad was placed, as LinkedIn names it, such as LINKEDIN", api_name: PLACEMENT_NAME, category: Breakdowns}
+  - {name: objective, type: string, label: Campaign objective (breakdown), description: "The campaign's objective, such as WEBSITE_VISIT", api_name: OBJECTIVE_TYPE, category: Breakdowns}
+  - {name: event_stage, type: string, label: Event stage, description: "PRE_LIVE, LIVE, POST_LIVE or UNKNOWN: for events hosted on LinkedIn", api_name: EVENT_STAGE, category: Breakdowns}
+  - {name: conversion, type: string, label: Conversion, description: "The conversion's name", api_name: CONVERSION, category: Breakdowns}
+  - {name: conversion_id, type: string, label: Conversion ID, api_name: CONVERSION.id, category: Breakdowns}
+  - {name: card, type: string, label: Carousel card, description: "Where the card sits in a carousel ad, counted from 0: carousel creatives only", api_name: CARD_INDEX, category: Breakdowns}
+  - {name: conversation_node, type: string, label: Conversation node, description: "A node of a conversation ad: conversation ads only", api_name: CONVERSATION_NODE, category: Breakdowns}
+  - {name: conversation_option, type: string, label: Conversation button, description: "The button of a conversation ad's node: only with Conversation node", api_name: CONVERSATION_NODE_OPTION_INDEX, category: Breakdowns}
+  - {name: company, type: string, label: Company, description: "The advertiser's company page", api_name: COMPANY, category: Breakdowns}
+  - {name: company_id, type: string, label: Company ID, api_name: COMPANY.id, category: Breakdowns}
+  - {name: post, type: string, label: Post, description: "The post the ad shows (urn:li:share:...)", api_name: SHARE, category: Breakdowns}
+  # Audience breakdowns (the analytics finder: one pivot, alone), at the campaign, campaign group and account levels.
+  - {name: member_job_function, type: string, label: Member job function, description: "Approximate: LinkedIn applies privacy rules and drops values with fewer than 3 events. Delayed 24-48 hours; the rows of one breakdown don't add up to the total. Kept 2 years (6 months for daily rows). LinkedIn gives no reach, audience penetration, conversion value or carousel metrics with it, and only alone. Cost came back as 0 on every row of a test on 2026-11-20 (LinkedIn doesn't adjust it for over-delivery here).", api_name: MEMBER_JOB_FUNCTION, levels: [campaign, campaign_group, account], category: Audience (demographics)}
+  - {name: member_seniority, type: string, label: Member seniority, description: "Approximate: LinkedIn applies privacy rules and drops values with fewer than 3 events. Delayed 24-48 hours; the rows of one breakdown don't add up to the total. Kept 2 years (6 months for daily rows). LinkedIn gives no reach, audience penetration, conversion value or carousel metrics with it, and only alone. Cost came back as 0 on every row of a test on 2026-11-20 (LinkedIn doesn't adjust it for over-delivery here).", api_name: MEMBER_SENIORITY, levels: [campaign, campaign_group, account], category: Audience (demographics)}
+  - {name: member_industry, type: string, label: Member industry, description: "Approximate: LinkedIn applies privacy rules and drops values with fewer than 3 events. Delayed 24-48 hours; the rows of one breakdown don't add up to the total. Kept 2 years (6 months for daily rows). LinkedIn gives no reach, audience penetration, conversion value or carousel metrics with it, and only alone. Cost came back as 0 on every row of a test on 2026-11-20 (LinkedIn doesn't adjust it for over-delivery here).", api_name: MEMBER_INDUSTRY, levels: [campaign, campaign_group, account], category: Audience (demographics)}
+  - {name: member_company_size, type: string, label: Member company size, description: "Approximate: LinkedIn applies privacy rules and drops values with fewer than 3 events. Delayed 24-48 hours; the rows of one breakdown don't add up to the total. Kept 2 years (6 months for daily rows). LinkedIn gives no reach, audience penetration, conversion value or carousel metrics with it, and only alone. Cost came back as 0 on every row of a test on 2026-11-20 (LinkedIn doesn't adjust it for over-delivery here).", api_name: MEMBER_COMPANY_SIZE, levels: [campaign, campaign_group, account], category: Audience (demographics)}
+  - {name: member_company, type: string, label: Member company, description: "Approximate: LinkedIn applies privacy rules and drops values with fewer than 3 events. Delayed 24-48 hours; the rows of one breakdown don't add up to the total. Kept 2 years (6 months for daily rows). LinkedIn gives no reach, audience penetration, conversion value or carousel metrics with it, and only alone. Cost came back as 0 on every row of a test on 2026-11-20 (LinkedIn doesn't adjust it for over-delivery here).", api_name: MEMBER_COMPANY, levels: [campaign, campaign_group, account], category: Audience (demographics)}
+  - {name: member_company_id, type: string, label: Member company ID, description: "The member company's id: it comes with Member company. Approximate: LinkedIn applies privacy rules and drops values with fewer than 3 events. Delayed 24-48 hours; the rows of one breakdown don't add up to the total. Kept 2 years (6 months for daily rows). LinkedIn gives no reach, audience penetration, conversion value or carousel metrics with it, and only alone. Cost came back as 0 on every row of a test on 2026-11-20 (LinkedIn doesn't adjust it for over-delivery here).", api_name: MEMBER_COMPANY.id, levels: [campaign, campaign_group, account], category: Audience (demographics)}
+  - {name: member_job_title, type: string, label: Member job title, description: "Approximate: LinkedIn applies privacy rules and drops values with fewer than 3 events. Delayed 24-48 hours; the rows of one breakdown don't add up to the total. Kept 2 years (6 months for daily rows). LinkedIn gives no reach, audience penetration, conversion value or carousel metrics with it, and only alone. Cost came back as 0 on every row of a test on 2026-11-20 (LinkedIn doesn't adjust it for over-delivery here).", api_name: MEMBER_JOB_TITLE, levels: [campaign, campaign_group, account], category: Audience (demographics)}
+  - {name: member_country, type: string, label: Member country, description: "Approximate: LinkedIn applies privacy rules and drops values with fewer than 3 events. Delayed 24-48 hours; the rows of one breakdown don't add up to the total. Kept 2 years (6 months for daily rows). LinkedIn gives no reach, audience penetration, conversion value or carousel metrics with it, and only alone. Cost came back as 0 on every row of a test on 2026-11-20 (LinkedIn doesn't adjust it for over-delivery here).", api_name: MEMBER_COUNTRY_V2, levels: [campaign, campaign_group, account], category: Audience (demographics)}
+  - {name: member_region, type: string, label: Member region, description: "Approximate: LinkedIn applies privacy rules and drops values with fewer than 3 events. Delayed 24-48 hours; the rows of one breakdown don't add up to the total. Kept 2 years (6 months for daily rows). LinkedIn gives no reach, audience penetration, conversion value or carousel metrics with it, and only alone. Cost came back as 0 on every row of a test on 2026-11-20 (LinkedIn doesn't adjust it for over-delivery here).", api_name: MEMBER_REGION_V2, levels: [campaign, campaign_group, account], category: Audience (demographics)}
+  - {name: member_county, type: string, label: Member county, description: "Approximate: LinkedIn applies privacy rules and drops values with fewer than 3 events. Delayed 24-48 hours; the rows of one breakdown don't add up to the total. Kept 2 years (6 months for daily rows). LinkedIn gives no reach, audience penetration, conversion value or carousel metrics with it, and only alone. Cost came back as 0 on every row of a test on 2026-11-20 (LinkedIn doesn't adjust it for over-delivery here).", api_name: MEMBER_COUNTY, levels: [campaign, campaign_group, account], category: Audience (demographics)}
+  - {name: member_dma, type: string, label: Member market area (DMA), description: "DMA® is a registered service mark of The Nielsen Company. Approximate: LinkedIn applies privacy rules and drops values with fewer than 3 events. Delayed 24-48 hours; the rows of one breakdown don't add up to the total. Kept 2 years (6 months for daily rows). LinkedIn gives no reach, audience penetration, conversion value or carousel metrics with it, and only alone. Cost came back as 0 on every row of a test on 2026-11-20 (LinkedIn doesn't adjust it for over-delivery here).", api_name: MEMBER_DESIGNATED_MARKET_AREA, levels: [campaign, campaign_group, account], category: Audience (demographics)}
+derived:
+  # LinkedIn's one ratio, which its docs give as a formula.
+  - name: cost_per_qualified_lead
+    label: Cost per qualified lead
+    formula: costInLocalCurrency / qualifiedLeads
+    api_name: costPerQualifiedLead
+    description: Cost divided by qualified leads
+excluded:
+  - {name: revenueAttributionMetrics, why: "A separate finder (attributedRevenueMetrics) for CRM-connected accounts and ranges of 30 to 366 days; no test account has a CRM, so it is not proven"}
+presets:
+  - name: Campaign performance
+    fields:
+      fields: [campaign_name, campaign_status, impressions, clicks, costInLocalCurrency, landingPageClicks, totalEngagements, externalWebsiteConversions, oneClickLeads, approximateMemberReach]
+  - name: Basic Data
+    fields:
+      fields: [campaign_name, landingPageClicks, impressions, costInLocalCurrency]
+  - name: By job function
+    fields:
+      fields: [campaign_name, member_job_function, impressions, clicks]
+  - name: Creative performance
+    level: creative
+    fields:
+      fields: [campaign_name, creative_name, impressions, clicks, costInLocalCurrency, landingPageClicks, totalEngagements, externalWebsiteConversions]
+  - name: Campaign group performance
+    level: campaign_group
+    fields:
+      fields: [campaign_group_name, campaign_group_status, impressions, clicks, costInLocalCurrency, landingPageClicks, totalEngagements, externalWebsiteConversions, oneClickLeads, approximateMemberReach]
+  - name: Account performance
+    level: account
+    fields:
+      fields: [account_name, currency, impressions, clicks, costInLocalCurrency, landingPageClicks, totalEngagements, externalWebsiteConversions, oneClickLeads, approximateMemberReach]

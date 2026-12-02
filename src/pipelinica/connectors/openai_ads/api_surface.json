@@ -1,0 +1,1043 @@
+{
+ "source": "https://developers.openai.com/ads/openapi.json (OpenAI's OpenAPI description, version 2.3.0)",
+ "generated": "2026-11-27",
+ "generator": "tools/openai_ads_surface.py (do not edit by hand: run it again)",
+ "operations": [
+  {
+   "name": "ActivateAd",
+   "kind": "update",
+   "method": "POST",
+   "path": "/ads/{ad_id}/activate",
+   "query": [],
+   "arrays": [],
+   "body": [],
+   "idempotent": false,
+   "summary": "Activate an ad",
+   "doc": "https://developers.openai.com/ads/openapi.json#/paths/~1ads~1{ad_id}~1activate/post",
+   "risk": "high",
+   "risk_reason": "it turns an ad on: it can serve and spend money"
+  },
+  {
+   "name": "ActivateAdGroup",
+   "kind": "update",
+   "method": "POST",
+   "path": "/ad_groups/{ad_group_id}/activate",
+   "query": [],
+   "arrays": [],
+   "body": [],
+   "idempotent": false,
+   "summary": "Activate an ad group",
+   "doc": "https://developers.openai.com/ads/openapi.json#/paths/~1ad_groups~1{ad_group_id}~1activate/post",
+   "risk": "high",
+   "risk_reason": "it turns an ad group on: it can serve and spend money"
+  },
+  {
+   "name": "ActivateCampaign",
+   "kind": "update",
+   "method": "POST",
+   "path": "/campaigns/{campaign_id}/activate",
+   "query": [],
+   "arrays": [],
+   "body": [],
+   "idempotent": false,
+   "summary": "Activate a campaign",
+   "doc": "https://developers.openai.com/ads/openapi.json#/paths/~1campaigns~1{campaign_id}~1activate/post",
+   "risk": "high",
+   "risk_reason": "it turns a campaign on: it can serve and spend money"
+  },
+  {
+   "name": "ArchiveAd",
+   "kind": "delete",
+   "method": "POST",
+   "path": "/ads/{ad_id}/archive",
+   "query": [],
+   "arrays": [],
+   "body": [],
+   "idempotent": false,
+   "summary": "Archive an ad",
+   "doc": "https://developers.openai.com/ads/openapi.json#/paths/~1ads~1{ad_id}~1archive/post",
+   "risk": "high",
+   "risk_reason": "it archives, which can't be undone"
+  },
+  {
+   "name": "ArchiveAdGroup",
+   "kind": "delete",
+   "method": "POST",
+   "path": "/ad_groups/{ad_group_id}/archive",
+   "query": [],
+   "arrays": [],
+   "body": [],
+   "idempotent": false,
+   "summary": "Archive an ad group",
+   "doc": "https://developers.openai.com/ads/openapi.json#/paths/~1ad_groups~1{ad_group_id}~1archive/post",
+   "risk": "high",
+   "risk_reason": "it archives, which can't be undone"
+  },
+  {
+   "name": "ArchiveCampaign",
+   "kind": "delete",
+   "method": "POST",
+   "path": "/campaigns/{campaign_id}/archive",
+   "query": [],
+   "arrays": [],
+   "body": [],
+   "idempotent": false,
+   "summary": "Archive a campaign",
+   "doc": "https://developers.openai.com/ads/openapi.json#/paths/~1campaigns~1{campaign_id}~1archive/post",
+   "risk": "high",
+   "risk_reason": "it archives, which can't be undone"
+  },
+  {
+   "name": "ArchiveProductFeed",
+   "kind": "delete",
+   "method": "POST",
+   "path": "/feeds/{feed_id}/archive",
+   "query": [],
+   "arrays": [],
+   "body": [],
+   "idempotent": false,
+   "summary": "Archive a product feed for the authenticated ad account.",
+   "doc": "https://developers.openai.com/ads/openapi.json#/paths/~1feeds~1{feed_id}~1archive/post",
+   "risk": "high",
+   "risk_reason": "it archives, which can't be undone"
+  },
+  {
+   "name": "CreateAd",
+   "kind": "create",
+   "method": "POST",
+   "path": "/ads",
+   "query": [],
+   "arrays": [],
+   "body": [
+    "ad_group_id",
+    "name",
+    "creative",
+    "status",
+    "landing_page_configuration"
+   ],
+   "idempotent": true,
+   "summary": "Create an ad for an ad group",
+   "doc": "https://developers.openai.com/ads/openapi.json#/paths/~1ads/post",
+   "routine": true
+  },
+  {
+   "name": "CreateAdGroup",
+   "kind": "create",
+   "method": "POST",
+   "path": "/ad_groups",
+   "query": [],
+   "arrays": [],
+   "body": [
+    "campaign_id",
+    "name",
+    "description",
+    "context_hints",
+    "status",
+    "bidding_config",
+    "product_set",
+    "landing_page_configuration"
+   ],
+   "idempotent": true,
+   "summary": "Create an ad group for a campaign",
+   "doc": "https://developers.openai.com/ads/openapi.json#/paths/~1ad_groups/post",
+   "routine": true
+  },
+  {
+   "name": "CreateAdPreview",
+   "kind": "create",
+   "method": "POST",
+   "path": "/ads/{ad_id}/preview",
+   "query": [],
+   "arrays": [],
+   "body": [],
+   "idempotent": false,
+   "summary": "Create a temporary iframe preview for an existing ad.",
+   "doc": "https://developers.openai.com/ads/openapi.json#/paths/~1ads~1{ad_id}~1preview/post",
+   "routine": true
+  },
+  {
+   "name": "CreateCampaign",
+   "kind": "create",
+   "method": "POST",
+   "path": "/campaigns",
+   "query": [],
+   "arrays": [],
+   "body": [
+    "name",
+    "description",
+    "start_time",
+    "end_time",
+    "status",
+    "budget",
+    "bidding_type",
+    "objective",
+    "billing_event_type",
+    "mode",
+    "product_feed_id",
+    "business_agent_id",
+    "targeting",
+    "landing_page_configuration",
+    "conversion_event_setting_ids"
+   ],
+   "idempotent": true,
+   "summary": "Create a campaign for an ad account",
+   "doc": "https://developers.openai.com/ads/openapi.json#/paths/~1campaigns/post",
+   "routine": true
+  },
+  {
+   "name": "CreateConversionEventSetting",
+   "kind": "create",
+   "method": "POST",
+   "path": "/conversions/event_settings",
+   "query": [],
+   "arrays": [],
+   "body": [
+    "name",
+    "event_type",
+    "custom_event_name",
+    "attribution_window_days",
+    "source_ids"
+   ],
+   "idempotent": false,
+   "summary": "Create a conversion event setting for the currently authenticated ad account.",
+   "doc": "https://developers.openai.com/ads/openapi.json#/paths/~1conversions~1event_settings/post",
+   "routine": true
+  },
+  {
+   "name": "CreateConversionSource",
+   "kind": "create",
+   "method": "POST",
+   "path": "/conversions/pixels",
+   "query": [],
+   "arrays": [],
+   "body": [
+    "name",
+    "client_type"
+   ],
+   "idempotent": false,
+   "summary": "Create a conversion pixel.",
+   "doc": "https://developers.openai.com/ads/openapi.json#/paths/~1conversions~1pixels/post",
+   "routine": true
+  },
+  {
+   "name": "CreateProductFeed",
+   "kind": "create",
+   "method": "POST",
+   "path": "/feeds",
+   "query": [],
+   "arrays": [],
+   "body": [
+    "name",
+    "countries"
+   ],
+   "idempotent": false,
+   "summary": "Create a product feed for the authenticated ad account.",
+   "doc": "https://developers.openai.com/ads/openapi.json#/paths/~1feeds/post",
+   "routine": true
+  },
+  {
+   "name": "GetAd",
+   "kind": "read",
+   "method": "GET",
+   "path": "/ads/{ad_id}",
+   "query": [
+    "include"
+   ],
+   "arrays": [
+    "include"
+   ],
+   "body": [],
+   "idempotent": false,
+   "summary": "Get an ad",
+   "doc": "https://developers.openai.com/ads/openapi.json#/paths/~1ads~1{ad_id}/get"
+  },
+  {
+   "name": "GetAdAccount",
+   "kind": "read",
+   "method": "GET",
+   "path": "/ad_account",
+   "query": [],
+   "arrays": [],
+   "body": [],
+   "idempotent": false,
+   "summary": "Get metadata for the ad account",
+   "doc": "https://developers.openai.com/ads/openapi.json#/paths/~1ad_account/get"
+  },
+  {
+   "name": "GetAdAccountInsights",
+   "kind": "read",
+   "method": "GET",
+   "path": "/ad_account/insights",
+   "query": [
+    "attribution_window_days",
+    "view_through_attribution_window_days",
+    "attribution_time_basis",
+    "time_granularity",
+    "aggregation_level",
+    "limit",
+    "before",
+    "after",
+    "time_ranges",
+    "filters",
+    "fields",
+    "sort",
+    "segments",
+    "override_segment_group_order",
+    "includes"
+   ],
+   "arrays": [
+    "time_ranges",
+    "filters",
+    "fields",
+    "sort",
+    "segments",
+    "override_segment_group_order",
+    "includes"
+   ],
+   "body": [],
+   "idempotent": false,
+   "summary": "Get ad account insights aggregated by time granularity. Attribution metrics for the current account-local day are preliminary and may change as conversions are processed.",
+   "doc": "https://developers.openai.com/ads/openapi.json#/paths/~1ad_account~1insights/get"
+  },
+  {
+   "name": "GetAdAccountSpendLimitWindows",
+   "kind": "read",
+   "method": "GET",
+   "path": "/ad_account/spend_limit_windows",
+   "query": [],
+   "arrays": [],
+   "body": [],
+   "idempotent": false,
+   "summary": "View spend limit windows with inclusive start dates and exclusive end dates, ordered by start time ascending. Active and upcoming Daily recurrence rules are returned separately in daily_limits; daily_",
+   "doc": "https://developers.openai.com/ads/openapi.json#/paths/~1ad_account~1spend_limit_windows/get"
+  },
+  {
+   "name": "GetAdGroup",
+   "kind": "read",
+   "method": "GET",
+   "path": "/ad_groups/{ad_group_id}",
+   "query": [
+    "include"
+   ],
+   "arrays": [
+    "include"
+   ],
+   "body": [],
+   "idempotent": false,
+   "summary": "Get an ad group",
+   "doc": "https://developers.openai.com/ads/openapi.json#/paths/~1ad_groups~1{ad_group_id}/get"
+  },
+  {
+   "name": "GetAdGroupInsights",
+   "kind": "read",
+   "method": "GET",
+   "path": "/ad_groups/{ad_group_id}/insights",
+   "query": [
+    "attribution_window_days",
+    "view_through_attribution_window_days",
+    "attribution_time_basis",
+    "time_granularity",
+    "aggregation_level",
+    "limit",
+    "before",
+    "after",
+    "time_ranges",
+    "filters",
+    "fields",
+    "sort",
+    "segments",
+    "override_segment_group_order",
+    "includes"
+   ],
+   "arrays": [
+    "time_ranges",
+    "filters",
+    "fields",
+    "sort",
+    "segments",
+    "override_segment_group_order",
+    "includes"
+   ],
+   "body": [],
+   "idempotent": false,
+   "summary": "Get ad group insights aggregated by time granularity. Attribution metrics for the current account-local day are preliminary and may change as conversions are processed.",
+   "doc": "https://developers.openai.com/ads/openapi.json#/paths/~1ad_groups~1{ad_group_id}~1insights/get"
+  },
+  {
+   "name": "GetAdInsights",
+   "kind": "read",
+   "method": "GET",
+   "path": "/ads/{ad_id}/insights",
+   "query": [
+    "attribution_window_days",
+    "view_through_attribution_window_days",
+    "attribution_time_basis",
+    "time_granularity",
+    "aggregation_level",
+    "limit",
+    "before",
+    "after",
+    "time_ranges",
+    "filters",
+    "fields",
+    "sort",
+    "segments",
+    "override_segment_group_order",
+    "includes"
+   ],
+   "arrays": [
+    "time_ranges",
+    "filters",
+    "fields",
+    "sort",
+    "segments",
+    "override_segment_group_order",
+    "includes"
+   ],
+   "body": [],
+   "idempotent": false,
+   "summary": "Get ad insights aggregated by time granularity. Attribution metrics for the current account-local day are preliminary and may change as conversions are processed.",
+   "doc": "https://developers.openai.com/ads/openapi.json#/paths/~1ads~1{ad_id}~1insights/get"
+  },
+  {
+   "name": "GetAdsOAuthMe",
+   "kind": "read",
+   "method": "GET",
+   "path": "/me",
+   "query": [],
+   "arrays": [],
+   "body": [],
+   "idempotent": false,
+   "summary": "Return the authenticated user's stable application-scoped opaque identifier.",
+   "doc": "https://developers.openai.com/ads/openapi.json#/paths/~1me/get"
+  },
+  {
+   "name": "GetAgentNumericInsights",
+   "kind": "read",
+   "method": "GET",
+   "path": "/ad_account/agent_insights",
+   "query": [
+    "window_days"
+   ],
+   "arrays": [],
+   "body": [],
+   "idempotent": false,
+   "summary": "Read conversation count, average user turns per conversation, and return visits for the authenticated ad account's current published Business Agent. Counts describe partially observed agent conversati",
+   "doc": "https://developers.openai.com/ads/openapi.json#/paths/~1ad_account~1agent_insights/get"
+  },
+  {
+   "name": "GetCampaign",
+   "kind": "read",
+   "method": "GET",
+   "path": "/campaigns/{campaign_id}",
+   "query": [
+    "include"
+   ],
+   "arrays": [
+    "include"
+   ],
+   "body": [],
+   "idempotent": false,
+   "summary": "Get a campaign",
+   "doc": "https://developers.openai.com/ads/openapi.json#/paths/~1campaigns~1{campaign_id}/get"
+  },
+  {
+   "name": "GetCampaignInsights",
+   "kind": "read",
+   "method": "GET",
+   "path": "/campaigns/{campaign_id}/insights",
+   "query": [
+    "attribution_window_days",
+    "view_through_attribution_window_days",
+    "attribution_time_basis",
+    "time_granularity",
+    "aggregation_level",
+    "limit",
+    "before",
+    "after",
+    "time_ranges",
+    "filters",
+    "fields",
+    "sort",
+    "segments",
+    "override_segment_group_order",
+    "includes"
+   ],
+   "arrays": [
+    "time_ranges",
+    "filters",
+    "fields",
+    "sort",
+    "segments",
+    "override_segment_group_order",
+    "includes"
+   ],
+   "body": [],
+   "idempotent": false,
+   "summary": "Get campaign insights aggregated by time granularity. Attribution metrics for the current account-local day are preliminary and may change as conversions are processed.",
+   "doc": "https://developers.openai.com/ads/openapi.json#/paths/~1campaigns~1{campaign_id}~1insights/get"
+  },
+  {
+   "name": "GetCustomAudience",
+   "kind": "read",
+   "method": "GET",
+   "path": "/custom_audiences/{custom_audience_id}",
+   "query": [
+    "matched_count_granularity"
+   ],
+   "arrays": [],
+   "body": [],
+   "idempotent": false,
+   "summary": "Get a custom audience for the authenticated ad account.",
+   "doc": "https://developers.openai.com/ads/openapi.json#/paths/~1custom_audiences~1{custom_audience_id}/get"
+  },
+  {
+   "name": "GetCustomAudienceOperation",
+   "kind": "read",
+   "method": "GET",
+   "path": "/custom_audiences/{custom_audience_id}/operations/{operation_id}",
+   "query": [],
+   "arrays": [],
+   "body": [],
+   "idempotent": false,
+   "summary": "Retrieve the privacy-safe lifecycle state of a custom audience operation.",
+   "doc": "https://developers.openai.com/ads/openapi.json#/paths/~1custom_audiences~1{custom_audience_id}~1operations~1{operation_id}/get"
+  },
+  {
+   "name": "GetGeoLookup",
+   "kind": "read",
+   "method": "GET",
+   "path": "/geo_lookup/search",
+   "query": [
+    "q",
+    "limit"
+   ],
+   "arrays": [],
+   "body": [],
+   "idempotent": false,
+   "summary": "Search Market locations and standard region codes for advertiser geo targeting.",
+   "doc": "https://developers.openai.com/ads/openapi.json#/paths/~1geo_lookup~1search/get"
+  },
+  {
+   "name": "GetHotelInsights",
+   "kind": "read",
+   "method": "GET",
+   "path": "/ad_account/hotel_insights",
+   "query": [
+    "filters",
+    "start_date",
+    "end_date",
+    "campaign_ids",
+    "ad_group_ids",
+    "ad_ids",
+    "inventory_items",
+    "include_zero_activity",
+    "time_granularity",
+    "breakdown",
+    "sort_field",
+    "sort_direction",
+    "limit",
+    "after",
+    "include_total_count"
+   ],
+   "arrays": [
+    "filters",
+    "campaign_ids",
+    "ad_group_ids",
+    "ad_ids",
+    "inventory_items"
+   ],
+   "body": [],
+   "idempotent": false,
+   "summary": "Get Hotel-property Insights for the authenticated ad account. Available only to accounts enrolled in Hotel reporting. Impressions/clicks combine settled and estimated data; spend and cost rates remain",
+   "doc": "https://developers.openai.com/ads/openapi.json#/paths/~1ad_account~1hotel_insights/get"
+  },
+  {
+   "name": "GetHotelInsightsTimeseries",
+   "kind": "read",
+   "method": "GET",
+   "path": "/ad_account/hotel_insights/timeseries",
+   "query": [
+    "filters",
+    "start_date",
+    "end_date",
+    "campaign_ids",
+    "ad_group_ids",
+    "ad_ids",
+    "inventory_items"
+   ],
+   "arrays": [
+    "filters",
+    "campaign_ids",
+    "ad_group_ids",
+    "ad_ids",
+    "inventory_items"
+   ],
+   "body": [],
+   "idempotent": false,
+   "summary": "Get daily Hotel Insights totals across the selected properties for the authenticated ad account, independently of property pagination. Dates use the account timezone. Impressions/clicks combine settle",
+   "doc": "https://developers.openai.com/ads/openapi.json#/paths/~1ad_account~1hotel_insights~1timeseries/get"
+  },
+  {
+   "name": "GetLandingPageCrawlerEvidence",
+   "kind": "read",
+   "method": "GET",
+   "path": "/ads/{ad_id}/landing_page_crawl",
+   "query": [],
+   "arrays": [],
+   "body": [],
+   "idempotent": false,
+   "summary": "Get saved landing-page crawler evidence for an ad's submitted version. Includes metadata for successful and failed captures and, when available, a read-only screenshot URL valid for up to 24 hours. Re",
+   "doc": "https://developers.openai.com/ads/openapi.json#/paths/~1ads~1{ad_id}~1landing_page_crawl/get"
+  },
+  {
+   "name": "GetProductFeedSettings",
+   "kind": "read",
+   "method": "GET",
+   "path": "/feeds/{feed_id}/settings",
+   "query": [],
+   "arrays": [],
+   "body": [],
+   "idempotent": false,
+   "summary": "Get display and organic-listing settings for an owned feed.",
+   "doc": "https://developers.openai.com/ads/openapi.json#/paths/~1feeds~1{feed_id}~1settings/get"
+  },
+  {
+   "name": "ListAdGroups",
+   "kind": "read",
+   "method": "GET",
+   "path": "/ad_groups",
+   "query": [
+    "include",
+    "campaign_id",
+    "name",
+    "limit",
+    "after",
+    "before",
+    "order"
+   ],
+   "arrays": [
+    "include"
+   ],
+   "body": [],
+   "idempotent": false,
+   "summary": "Get ad groups for the ad account, optionally filtered by campaign",
+   "doc": "https://developers.openai.com/ads/openapi.json#/paths/~1ad_groups/get"
+  },
+  {
+   "name": "ListAds",
+   "kind": "read",
+   "method": "GET",
+   "path": "/ads",
+   "query": [
+    "include",
+    "ad_group_id",
+    "name",
+    "limit",
+    "after",
+    "before",
+    "order"
+   ],
+   "arrays": [
+    "include"
+   ],
+   "body": [],
+   "idempotent": false,
+   "summary": "Get ads for the ad account, optionally filtered by ad group",
+   "doc": "https://developers.openai.com/ads/openapi.json#/paths/~1ads/get"
+  },
+  {
+   "name": "ListAuditLogs",
+   "kind": "read",
+   "method": "GET",
+   "path": "/audit_logs",
+   "query": [
+    "limit",
+    "after",
+    "before",
+    "order",
+    "campaign_id",
+    "ad_group_id",
+    "ad_id",
+    "actor_id",
+    "start_time",
+    "end_time"
+   ],
+   "arrays": [],
+   "body": [],
+   "idempotent": false,
+   "summary": "List audit logs for the authenticated ad account.",
+   "doc": "https://developers.openai.com/ads/openapi.json#/paths/~1audit_logs/get"
+  },
+  {
+   "name": "ListCampaigns",
+   "kind": "read",
+   "method": "GET",
+   "path": "/campaigns",
+   "query": [
+    "include",
+    "name",
+    "limit",
+    "after",
+    "before",
+    "order"
+   ],
+   "arrays": [
+    "include"
+   ],
+   "body": [],
+   "idempotent": false,
+   "summary": "Get all campaigns for an ad account",
+   "doc": "https://developers.openai.com/ads/openapi.json#/paths/~1campaigns/get"
+  },
+  {
+   "name": "ListConversionEventSettings",
+   "kind": "read",
+   "method": "GET",
+   "path": "/conversions/event_settings",
+   "query": [
+    "limit",
+    "after",
+    "before",
+    "order"
+   ],
+   "arrays": [],
+   "body": [],
+   "idempotent": false,
+   "summary": "List conversion event settings for the currently authenticated ad account.",
+   "doc": "https://developers.openai.com/ads/openapi.json#/paths/~1conversions~1event_settings/get"
+  },
+  {
+   "name": "ListConversionEvents",
+   "kind": "read",
+   "method": "GET",
+   "path": "/conversions/events",
+   "query": [
+    "pid",
+    "limit"
+   ],
+   "arrays": [],
+   "body": [],
+   "idempotent": false,
+   "summary": "List recent sampled conversion events for the acting ad account.",
+   "doc": "https://developers.openai.com/ads/openapi.json#/paths/~1conversions~1events/get"
+  },
+  {
+   "name": "ListConversionSources",
+   "kind": "read",
+   "method": "GET",
+   "path": "/conversions/pixels",
+   "query": [
+    "limit",
+    "after",
+    "before",
+    "order"
+   ],
+   "arrays": [],
+   "body": [],
+   "idempotent": false,
+   "summary": "List conversion pixels and connected pixel ids for the acting ad account.",
+   "doc": "https://developers.openai.com/ads/openapi.json#/paths/~1conversions~1pixels/get"
+  },
+  {
+   "name": "ListCustomAudienceOperations",
+   "kind": "read",
+   "method": "GET",
+   "path": "/custom_audiences/{custom_audience_id}/operations",
+   "query": [
+    "limit",
+    "cursor"
+   ],
+   "arrays": [],
+   "body": [],
+   "idempotent": false,
+   "summary": "List accepted custom audience operations for the authenticated ad account.",
+   "doc": "https://developers.openai.com/ads/openapi.json#/paths/~1custom_audiences~1{custom_audience_id}~1operations/get"
+  },
+  {
+   "name": "ListCustomAudiences",
+   "kind": "read",
+   "method": "GET",
+   "path": "/custom_audiences",
+   "query": [
+    "intended_use",
+    "custom_audience_ids",
+    "policy_revision",
+    "matched_count_granularity",
+    "limit",
+    "after",
+    "before",
+    "order"
+   ],
+   "arrays": [
+    "custom_audience_ids"
+   ],
+   "body": [],
+   "idempotent": false,
+   "summary": "List custom audiences for the authenticated ad account.",
+   "doc": "https://developers.openai.com/ads/openapi.json#/paths/~1custom_audiences/get"
+  },
+  {
+   "name": "ListProductFeedUploads",
+   "kind": "read",
+   "method": "GET",
+   "path": "/feeds/uploads",
+   "query": [
+    "paginate",
+    "limit",
+    "after",
+    "before"
+   ],
+   "arrays": [],
+   "body": [],
+   "idempotent": false,
+   "summary": "List recent product feed uploads for the authenticated ad account.",
+   "doc": "https://developers.openai.com/ads/openapi.json#/paths/~1feeds~1uploads/get"
+  },
+  {
+   "name": "ListProductFeeds",
+   "kind": "read",
+   "method": "GET",
+   "path": "/feeds",
+   "query": [
+    "include",
+    "limit",
+    "after",
+    "before"
+   ],
+   "arrays": [
+    "include"
+   ],
+   "body": [],
+   "idempotent": false,
+   "summary": "List product feeds for the authenticated ad account.",
+   "doc": "https://developers.openai.com/ads/openapi.json#/paths/~1feeds/get"
+  },
+  {
+   "name": "PatchProductFeedProducts",
+   "kind": "update",
+   "method": "PATCH",
+   "path": "/feeds/{feed_id}/products",
+   "query": [],
+   "arrays": [],
+   "body": [
+    "products"
+   ],
+   "idempotent": false,
+   "summary": "Update product availability and prices for an authenticated ad account feed.",
+   "doc": "https://developers.openai.com/ads/openapi.json#/paths/~1feeds~1{feed_id}~1products/patch"
+  },
+  {
+   "name": "PatchProductFeedSettings",
+   "kind": "update",
+   "method": "PATCH",
+   "path": "/feeds/{feed_id}/settings",
+   "query": [],
+   "arrays": [],
+   "body": [
+    "name",
+    "is_search_eligible_respected"
+   ],
+   "idempotent": false,
+   "summary": "Update the display name and organic-listing settings for an owned feed.",
+   "doc": "https://developers.openai.com/ads/openapi.json#/paths/~1feeds~1{feed_id}~1settings/patch",
+   "routine": true
+  },
+  {
+   "name": "PauseAd",
+   "kind": "update",
+   "method": "POST",
+   "path": "/ads/{ad_id}/pause",
+   "query": [],
+   "arrays": [],
+   "body": [],
+   "idempotent": false,
+   "summary": "Pause an ad",
+   "doc": "https://developers.openai.com/ads/openapi.json#/paths/~1ads~1{ad_id}~1pause/post",
+   "routine": true
+  },
+  {
+   "name": "PauseAdGroup",
+   "kind": "update",
+   "method": "POST",
+   "path": "/ad_groups/{ad_group_id}/pause",
+   "query": [],
+   "arrays": [],
+   "body": [],
+   "idempotent": false,
+   "summary": "Pause an ad group",
+   "doc": "https://developers.openai.com/ads/openapi.json#/paths/~1ad_groups~1{ad_group_id}~1pause/post",
+   "routine": true
+  },
+  {
+   "name": "PauseCampaign",
+   "kind": "update",
+   "method": "POST",
+   "path": "/campaigns/{campaign_id}/pause",
+   "query": [],
+   "arrays": [],
+   "body": [],
+   "idempotent": false,
+   "summary": "Pause a campaign",
+   "doc": "https://developers.openai.com/ads/openapi.json#/paths/~1campaigns~1{campaign_id}~1pause/post",
+   "routine": true
+  },
+  {
+   "name": "PostConversionInsights",
+   "kind": "read",
+   "method": "POST",
+   "path": "/conversions/insights",
+   "query": [],
+   "arrays": [],
+   "body": [
+    "include",
+    "event_names",
+    "attribution_time_basis",
+    "aggregation_level",
+    "time_granularity",
+    "breakdown",
+    "time_ranges",
+    "entity_ids",
+    "group_by_entity",
+    "include_zero_rows",
+    "attribution_window_days",
+    "view_through_attribution_window_days"
+   ],
+   "idempotent": false,
+   "summary": "Get attributed conversion totals or daily values for the authenticated ad account.",
+   "doc": "https://developers.openai.com/ads/openapi.json#/paths/~1conversions~1insights/post"
+  },
+  {
+   "name": "QueryProductFeedProducts",
+   "kind": "read",
+   "method": "POST",
+   "path": "/feeds/{feed_id}/products/query",
+   "query": [],
+   "arrays": [],
+   "body": [
+    "filters",
+    "limit",
+    "after"
+   ],
+   "idempotent": false,
+   "summary": "List products in a feed that match the supplied ad group product filters.",
+   "doc": "https://developers.openai.com/ads/openapi.json#/paths/~1feeds~1{feed_id}~1products~1query/post"
+  },
+  {
+   "name": "UpdateAd",
+   "kind": "update",
+   "method": "POST",
+   "path": "/ads/{ad_id}",
+   "query": [],
+   "arrays": [],
+   "body": [
+    "name",
+    "creative",
+    "status",
+    "landing_page_configuration"
+   ],
+   "idempotent": false,
+   "summary": "Update an ad",
+   "doc": "https://developers.openai.com/ads/openapi.json#/paths/~1ads~1{ad_id}/post",
+   "routine": true
+  },
+  {
+   "name": "UpdateAdGroup",
+   "kind": "update",
+   "method": "POST",
+   "path": "/ad_groups/{ad_group_id}",
+   "query": [],
+   "arrays": [],
+   "body": [
+    "name",
+    "description",
+    "context_hints",
+    "status",
+    "bidding_config",
+    "product_set",
+    "landing_page_configuration"
+   ],
+   "idempotent": false,
+   "summary": "Update an ad group",
+   "doc": "https://developers.openai.com/ads/openapi.json#/paths/~1ad_groups~1{ad_group_id}/post",
+   "routine": true
+  },
+  {
+   "name": "UpdateCampaign",
+   "kind": "update",
+   "method": "POST",
+   "path": "/campaigns/{campaign_id}",
+   "query": [],
+   "arrays": [],
+   "body": [
+    "name",
+    "description",
+    "start_time",
+    "end_time",
+    "status",
+    "budget",
+    "targeting",
+    "landing_page_configuration",
+    "conversion_event_setting_ids"
+   ],
+   "idempotent": false,
+   "summary": "Update a campaign",
+   "doc": "https://developers.openai.com/ads/openapi.json#/paths/~1campaigns~1{campaign_id}/post",
+   "routine": true
+  },
+  {
+   "name": "UploadImage",
+   "kind": "create",
+   "method": "POST",
+   "path": "/upload",
+   "query": [],
+   "arrays": [],
+   "body": [
+    "image_url",
+    "file",
+    "purpose"
+   ],
+   "idempotent": false,
+   "summary": "Upload an image URL or image file and return a file id",
+   "doc": "https://developers.openai.com/ads/openapi.json#/paths/~1upload/post",
+   "routine": true
+  }
+ ],
+ "denied": {
+  "ActivateAdAccount": "it creates, pauses, activates or rebrands the ad account itself",
+  "AddCustomAudienceMembers": "it handles people's contact data (hashed e-mail or phone) or leads",
+  "ArchiveCustomAudience": "custom audiences are offered for reading only",
+  "CancelCustomAudienceOperation": "custom audiences are offered for reading only",
+  "CancelPartnerEligibilityJob": "the sandbox's partner eligibility jobs are not offered",
+  "CreateAdAccountCreationSession": "it creates ad accounts",
+  "CreateAdAccountSpendLimitWindow": "it sets the ad account's own spend limits, which are the account's budget",
+  "CreateApiKey": "it creates or changes credentials, which can reach the ad account from outside",
+  "CreateConversionApiKey": "it creates or changes credentials, which can reach the ad account from outside",
+  "CreateCustomAudience": "it handles people's contact data (hashed e-mail or phone) or leads (custom audiences are offered for reading only)",
+  "CreateLeadSyncSubscription": "it sends leads (people's data) to a webhook the client names",
+  "CreatePartnerDataUpload": "it uploads partner data about people to OpenAI",
+  "DeleteAdAccountDailySpendLimit": "it sets the ad account's own spend limits, which are the account's budget",
+  "DeleteAdAccountSpendLimitWindow": "it sets the ad account's own spend limits, which are the account's budget",
+  "DeleteLeadSyncSubscription": "it changes where leads (people's data) are sent",
+  "GetLeadSyncSubscription": "it reads a webhook address and signing secret of lead sync",
+  "GetPartnerDataUpload": "partner data uploads are not offered",
+  "GetPartnerEligibilityJob": "the sandbox's partner eligibility jobs are not offered",
+  "GetPartnerEligibilityResults": "the sandbox's partner eligibility jobs are not offered",
+  "GetProductFeedSftpAccess": "it reads a credential (a feed's SFTP access)",
+  "ListAdAccounts": "it reads other ad accounts than the granted one",
+  "ListLeadSyncSubscriptions": "it reads webhook addresses and signing secrets of lead sync",
+  "MergeCustomAudiences": "it handles people's contact data (hashed e-mail or phone) or leads",
+  "PauseAdAccount": "it creates, pauses, activates or rebrands the ad account itself",
+  "PostProductFeedSftpAccess": "it creates a credential (a feed's SFTP access)",
+  "PostProductFeedSftpAccessActivate": "it turns on a credential (a feed's SFTP access)",
+  "PostProductFeedSftpAccessPause": "it changes a credential (a feed's SFTP access)",
+  "RemoveCustomAudienceMembers": "it handles people's contact data (hashed e-mail or phone) or leads",
+  "ReplaceCustomAudienceMembers": "it handles people's contact data (hashed e-mail or phone) or leads",
+  "ResumeCustomAudienceOperation": "custom audiences are offered for reading only",
+  "SetAdAccountDailySpendLimit": "it sets the ad account's own spend limits, which are the account's budget",
+  "SubmitPartnerEligibilityJob": "the sandbox's partner eligibility jobs are not offered",
+  "UpdateAdAccount": "it creates, pauses, activates or rebrands the ad account itself (brand details)",
+  "UpdateAdAccountSpendLimitWindow": "it sets the ad account's own spend limits, which are the account's budget",
+  "UploadBlob": "it sends a file (multipart), not JSON: not offered"
+ }
+}
